@@ -330,6 +330,7 @@ html{background:var(--bg)}
     <button data-s="sogur">Sögur<span id="n-sogur"></span></button>
     <p class="note">Þetta svæði er falið. Aðeins ritstjórar komast hingað. Breytingar birtast strax þegar þú vistar.</p>
     <button class="btn ghost small" type="button" id="adm-back" style="margin:10px 4px 0">← Til baka á síðuna</button>
+    <button class="btn ghost small" type="button" id="adm-logout" hidden style="margin:6px 4px 0">Skrá út</button>
   </nav>
   <div>
     <section class="asec" data-sec="texti">
@@ -402,6 +403,7 @@ dialog::backdrop{background:rgba(10,16,24,.6)}
 
 <dialog id="dlg-edit"><form class="dh" id="edit-form" style="padding:22px" method="dialog"></form></dialog>
 <input type="file" id="up-any" accept="image/*" multiple hidden>
+<dialog id="dlg-login"><form class="dh" id="login-form" style="padding:24px;max-width:380px"><h2>Stjórnborð</h2><p style="color:var(--muted)">Sláðu inn lykilorðið til að breyta síðunni.</p><label class="fld" for="login-pw">Lykilorð<input id="login-pw" type="password" autocomplete="current-password" required></label><div class="abar"><button class="btn" type="submit">Skrá inn</button><button class="btn ghost" type="button" onclick="this.closest('dialog').close();history.replaceState(null,'',location.pathname)">Hætta við</button></div><p class="saved" id="login-msg" role="status"></p></form></dialog>
 <dialog id="dlg-send">
 <form id="send-form" class="dh" style="padding:22px">
   <h2>Senda inn mynd frá framkvæmdunum</h2>
@@ -466,6 +468,7 @@ dialog::backdrop{background:rgba(10,16,24,.6)}
   .mapattr{bottom:56px;font-size:10.5px}
 }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
 /* ---------- gögn: hús ----------
  nafn|bær|ár sem sýnt er|raðár|tegund|íbúðir|athugasemd
@@ -760,7 +763,7 @@ let db = null, assets = null, isAdmin = false;
 let photos = [], pending = [], portrait = null;
 let tab = "husin";
 const mapsUrl = h => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(h.name.replace(/[–].*$/,"").replace(/ og .*$/,"").replace(/, .*$/,"") + ", " + h.town + ", Ísland");
-const blobUrl = id => "/_blob/" + encodeURIComponent(id);
+const blobUrl = id => (typeof supa!=="undefined" && supa) ? supa.publicUrl(id) : "/_blob/" + encodeURIComponent(id);
 const houseById = id => HOUSES.find(h => h.id === id);
 const photosOf = id => photos.filter(p => p.houseId === id);
 const allPics = id => { const h = houseById(id); const st = ((h && h.pics) || []).map(f => ({src:f, caption:"", by:""})); return st.concat(photosOf(id).map(p => ({src:blobUrl(p.assetId), caption:p.caption, by:p.by}))); };
@@ -1024,7 +1027,7 @@ async function submitPhoto(e){
     msg.textContent = "Takk fyrir. Myndin bíður nú samþykkis umsjónarmanns.";
     setTimeout(()=>{ $("#dlg-send").close(); }, 1800);
   }catch(err){
-    msg.textContent = /bitmap|decode|image/i.test(String(err&&err.message)) ? "Ekki tókst að lesa myndina. Prófaðu JPEG eða PNG." : "Ekki tókst að senda myndina. Þú þarft að vera boðin(n) sem þátttakandi á síðuna. Biddu umsjónarmann um aðgang.";
+    msg.textContent = /bitmap|decode|image/i.test(String(err&&err.message)) ? "Ekki tókst að lesa myndina. Prófaðu JPEG eða PNG." : (supa ? "Ekki tókst að senda myndina. Reyndu aftur eftir smá stund." : "Ekki tókst að senda myndina. Þú þarft að vera boðin(n) sem þátttakandi á síðuna. Biddu umsjónarmann um aðgang.");
   }finally{ $("#s-go").disabled = false; }
 }
 
@@ -1058,6 +1061,7 @@ function applyContent(){
 
 /* ---------- stjórnborð ---------- */
 function dataUrlBlob(u){ const [hd,b64]=String(u).split(","); const mime=(hd.match(/data:([^;]+)/)||[])[1]||"image/jpeg"; const bin=atob(b64), arr=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i); return new Blob([arr],{type:mime}); }
+async function uploadAsset(file, max){ if(!assets) throw new Error("Engin heimild til að hlaða upp myndum"); const u = await shrink(file, max); return await assets.upload(dataUrlBlob(u)); }
 async function uploadImage(file, max){ if(!assets) throw new Error("Engin heimild til að hlaða upp myndum"); const u = await shrink(file, max); const a = await assets.upload(dataUrlBlob(u)); return blobUrl(a.id); }
 function pickFiles(multiple=true){ return new Promise(res=>{ const inp=$("#up-any"); inp.value=""; inp.multiple=multiple; inp.onchange=()=>res([...inp.files]); inp.click(); }); }
 const cleanHouse = h => ({id:h.id, name:h.name, town:h.town, yd:h.yd, y:+h.y||0, t:h.t, u:h.u?+h.u:null, note:h.note||"", mat:h.mat?+h.mat:null, pics:h.pics||[], lat:h.lat?+h.lat:null, lon:h.lon?+h.lon:null});
@@ -1101,7 +1105,7 @@ function renderAdmin(which){
   if(all || which==="thorir"){
     const cur = portrait ? blobUrl(portrait) : "img/thorir.jpg";
     $("#por-mgr").innerHTML = `<img src="${esc(cur)}" alt="" style="max-width:380px;width:100%;border-radius:6px;display:block;margin-bottom:12px"><div class="abar"><button class="btn" id="por-new">Skipta um mynd</button>${portrait?`<button class="btn ghost" id="por-reset">Nota upprunalegu myndina</button>`:""}</div>`;
-    $("#por-new").onclick=async()=>{ const [f]=await pickFiles(false); if(!f) return; $("#por-msg").textContent="Hleð upp…"; try{ const u=await uploadImage(f,1400); await db.doc("site/portrait").set({assetId:decodeURIComponent(u.slice(7))}); $("#por-msg").textContent="Vistað."; }catch(e){ $("#por-msg").textContent="Tókst ekki: "+(e.message||e); } };
+    $("#por-new").onclick=async()=>{ const [f]=await pickFiles(false); if(!f) return; $("#por-msg").textContent="Hleð upp…"; try{ const a=await uploadAsset(f,1400); await db.doc("site/portrait").set({assetId:a.id}); $("#por-msg").textContent="Vistað."; }catch(e){ $("#por-msg").textContent="Tókst ekki: "+(e.message||e); } };
     const r=$("#por-reset"); if(r) r.onclick=async()=>{ try{ await db.doc("site/portrait").delete(); }catch(e){} };
   }
   if(all || which==="bida"){
@@ -1161,14 +1165,14 @@ function renderStories(){
   const f = $("#story-form"); if(f) f.onsubmit = async e=>{ e.preventDefault(); const name=f.elements.n.value.trim().slice(0,80), text=f.elements.t.value.trim().slice(0,3000); if(!text) return;
     try{ localStorage.setItem("sogu-nafn", name); }catch(err){}
     $("#story-msg").textContent="Sendi…";
-    try{ const cur = commentDocs[myId] || {items:[]}; const items = (cur.items||[]).concat([{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), houseId:hid, text, name, at:Date.now()}]);
-      await db.doc("comments/"+myId).set({name, items}); storyDraft[hid]=""; f.elements.t.value=""; $("#story-msg").textContent="Takk fyrir söguna."; }
+    try{ const docId = supa ? Date.now().toString(36)+Math.random().toString(36).slice(2,8) : myId; const cur = supa ? {items:[]} : (commentDocs[myId] || {items:[]}); const items = (cur.items||[]).concat([{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), houseId:hid, text, name, at:Date.now()}]);
+      await db.doc("comments/"+docId).set({name, items}); storyDraft[hid]=""; f.elements.t.value=""; $("#story-msg").textContent="Takk fyrir söguna."; }
     catch(err){ $("#story-msg").textContent="Tókst ekki að senda: "+(err.message||err); } };
 }
 async function deleteStory(uid, sid){
   if(!confirm("Eyða þessari sögu?")) return;
   const d = commentDocs[uid]; if(!d) return;
-  try{ await db.doc("comments/"+uid).set({...d, items:(d.items||[]).filter(i=>i.id!==sid)}); }catch(e){ alert("Tókst ekki að eyða: "+(e.message||e)); }
+  try{ const rest=(d.items||[]).filter(i=>i.id!==sid); if(supa && !rest.length) await db.doc("comments/"+uid).delete(); else await db.doc("comments/"+uid).set({...d, items:rest}); }catch(e){ alert("Tókst ekki að eyða: "+(e.message||e)); }
 }
 function renderStoryAdmin(){
   const box = $("#sogur-mgr"); if(!box) return;
@@ -1195,15 +1199,62 @@ function showTab(name, push=true){
   if(name==="kort") renderMap(); else if(typeof tour!=="undefined" && tour.on) stopTour();
 }
 
+
+/* ---------- Supabase (GitHub-útgáfan) ---------- */
+const SUPA = {"url": "https://lrfknnfegkfirzrnafow.supabase.co", "key": "sb_publishable_fd9EUYp2ggoEBbdNi2f8vg_fHDjrAt1"}, ADMIN_EMAIL = "stjornbord@husinhansthoris.is";
+let supa = null;
+function makeSupa(cfg){
+  const sb = window.supabase.createClient(cfg.url, cfg.key);
+  const subs = [];
+  const T = () => sb.from("husin_docs");
+  async function run(x){ try{
+    if(x.kind==="doc"){ const {data,error} = await T().select("path,data").eq("path",x.path).maybeSingle(); if(error) throw error; x.cb({exists:!!data, data:()=>data?data.data:undefined}); }
+    else { const {data,error} = await T().select("path,data").eq("coll",x.path); if(error) throw error; x.cb({docs:(data||[]).map(r=>({id:r.path.split("/")[1], data:()=>r.data}))}); }
+  }catch(e){ if(x.err) x.err(e); } }
+  const refresh = () => subs.forEach(run);
+  setInterval(refresh, 60000);
+  const sub = x => { subs.push(x); run(x); return ()=>{ const k=subs.indexOf(x); if(k>=0) subs.splice(k,1); }; };
+  const db = {
+    doc(path){ return {
+      onSnapshot(cb, err){ return sub({kind:"doc", path, cb, err}); },
+      async set(data){ const c = path.split("/")[0]; const r = (!isAdmin && (c==="pending"||c==="comments")) ? await T().insert({path, data}) : await T().upsert({path, data, updated_at:new Date().toISOString()}); if(r.error) throw r.error; refresh(); },
+      async delete(){ const r = await T().delete().eq("path", path); if(r.error) throw r.error; refresh(); }
+    }; },
+    collection(c){ return { onSnapshot(cb, err){ return sub({kind:"coll", path:c, cb, err}); } }; }
+  };
+  const assets = { async upload(blob){ const p = "media/"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+".jpg"; const {error} = await sb.storage.from("husin").upload(p, blob, {contentType: blob.type||"image/jpeg", upsert:false}); if(error) throw error; return {id:p}; } };
+  return {sb, db, assets, refresh, publicUrl: p => /^(https?:|img\/|\/)/.test(p) ? p : sb.storage.from("husin").getPublicUrl(p).data.publicUrl};
+}
+function showLogin(){
+  const d = $("#dlg-login"); if(!d) return;
+  $("#login-msg").textContent = ""; $("#login-pw").value = ""; d.showModal(); setTimeout(()=>$("#login-pw").focus(), 50);
+}
+async function doLogin(e){
+  e.preventDefault(); const pw = $("#login-pw").value; $("#login-msg").textContent = "Augnablik…";
+  const {data, error} = await supa.sb.auth.signInWithPassword({email: ADMIN_EMAIL, password: pw});
+  if(error || !data.session){ $("#login-msg").textContent = "Rangt lykilorð."; return; }
+  $("#dlg-login").close(); location.hash = "#stjornbord"; location.reload();
+}
+
 /* ---------- ræsing ---------- */
-const STATIC_SITE = true, SAVED_CONTENT = {"about": "Þórir Sturla stofnaði byggingafélagið Kristjánssyni ásamt bróður sínum, Kristjáni Benóný Kristjánssyni. Það var stofnað um 1970. Fyrstu árin hét það Kristjánssynir hf., síðar Kristjánssynir ehf. Félagið reisti einbýlishús, raðhús og fjölbýlishús í Hafnarfirði, Garðabæ, Reykjavík, Kópavogi og á Seltjarnarnesi.\n\nSíðasta stóra verkefnið þeirra var Kirkjulundur 12 og 14 í nýjum miðbæ Garðabæjar, þar sem bræðurnir byggðu 32 nýjar íbúðir.", "aboutTitle": "Um Kristjánssyni", "adsSub": "Úrklippur úr dagblöðum", "adsTitle": "Kristjánssynir í blöðunum", "bio": "Þórir Sturla, sem flestir kölluðu Stulla, fæddist 1. október 1945 og lést 21. desember 2012. Hann var húsasmíðameistari í Hafnarfirði og kvæntur Guðmundu Ingu Veturliðadóttur. Þau bjuggu snemma á Suðurvangi í Hafnarfirði og stóðu fyrir stórri fjölskyldu.\n\nVinir lýsa honum sem orðvörum manni sem lét verkin tala. Hann var þekktur fyrir vinnusemi, metnað og vandvirkni. ", "bioTitle": "Þórir Sturla Kristjánsson", "sendText": "Áttu mynd af húsi sem Kristjánssynir byggðu, til dæmis frá byggingartímanum? Sendu hana inn. Umsjónarmaður síðunnar skoðar hverja mynd áður en hún birtist.", "sub": "Kristjánssynir byggingafélag", "title": "Húsin hans Þóris"};
+const STATIC_SITE = false, SAVED_CONTENT = null;
 if(STATIC_SITE) document.documentElement.classList.add("static");
 async function initData(){
   if(STATIC_SITE){ if(SAVED_CONTENT){ content = SAVED_CONTENT; applyContent(); } return; }
+  if(SUPA && window.supabase){
+    supa = makeSupa(SUPA); db = supa.db; myId = "anon";
+    try{ const {data} = await supa.sb.auth.getSession(); isAdmin = !!(data.session && data.session.user && data.session.user.email===ADMIN_EMAIL); }catch(e){ isAdmin = false; }
+    assets = isAdmin ? supa.assets : null;
+    $("#login-form").addEventListener("submit", doLogin);
+    if(isAdmin){ const lo=$("#adm-logout"); lo.hidden=false; lo.onclick=async()=>{ await supa.sb.auth.signOut(); location.hash=""; location.reload(); }; }
+    else if(wantsAdmin()) showLogin();
+    addEventListener("hashchange", ()=>{ if(wantsAdmin() && !isAdmin) showLogin(); });
+  } else {
   try{ db = await claude.use("db"); }catch(e){ db = null; }
   try{ assets = await claude.use("assets"); }catch(e){ assets = null; }
   try{ userApi = await claude.use("user"); isAdmin = !!(userApi && (await userApi.canEdit())); }catch(e){ isAdmin = false; }
   try{ myId = userApi ? await userApi.id() : null; }catch(e){ myId = null; }
+  }
   if(isAdmin){ setupAdmin(); if(wantsAdmin()) showTab("stjorn",false); }
   renderPortrait(); renderQueue();
   if(!db) return;
