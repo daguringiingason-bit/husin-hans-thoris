@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Húsin hans Þóris</title>
+<meta name="claude:search" content="Fjölskylduvefur á íslensku til minningar um byggingameistara. Þar er æviágrip, saga byggingafélagsins, listi yfir húsin sem það byggði með mynd, byggingarári og tegund, flipi með gömlum fasteignaauglýsingum úr dagblöðum og flipi með ljósmyndum sem ættingjar geta sent inn og umsjónarmaður samþykkir. Ljós grár grunnur, dökkblár texti og múrsteinsrauðir áherslutónar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a family archive. Memorial masthead with portrait, two short texts, a quiet facts line, then three tabs: houses, adverts, photos. */
+:root{
+  --bg:#eceef0; --paper:#ffffff; --ink:#1b2430; --muted:#566272; --line:#d3d8de;
+  --navy:#22364d; --navy-ink:#f3f6f9; --brick:#9b3b28; --tint:#e3e8ee; --art:#6b7f95;
+  --serif:"Source Serif 4",Georgia,serif; --sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f151c; --paper:#17202b; --ink:#e7edf3; --muted:#a2afbd; --line:#2b3948;
+  --navy:#0a1118; --navy-ink:#e7edf3; --brick:#e08a73; --tint:#1e2a37; --art:#7f93a8; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f151c; --paper:#17202b; --ink:#e7edf3; --muted:#a2afbd; --line:#2b3948;
+  --navy:#0a1118; --navy-ink:#e7edf3; --brick:#e08a73; --tint:#1e2a37; --art:#7f93a8; color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.15;text-wrap:balance}
+a{color:var(--brick)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+button{font:inherit}
+</style>
+<style>html.static .callout,html.static #send-for,html.static .stories{display:none!important}</style>
+</head>
+<body>
+
+<header>
+<nav class="topnav"><div class="wrap">
+  <a class="brand" href="#husin"><svg viewBox="0 0 32 28" width="30" height="26" aria-hidden="true"><path d="M2 14L16 3l14 11M6 11v15h20V11M13 26v-8h6v8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-k="title">Húsin hans Þóris</span></a>
+  <div class="tabrow" role="tablist" aria-label="Flipar">
+    <button class="tab" role="tab" id="t-husin" aria-controls="p-husin" aria-selected="true">Húsin<span class="n" id="n-husin"></span></button>
+    <button class="tab" role="tab" id="t-kort" aria-controls="p-kort" aria-selected="false">Kort</button>
+    <button class="tab" role="tab" id="t-auglysingar" aria-controls="p-auglysingar" aria-selected="false">Auglýsingar<span class="n" id="n-auglysingar"></span></button>
+    <button class="tab" hidden role="tab" id="t-myndir" aria-controls="p-myndir" aria-selected="false">Myndir<span class="n" id="n-myndir"></span></button>
+    <button class="tab admintab" role="tab" id="t-stjorn" aria-controls="p-stjorn" aria-selected="false" hidden>Stjórnborð<span class="n" id="n-stjorn"></span></button>
+  </div>
+</div></nav>
+<style>
+.topnav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topnav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 22px var(--serif)}
+.brand svg{color:var(--brick)}
+.tabrow{display:flex;gap:2px;overflow-x:auto}
+.tab{background:none;border:0;border-radius:999px;padding:9px 16px;font:500 17px var(--sans);color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink);background:var(--tint)}
+.tab[aria-selected="true"]{color:var(--paper);background:var(--navy)}
+.tab .n{opacity:.7;margin-left:6px;font-size:14px}
+@media (max-width:560px){.brand span{display:none}.tab{padding:8px 12px;font-size:16px}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(img/bg-light.svg) 0 0/1600px 1000px repeat;opacity:.13}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{background-image:url(img/bg-dark.svg);opacity:.06}}
+:root[data-theme="dark"] body::before{background-image:url(img/bg-dark.svg);opacity:.06}
+body{background:transparent!important}
+html{background:var(--bg)}
+.mast{background:transparent!important;border-bottom:0!important;padding:44px 0 10px!important}
+.mast h1{letter-spacing:-.01em}
+.mast .sub::after{content:"";display:block;width:64px;height:3px;background:var(--brick);margin-top:16px}
+.portrait{transform:rotate(1.2deg);border:8px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.18)!important;border-radius:2px!important}
+.about{padding-top:20px!important}
+.about article{background:color-mix(in srgb,var(--paper) 82%,transparent);border:1px solid var(--line);border-radius:10px;padding:22px 24px}
+.facts{background:color-mix(in srgb,var(--paper) 82%,transparent);border:1px solid var(--line)!important;border-radius:10px;padding:16px 24px!important}
+
+.mast{background:var(--paper);border-bottom:4px solid var(--brick);padding:30px 0 28px}
+.mast .wrap{display:grid;grid-template-columns:1fr minmax(240px,380px);gap:32px;align-items:center}
+.mast h1{font-size:clamp(40px,7vw,68px)}
+.mast .sub{margin:12px 0 0;font:400 clamp(19px,2.4vw,23px)/1.4 var(--serif);color:var(--muted)}
+.portrait{width:100%;border-radius:6px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18);background:var(--tint);font-size:15px}
+.portrait img{width:100%;height:auto;display:block}
+.portrait button{background:none;border:1px dashed var(--muted);color:var(--ink);border-radius:6px;padding:8px 10px;cursor:pointer;font-size:15px}
+.portrait span{display:block;color:var(--muted);padding:40px 10px;text-align:center}
+@media (max-width:700px){.mast .wrap{grid-template-columns:1fr}}
+</style>
+<div class="mast" data-hero><div class="wrap">
+  <div>
+    <h1 data-k="title">Húsin hans Þóris</h1>
+    <p class="sub" data-k="sub">Kristjánssynir byggingafélag</p>
+  </div>
+  <div class="portrait" id="portrait"><span>Mynd af Þóri</span></div>
+</div></div>
+</header>
+
+<main>
+<section aria-label="Um Þóri og félagið" data-hero>
+<style>
+.about{padding:34px 0 8px}
+.about .cols{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.about h2{font-size:28px;margin:0 0 10px}
+.about p{margin:0 0 12px;max-width:34em}
+.about .draft{font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+@media (max-width:800px){.about .cols{grid-template-columns:1fr}}
+.facts{display:flex;flex-wrap:wrap;gap:6px 30px;margin:26px 0 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{display:flex;flex-direction:column}
+.facts dd{margin:0;font:600 28px/1.1 var(--serif)}
+.facts dt{font-size:15px;color:var(--muted)}
+</style>
+<div class="wrap about">
+  <div class="cols">
+    <article>
+      <h2 data-k="bioTitle">Þórir Sturla Kristjánsson</h2>
+      <div data-k="bio" data-multi><p>Þórir Sturla, sem flestir kölluðu Stulla, fæddist 1. október 1945 og lést 21. desember 2012. Hann var byggingameistari í Hafnarfirði og kvæntur Guðmundu Ingu Veturliðadóttur. Þau bjuggu snemma á Suðurvangi í Hafnarfirði og stóðu fyrir stórri fjölskyldu.</p><p>Vinir lýsa honum sem orðvörum manni sem lét verkin tala. Hann var þekktur fyrir vinnusemi, metnað og vandvirkni. Hann var jarðsunginn frá Víðistaðakirkju 3. janúar 2013.</p></div>
+    </article>
+    <article>
+      <h2 data-k="aboutTitle">Um félagið</h2>
+      <div data-k="about" data-multi><p>Þórir Sturla stofnaði byggingafélagið Kristjánssyni ásamt bróður sínum, Kristjáni Benóný Kristjánssyni. Það var stofnað um 1970. Fyrstu árin hét það Kristjánssynir hf., síðar Kristjánssynir ehf. Félagið reisti einbýlishús, raðhús og fjölbýlishús í Hafnarfirði, Garðabæ, Reykjavík, Kópavogi og á Seltjarnarnesi.</p><p>Síðasta stóra verkefnið var Kirkjulundur í nýjum miðbæ Garðabæjar, þar sem bræðurnir byggðu 32 íbúðir.</p></div>
+    </article>
+  </div>
+  <dl class="facts" id="facts"></dl>
+</div>
+</section>
+
+<section aria-label="Efni vefsins">
+<style>
+.panel{padding:26px 0 50px}
+.panel[hidden],[data-hero][hidden]{display:none!important}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px;align-items:end}
+.tools label{display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--muted);font-weight:500}
+.tools input,.tools select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-width:200px}
+.count{color:var(--muted);margin:0 0 14px;font-size:16px}
+.btn{font:600 16px var(--sans);border-radius:6px;padding:10px 16px;border:1px solid var(--navy);background:var(--navy);color:var(--navy-ink);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:7px 12px;font-size:15px}
+.btn.danger{background:transparent;color:var(--brick);border-color:var(--brick)}
+</style>
+<!-- Húsin -->
+<div class="wrap panel" id="p-husin" role="tabpanel" aria-labelledby="t-husin">
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;cursor:pointer;color:inherit}
+.card:hover{border-color:var(--art)}
+.card .pic{aspect-ratio:16/10;background:var(--tint);display:block;width:100%;object-fit:cover}
+.card .pic svg{display:block;width:100%;height:100%}
+.card .body{padding:12px 14px 14px}
+.card h3{font-size:21px}
+.card .yr{font:600 17px var(--sans);color:var(--brick);margin:4px 0 0}
+.card .ty{color:var(--muted);font-size:16px;margin:0}
+.empty{padding:28px;text-align:center;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:8px}
+</style>
+<style>
+.callout{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin:0 0 22px;padding:20px 22px;background:var(--navy);color:#fff;border-radius:12px}
+.callout svg{width:64px;height:64px;color:#f0c38a}
+.callout h2{font:600 26px/1.15 var(--serif);margin:0 0 6px;color:#fff}
+.callout p{margin:0;color:#dfe6ee}
+.callout .btn{background:#f0c38a;color:#1d2a38;border-color:#f0c38a;white-space:nowrap}
+@media (max-width:700px){.callout{grid-template-columns:1fr}.callout svg{display:none}}
+</style>
+  <div class="callout">
+    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 58V8h4v50M8 58h40M18 12h38l-6 6H18M44 18v12M40 30h8v6h-8z"/><path d="M18 12l-10 8M18 18l-6 0"/><rect x="26" y="40" width="20" height="18"/><path d="M32 58v-8h8v8"/></svg>
+    <div><h2>Áttu myndir frá framkvæmdunum?</h2>
+    <p data-k="sendText">Ef þú átt myndir frá því þegar húsin voru í byggingu, af grunnum, uppsteypu, vinnuskúrum eða fólkinu við vinnu, máttu gjarnan senda þær inn. Veldu húsið, settu inn myndina og skrifaðu nokkur orð um hana. Hún birtist á síðunni þegar hún hefur verið samþykkt.</p></div>
+    <button class="btn" id="open-send">Senda inn mynd</button>
+  </div>
+  <div class="tools">
+    <label for="q">Leita að götu<input id="q" type="search" placeholder="t.d. Breiðvangur" autocomplete="off"></label>
+    <label for="f-town">Bær<select id="f-town"></select></label>
+    <label for="f-type">Tegund<select id="f-type"></select></label>
+  </div>
+  <p class="count" id="h-count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+</div>
+
+
+<!-- Kort -->
+<div class="wrap panel" id="p-kort" role="tabpanel" aria-labelledby="t-kort" hidden>
+<style>
+.mapbox{position:relative;background:#cfdde8;border:1px solid var(--line);border-radius:12px;overflow:hidden;height:min(80vh,820px);touch-action:none;cursor:grab}
+.mapbox.drag{cursor:grabbing}
+.mapbox #mapsvg{display:block;width:100%;height:100%}
+.mapbox .land{fill:#f6f3ec;stroke:#9fb2c3;stroke-width:1}
+.mapbox .coast{fill:none;stroke:#9fb2c3;stroke-linejoin:round}
+.mapbox .road{fill:none;stroke:#d9c7b3;stroke-linecap:round}
+.mapbox .town{font:600 italic 15px var(--serif);fill:#7a8796;letter-spacing:.04em;pointer-events:none}
+.mapbox .pin{cursor:pointer}
+.mapbox .pin circle{stroke:#fff}
+.mapbox .pin.hot circle{stroke:#f0c38a;filter:drop-shadow(0 0 6px rgba(240,195,138,.9))}
+.mapbox .pin:hover circle,.mapbox .pin:focus circle{stroke:var(--ink)}
+.mapctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.mapctl button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 20px var(--sans);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.mapmode{position:absolute;left:12px;top:12px;z-index:2;display:flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.mapmode button{border:0;background:none;border-radius:999px;padding:7px 14px;font:500 15px var(--sans);color:var(--ink);cursor:pointer}
+.mapmode button[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
+.playbtn{position:absolute;left:12px;bottom:14px;z-index:4;display:flex;gap:8px;align-items:center;border:0;border-radius:999px;padding:11px 18px 11px 14px;background:#f0c38a;color:#1d2a38;font:600 16px var(--sans);cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.3)}
+.playbtn[hidden]{display:none}
+.tourbar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;display:flex;gap:4px;align-items:center;background:rgba(20,32,46,.88);color:#fff;border-radius:999px;padding:5px 8px;box-shadow:0 3px 12px rgba(0,0,0,.3)}
+.tourbar[hidden]{display:none}
+.tourbar button{width:40px;height:40px;border:0;border-radius:50%;background:none;color:#fff;font-size:17px;cursor:pointer}
+.tourbar button:hover{background:rgba(255,255,255,.14)}
+.tourbar span{font:500 14px var(--sans);padding:0 8px;min-width:58px;text-align:center}
+.tourside{position:absolute;left:0;top:0;bottom:0;width:min(440px,44%);z-index:3;color:#fff;padding:70px 90px 80px 28px;display:flex;flex-direction:column;justify-content:center;gap:10px;
+  background:linear-gradient(to right,rgba(25,44,66,.97) 0%,rgba(25,44,66,.94) 62%,rgba(25,44,66,0) 100%);transform:translateX(-105%);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s;pointer-events:none}
+.tourside.on{transform:none;opacity:1;pointer-events:auto}
+.tourside img{width:100%;max-height:38%;object-fit:cover;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tourside .ph0{width:100%;aspect-ratio:16/10;max-height:38%;border-radius:8px;background:rgba(255,255,255,.08)}
+.tourside .ph0 svg{width:100%;height:100%}
+.tourside .yr{font:700 44px/1 var(--serif);color:#f0c38a;margin:6px 0 0}
+.tourside h3{font:600 28px/1.15 var(--serif);margin:0;color:#fff}
+.tourside p{margin:0;color:#dbe3ec;font-size:16px}
+.tourside .mat{color:#fff;font-weight:600}
+.tourside .note{font-style:italic;color:#c7d2de}
+.tourside .open{align-self:flex-start;margin-top:6px;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:7px 14px;font:500 15px var(--sans);cursor:pointer}
+@media (max-width:700px){.tourside{width:100%;top:auto;height:62%;padding:24px 20px 76px;justify-content:flex-end;background:linear-gradient(to top,rgba(25,44,66,.97) 0%,rgba(25,44,66,.92) 70%,rgba(25,44,66,0) 100%);transform:translateY(105%)}.tourside img,.tourside .ph0{max-height:34%}.tourside .yr{font-size:34px}.tourside h3{font-size:23px}}
+.mapattr{position:absolute;right:8px;bottom:6px;z-index:2;font-size:12px;color:#fff;text-shadow:0 0 3px #000;pointer-events:none}
+.mapbox.sat{background:#2c3a46}
+.mapbox.sat .town{fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.65)}
+.maptip{position:absolute;z-index:3;pointer-events:none;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);width:210px;overflow:hidden;font-size:15px}
+.maptip img{display:block;width:100%;height:120px;object-fit:cover;background:var(--tint)}
+.maptip div{padding:8px 10px}
+.maptip b{display:block;font:600 17px var(--serif)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 2px 0;font-size:15px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mapbox{background:#14202c}:root:not([data-theme="light"]) .mapbox .land{fill:#24313f;stroke:#3a4b5c}:root:not([data-theme="light"]) .mapbox .road{stroke:#46586a}}
+:root[data-theme="dark"] .mapbox{background:#14202c}:root[data-theme="dark"] .mapbox .land{fill:#24313f;stroke:#3a4b5c}:root[data-theme="dark"] .mapbox .road{stroke:#46586a}
+</style>
+  <div class="mapbox" id="mapbox"><div class="mapctl"><button type="button" id="mz-in" aria-label="Þysja inn">+</button><button type="button" id="mz-out" aria-label="Þysja út">−</button><button type="button" id="mz-reset" aria-label="Sýna allt" style="font-size:15px">⤢</button></div><div class="mapmode" role="group" aria-label="Kortagerð"><button type="button" data-mode="sat" aria-pressed="true">Loftmynd</button><button type="button" data-mode="draw" aria-pressed="false">Teikning</button></div><button type="button" class="playbtn" id="tour-play"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg><span>Spila ferðalag</span></button>
+<div class="tourbar" id="tourbar" hidden><button type="button" id="tour-prev" aria-label="Fyrra hús">⏮</button><button type="button" id="tour-pause" aria-label="Hlé">⏸</button><button type="button" id="tour-next" aria-label="Næsta hús">⏭</button><span id="tour-pos"></span><button type="button" id="tour-stop" aria-label="Stöðva">✕</button></div>
+<aside class="tourside" id="tourside" aria-live="polite"></aside>
+<div class="mapattr" id="mapattr">Myndir: Esri, Maxar, Earthstar Geographics</div><svg id="mapsvg" aria-label="Kort af höfuðborgarsvæðinu með húsunum"></svg><div class="maptip" id="maptip" hidden></div></div>
+  <div class="legend" id="legend"></div>
+</div>
+
+<!-- Auglýsingar -->
+<div class="wrap panel" id="p-auglysingar" role="tabpanel" aria-labelledby="t-auglysingar" hidden>
+<style>
+.adnote{max-width:46em;color:var(--muted);margin:0 0 16px}
+.yearblk{border-top:2px solid var(--ink);padding:14px 0 6px;display:grid;grid-template-columns:110px 1fr;gap:6px 22px}
+.yearblk h3{font:600 38px/1 var(--serif);color:var(--brick)}
+.yearblk h3 small{display:block;font:400 15px var(--sans);color:var(--muted);margin-top:6px}
+.ads{list-style:none;margin:0;padding:0}
+.ad{display:grid;grid-template-columns:170px 1fr auto;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ad .when{font-weight:600}
+.ad .where{color:var(--muted);font-size:15px;display:block;font-weight:400}
+.ad .tx{overflow-wrap:anywhere}
+.ad .clip{grid-column:1/-1;margin-top:6px}
+.ad .clip button{display:block;border:1px solid var(--line);padding:0;background:none;cursor:zoom-in;border-radius:4px;overflow:hidden;max-width:360px}
+.ad .clip img{display:block;width:100%;height:auto}
+#dlg-clip{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+#dlg-clip::backdrop{background:rgba(0,0,0,.7)}
+#dlg-clip img{display:block;max-width:96vw;max-height:92vh;margin:auto;background:#fff}
+.press{max-width:980px;margin:0 auto}
+.press-head{text-align:center;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:14px 0 12px;margin:6px 0 30px}
+.press-head h2{font:700 clamp(30px,5vw,46px)/1 var(--serif);letter-spacing:.01em}
+.press-head p{margin:8px 0 0;font:500 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.clipgrid{columns:2 340px;column-gap:28px}
+.clipc{display:block;width:100%;margin:0 0 28px;padding:0;border:0;background:none;cursor:zoom-in;break-inside:avoid;text-align:left}
+.clipc img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:box-shadow .2s ease,transform .2s ease}
+.clipc:hover img,.clipc:focus-visible img{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.14)}
+@media (max-width:760px){.yearblk{grid-template-columns:1fr}.ad{grid-template-columns:1fr}}
+</style>
+  <div class="press"><header class="press-head"><h2 data-k="adsTitle">Kristjánssynir í blöðunum</h2><p data-k="adsSub">Úrklippur úr dagblöðum</p></header><div id="ads"></div></div>
+</div>
+
+<!-- Myndir -->
+<div class="wrap panel" id="p-myndir" role="tabpanel" aria-labelledby="t-myndir" hidden>
+<style>
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.ph{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--tint)}
+.ph figcaption{padding:10px 14px 12px;font-size:16px}
+.ph figcaption b{display:block;font:600 19px var(--serif)}
+.ph figcaption span{color:var(--muted);display:block}
+.sendbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:0 0 20px;padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.sendbar p{margin:0;flex:1 1 280px}
+.queue{border:2px solid var(--brick);border-radius:8px;padding:16px 18px;margin:0 0 24px;background:var(--paper)}
+.queue h3{font-size:22px;margin-bottom:10px}
+.qi{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.qi img{width:150px;height:112px;object-fit:cover;border-radius:4px;background:var(--tint)}
+.qi .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.msg{margin:10px 0 0;font-size:16px}
+@media (max-width:560px){.qi{grid-template-columns:1fr}}
+</style>
+  <p class="count" id="m-count" aria-live="polite"></p>
+  <div class="pg" id="gallery"></div>
+</div>
+
+<!-- Stjórnborð -->
+<div class="wrap panel" id="p-stjorn" role="tabpanel" aria-labelledby="t-stjorn" hidden>
+<style>
+.admintab[aria-selected="false"]{color:var(--brick)}
+.adm{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:start}
+.adm nav{position:sticky;top:84px;display:flex;flex-direction:column;gap:4px}
+.adm nav button{text-align:left;background:none;border:0;border-radius:8px;padding:10px 14px;font:500 17px var(--sans);color:var(--ink);cursor:pointer}
+.adm nav button[aria-current="true"]{background:var(--navy);color:var(--paper)}
+.adm nav button:hover:not([aria-current="true"]){background:var(--tint)}
+.adm .note{font-size:15px;color:var(--muted);margin:14px 4px 0}
+.asec{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px 26px}
+.asec[hidden]{display:none}
+.asec h2{font-size:28px;margin:0 0 4px}
+.asec .lead{color:var(--muted);margin:0 0 20px}
+.asec .fld textarea{min-height:150px;resize:vertical;line-height:1.5}
+.abar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 0}
+.saved{font-size:15px;color:var(--muted)}
+.hlist{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.hrow{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.hrow img,.hrow .ph0{width:72px;height:50px;object-fit:cover;border-radius:4px;background:var(--tint);display:block}
+.hrow .ph0 svg{width:100%;height:100%}
+.hrow b{display:block;font-weight:600}
+.hrow span{color:var(--muted);font-size:15px}
+.pmgr{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 16px}
+.pm{position:relative;width:150px}
+.pm img{width:150px;height:108px;object-fit:cover;border-radius:6px;display:block;background:var(--tint);border:1px solid var(--line)}
+.pm.wide,.pm.wide img{width:180px;height:auto}
+.pm .cv{position:absolute;top:6px;left:6px;background:var(--brick);color:#fff;font-size:12px;padding:2px 7px;border-radius:999px}
+.pm .ctl{display:flex;gap:4px;margin-top:6px}
+.pm .ctl button{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 0;cursor:pointer;font-size:15px;color:var(--ink)}
+.pm .ctl button:hover{background:var(--tint)}
+.pm .ctl .x{color:var(--brick)}
+.addtile{width:150px;height:108px;border:2px dashed var(--line);border-radius:6px;display:grid;place-items:center;text-align:center;color:var(--muted);cursor:pointer;background:none;font:500 15px var(--sans)}
+.addtile:hover{border-color:var(--brick);color:var(--brick)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media (max-width:820px){.adm{grid-template-columns:1fr}.adm nav{position:static;flex-direction:row;flex-wrap:wrap}.g2{grid-template-columns:1fr}}
+</style>
+<div class="adm">
+  <nav aria-label="Stjórnborð">
+    <button data-s="texti" aria-current="true">Textar</button>
+    <button data-s="hus">Húsin</button>
+    <button data-s="augl">Auglýsingar</button>
+    <button data-s="thorir">Mynd af Þóri</button>
+    <button data-s="bida">Innsendar myndir<span id="n-bida"></span></button>
+    <button data-s="sogur">Sögur<span id="n-sogur"></span></button>
+    <p class="note">Þetta svæði er falið. Aðeins ritstjórar komast hingað. Breytingar birtast strax þegar þú vistar.</p>
+    <button class="btn ghost small" type="button" id="adm-back" style="margin:10px 4px 0">← Til baka á síðuna</button>
+  </nav>
+  <div>
+    <section class="asec" data-sec="texti">
+      <h2>Textar</h2><p class="lead">Breyttu textanum á síðunni. Auð lína á milli býr til nýja málsgrein.</p>
+      <form id="txt-form"></form>
+    </section>
+    <section class="asec" data-sec="hus" hidden>
+      <h2>Húsin</h2><p class="lead">Smelltu á hús til að breyta upplýsingum og myndum, eða bættu nýju húsi við.</p>
+      <div class="abar" style="margin:0 0 14px"><button class="btn" id="add-house">+ Bæta við húsi</button><input id="hq" type="search" placeholder="Leita…" style="font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)"></div>
+      <div class="hlist" id="hlist"></div>
+    </section>
+    <section class="asec" data-sec="augl" hidden>
+      <h2>Auglýsingar</h2><p class="lead">Bættu við úrklippum, raðaðu þeim með örvunum eða fjarlægðu þær.</p>
+      <div class="pmgr" id="ad-mgr"></div><p class="saved" id="ad-msg"></p>
+    </section>
+    <section class="asec" data-sec="thorir" hidden>
+      <h2>Mynd af Þóri</h2><p class="lead">Myndin efst á forsíðunni.</p>
+      <div id="por-mgr"></div><p class="saved" id="por-msg"></p>
+    </section>
+    <section class="asec" data-sec="sogur" hidden>
+      <h2>Sögur</h2><p class="lead">Sögur sem ættingjar hafa skrifað við húsin. Þú getur eytt því sem á ekki heima hér.</p>
+      <div id="sogur-mgr"></div>
+    </section>
+    <section class="asec" data-sec="bida" hidden>
+      <h2>Innsendar myndir</h2><p class="lead">Myndir frá ættingjum birtast ekki fyrr en þú samþykkir þær.</p>
+      <div id="queue"></div>
+      <h3 style="font-size:22px;margin:26px 0 8px">Samþykktar myndir</h3>
+      <div class="pmgr" id="ok-mgr"></div>
+    </section>
+  </div>
+</div>
+</div>
+</section>
+</main>
+
+
+
+<dialog id="dlg-clip"><img alt="Auglýsing" id="clip-img"></dialog>
+<dialog id="dlg-house">
+<style>
+dialog{border:1px solid var(--line);border-radius:10px;padding:0;background:var(--paper);color:var(--ink);width:min(680px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(10,16,24,.6)}
+.dh{padding:0 0 20px}
+.dh .big{aspect-ratio:16/10;background:var(--tint);display:block;width:100%;object-fit:cover}
+.dh .big svg{display:block;width:100%;height:100%}
+.dh .in{padding:16px 22px 0}
+.dh h2{font-size:30px}
+.dh .yr{font:600 20px var(--sans);color:var(--brick);margin:6px 0}
+.dh p{margin:6px 0}
+.thumbs{display:flex;gap:8px;padding:10px 22px 0;overflow-x:auto}
+.thumbs button{border:2px solid transparent;padding:0;background:none;border-radius:4px;cursor:pointer}
+.thumbs button[aria-current="true"]{border-color:var(--brick)}
+.thumbs img{display:block;width:84px;height:62px;object-fit:cover;border-radius:2px}
+.dh .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dclose{position:absolute;top:10px;right:10px}
+.fld{display:flex;flex-direction:column;gap:4px;margin:0 0 14px;font-weight:500;font-size:16px}
+.fld input,.fld select,.fld textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.fld small{font-weight:400;color:var(--muted)}
+.stories{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.stories h3{font-size:22px;margin:0 0 8px}
+.story{background:var(--bg);border-radius:8px;padding:10px 14px;margin:0 0 10px}
+.story p{margin:0 0 4px;white-space:pre-wrap}
+.story small{color:var(--muted)}
+.story .del{float:right;background:none;border:0;color:var(--brick);cursor:pointer;font-size:14px}
+.sform textarea{min-height:90px}
+
+</style>
+<div class="dh" id="house-body"></div>
+</dialog>
+
+<dialog id="dlg-edit"><form class="dh" id="edit-form" style="padding:22px" method="dialog"></form></dialog>
+<input type="file" id="up-any" accept="image/*" multiple hidden>
+<dialog id="dlg-send">
+<form id="send-form" class="dh" style="padding:22px">
+  <h2>Senda inn mynd frá framkvæmdunum</h2>
+  <p style="color:var(--muted)">Gamlar myndir frá byggingartímanum eru sérstaklega vel þegnar, en allar myndir af húsunum eru velkomnar. Myndin birtist þegar hún hefur verið samþykkt.</p>
+  <label class="fld" for="s-house">Hvaða hús?<select id="s-house"></select></label>
+  <label class="fld" for="s-file">Mynd<input id="s-file" type="file" accept="image/*" required></label>
+  <label class="fld" for="s-cap">Hvað sýnir myndin?<small>Til dæmis ártal og hverjir eru á myndinni.</small><textarea id="s-cap" rows="3" maxlength="400" placeholder="T.d. „Uppsteypa sumarið 1974, Þórir og Kristján við mótin“"></textarea></label>
+  <label class="fld" for="s-by">Þitt nafn<input id="s-by" type="text" maxlength="80" required></label>
+  <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="s-go" type="submit">Senda</button><button class="btn ghost" type="button" id="s-cancel">Hætta við</button></div>
+  <p class="msg" id="s-msg" role="status"></p>
+</form>
+</dialog>
+
+
+<style>
+@media (max-width:600px){
+  .wrap{padding:0 14px}
+  .topnav .wrap{min-height:56px;gap:6px}
+  .tab{padding:7px 11px;font-size:15px}
+  .mast{padding:22px 0 4px!important}
+  .mast h1{font-size:34px}
+  .mast .sub{font-size:18px}
+  .portrait{max-width:78%;margin:4px auto 0;border-width:6px;transform:rotate(1deg)}
+  .about{padding-top:12px!important}
+  .about .cols{gap:14px}
+  .about article{padding:16px 16px}
+  .about h2{font-size:23px}
+  .facts{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 14px;padding:14px 16px!important}
+  .facts dd{font-size:23px}
+  .facts dt{font-size:13.5px;line-height:1.3}
+  .callout{padding:16px;gap:10px;border-radius:10px}
+  .callout h2{font-size:21px}
+  .callout p{font-size:15.5px}
+  .callout .btn{width:100%}
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tools label:first-child{grid-column:1/-1}
+  .tools input,.tools select{min-width:0;width:100%}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card .body{padding:9px 10px 11px}
+  .card h3{font-size:16.5px;line-height:1.2}
+  .card .yr{font-size:15px}
+  .card .ty{font-size:13.5px}
+  .mapbox{height:72vh;border-radius:10px}
+  .mapmode{left:8px;top:8px}
+  .mapmode button{padding:6px 11px;font-size:14px}
+  .mapctl{right:8px;top:8px}
+  .mapctl button{width:36px;height:36px}
+  .playbtn{left:8px;bottom:10px;padding:9px 14px 9px 11px;font-size:15px}
+  .tourbar{bottom:10px;padding:3px 6px}
+  .tourbar button{width:36px;height:36px}
+  .tourside{height:auto!important;max-height:58%;padding:28px 16px 64px!important;gap:6px!important;display:grid!important;grid-template-columns:96px 1fr;column-gap:14px;align-content:end}
+  .tourside img,.tourside .ph0{grid-row:1/span 3;width:96px!important;height:96px;max-height:none!important;aspect-ratio:auto;align-self:start}
+  .tourside .yr{font-size:28px!important}
+  .tourside h3{font-size:20px!important}
+  .tourside p{font-size:14.5px;grid-column:2}
+  .tourside .mat,.tourside .note,.tourside .open{grid-column:1/-1}
+  .tourside .note{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  dialog:not(#dlg-clip){width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;margin:0;border-radius:0;border:0}
+  .press-head h2{font-size:28px}
+  .clipgrid{columns:1}
+  .legend{font-size:13.5px;gap:6px 12px}
+  .mapattr{bottom:56px;font-size:10.5px}
+}
+</style>
+<script>
+/* ---------- gögn: hús ----------
+ nafn|bær|ár sem sýnt er|raðár|tegund|íbúðir|athugasemd
+ E einbýli, R rað- eða parhús, F fjölbýli, A atvinnuhúsnæði, X annað, U íbúðarhús (tegund óstaðfest) */
+const HOUSE_DATA = `Suðurvangur 2|Hafnarfjörður|1969|1969|F|9||599900
+Selbrekka 24|Kópavogur|1972|1972|E|1||142000
+Furugrund 28|Kópavogur|1975|1975|F|4||281000
+Norðurvangur 19|Hafnarfjörður|1973|1973|E|1||140950
+Skeljanes 2|Reykjavík|1982|1982|F|2|Byggingarár óstaðfest.|195150
+Sefgarðar 12|Seltjarnarnes|1979|1979|E|1||220650
+Heiðarlundur 11|Garðabær|1975|1975|E|1||190150
+Þrastarlundur 5|Garðabær|1973|1973|E|1||155550
+Ásbúð 84–90|Garðabær|1979|1979|R|4|Raðhús. Bílskúr við nr. 90 var byggður 1980.|606750
+Ásbúð 98|Garðabær|1980|1980|E|1||202600
+Dalsbyggð 11|Garðabær|1980|1980|E|1||190350
+Dalsbyggð 18|Garðabær|1982|1982|F|2||226550
+Breiðvangur 3|Hafnarfjörður|1978|1978|F|11||757050
+Breiðvangur 24–26|Hafnarfjörður|1974|1974|F|16|Tvö hús með 8 íbúðum hvort.|1230500
+Kjarrvegur 1|Reykjavík|1983|1983|E|1||186450
+Víðihlíð 13|Reykjavík|1983|1983|F|2|Bílskúr var byggður 1984.|219650
+Meistaravellir 17|Reykjavík|1981|1981|F|18||1103850
+Framnesvegur 62|Reykjavík|1985|1985|F|12||821080
+Bleikjukvísl 24|Reykjavík|1984|1984|E|1||205050
+Miðhús 1|Reykjavík|1991|1991|E|1||141050
+Miðhús 3|Reykjavík|1991|1991|E|1||145300
+Miðhús 5|Reykjavík|1991|1991|E|1||138800
+Bitabær – Ásgarður|Garðabær|1982|1982|X|1|Söluskáli.|
+Vesturvangur 7|Hafnarfjörður|1978|1978|E|1||183550
+Sævangur 26|Hafnarfjörður|1979|1979|E|1||143650
+Langamýri 22|Garðabær|1987|1987|F|8|Hús 22A–D.|660700
+Langamýri 24|Garðabær|1987|1987|F|9||693600
+Háihvammur 13|Hafnarfjörður|1981|1981|E|1||184150
+Hvammabraut 6|Hafnarfjörður|1984|1984|F|8||475650
+Hæðarbyggð 10|Garðabær|1978|1978|E|1||180300
+Hæðarbyggð 17|Garðabær|1979|1979|E|1||208750
+Holtsbúð 93|Garðabær|1977|1977|F|2|Heimilisfangið er með spurningarmerki í upprunalega listanum.|220350
+Hrísmóar 11|Garðabær|1984|1984|F|6||574250
+Suðurvangur 15–17|Hafnarfjörður|1989|1989|F|12|Tvö hús með 6 íbúðum hvort.|813050
+Hlíðarhjalli 54|Kópavogur|1988|1988|E|1||196400
+Traðarberg|Hafnarfjörður|1991|1991|U||Húsnúmer er ekki þekkt.|
+Digranesvegur|Kópavogur|1991|1991|U||Húsnúmer er ekki þekkt og heimilisfangið er með spurningarmerki í listanum.|
+Nónhæð 2|Garðabær|1991–92|1991|F|7||548900
+Bæjarhraun 18|Hafnarfjörður|1992|1992|A|1|Verslun og skrifstofur. Fasteignaskrá sýnir 1991.|269700
+Endurbætur á tröppum Fríkirkjunnar|Hafnarfjörður|1992|1992|X||Viðhaldsverkefni, ekki nýbygging.|
+Háholt 12|Hafnarfjörður|1992|1992|F|8|Fasteignaskrá sýnir 1993.|492250
+Háholt 10|Hafnarfjörður|1993|1993|F|8|Fasteignaskrá sýnir 1994.|493450
+Bæjarhraun 20|Hafnarfjörður|1994|1994|A|3|Iðnaðar- og skrifstofuhús. Fasteignaskrá sýnir 1988–1989, sem á eftir að skýra.|457650
+Engjahlíð 5|Hafnarfjörður|1995|1995|F|11|Fasteignaskrá sýnir 1996.|675050
+Klukkuberg 1a og 1b|Hafnarfjörður|1996|1996|R|2|Parhús, sýnt á Byggingadögum 1997.|268350
+Gnitaheiði 8–14|Kópavogur|1998|1998|U|4|Fjögur hús skráð í fasteignaskrá, nr. 8–14.|527250
+Vallarbraut 1|Seltjarnarnes|1998|1998|U|1||147450
+Brúnás 17|Garðabær|1999|1999|U|1||203450
+Arnarás 1–3|Garðabær|2000|2000|U|8||700700
+Arnarás 2–4|Garðabær|2000|2000|U|8||715500
+Blikaás 23–25–27|Hafnarfjörður|2000|2000|R|18|Auglýst sem parhús árið 2002.|1337900
+Erluás 74|Hafnarfjörður|2001–02|2001|E|1|Fasteignaskrá sýnir 2003.|167350
+Kríuás 19|Hafnarfjörður|2001–02|2001|F|14|Fasteignaskrá sýnir 2002.|998650
+Daggarvellir 6a og 6b|Hafnarfjörður|2003–04|2003|U|28||1925850
+Strandgata 43|Hafnarfjörður|2004–05|2004|U|6||403850
+Reykjavíkurvegur 52a og 52b|Hafnarfjörður|2005–07|2005|F|30|Fasteignaskrá sýnir 2007.|2606300
+Lynghólar 2–10|Garðabær|2008–10|2008|R|5|Fasteignaskrá sýnir 2011.|874500
+Eskivellir 19|Hafnarfjörður|2008–09|2008|U|16||1107550
+Kirkjulundur 12 og 14|Garðabær|2012|2012|F|32|Í nýjum miðbæ Garðabæjar. Alls 32 íbúðir.|3168400`;
+
+/* ---------- gögn: auglýsingar ----------
+ ár|mán|dagur|blað(M Morgunblaðið, F Fréttablaðið, P Fjarðarpósturinn, A Arkitektúr og skipulag)|síða|id á tímarit.is|texti */
+const AD_DATA = `1974|9|25|M|11|1456117|Kristjánssynir h.f. Verð á 5. herb. íbúðum kr. 4,650 þús.
+1984|5|8|M|12|1592533|Byggingaraðili Kristjánssynir hf.
+1985|5|7|M|12|1611214|Byggingaraðili Kristjánssynir hf.
+1985|5|21|M|13|1612111|Byggingaraðili Kristjánssynir hf. Teikningar á skrifstofunni.
+1985|11|10|M|20|1622262|Byggjendur: Kristjánssynir hf. Teikningar á skrifst.
+1986|6|15|M|21|1635023|Byggjandi: Kristjánssynir hf. Óðinsgötu 4, símar 11540 og 21700.
+1986|7|20|M|15|1636985|Byggingaraðili: Kristjánssynir hf. Opið kl. 1-3, Óðinsgötu 4.
+1987|4|5|M|20|1653150|Kristjánssynir hf. Einstakt tækifæri til að eignast sína fyrstu íbúð.
+1988|12|18|M|B|1695254|Byggjandi: Kristjánssynir hf. Upplýsingar: Strandgötu 28, Hafnarfirði.
+1989|1|11|M|13|1696455|Byggjandi Kristjánssynir hf. Upplýsingar: Strandgötu 28, Hafnarfirði.
+1989|1|18|M|10|1696836|Byggjandi Kristjánssynir hf.
+1989|1|28|M|10|1697368|Byggjandi Kristjánssynir hf. Upplýsingar: Strandgötu 28.
+1989|2|7|M|11|1697881|Byggjandi Kristjánssynir hf.
+1989|2|22|M|12|1698718|Byggjandi Kristjánssynir hf. Upplýsingar: Strandgötu 28.
+1990||0|A|27|7803970|Byggaðili: Kristjánssynir hf. Ábyrg þjónusta í áratugi.
+1990|2|11|M|B|1717690|Byggingaraðili: Kristjánssynir hf. Hraunhamar, Reykjavíkurvegi 72.
+1990|2|14|M|11|1717793|Setbergsland. Fullbúnar íbúðir til afhendingar 1. júní.
+1990|2|18|M|B|1718045|Fagrihvammur. 106 fm 4ra herb. íbúð á 1. hæð.
+1990|2|21|M|13|1718147|Setbergsland. Fullbúnar íbúðir, 2ja, 3ja, 5 og 6 herb.
+1990|2|25|M|B|1718402|Fagrihvammur. 106 fm 4ra herb. íbúð á 1. hæð.
+1990|2|28|M|13|1718511|Setbergsland. Fullbúnar íbúðir, þrjár seldar.
+1990|3|4|M|B|1718777|Fagrihvammur. 106 fm 4ra herb. íbúð, til afhendingar strax.
+1990|3|7|M|13|1718879|Setbergsland. Ein 5 herb. og tvær 2ja herb. eftir.
+1990|3|11|M|B|1719154|Setbergsland. Ein 5 herb. og tvær 2ja herb. eftir.
+1990|3|14|M|13|1719267|Setbergsland. Ein 5 herb. og tvær 2ja herb. eftir.
+1990|3|18|M|B|1719533|Setbergsland. Ein 5 herb. og ein 2ja herb. eftir.
+1990|3|21|M|13|1719635|Setbergsland. Ein 5 herb. og ein 2ja herb. Verð frá 6,3 millj.
+1990|3|25|M|B|1719897|Setbergsland. Ein 5 herb. og ein 2ja herb. eftir.
+1990|3|28|M|13|1720007|Setbergsland. Ein 5 herb. og ein 2ja herb. Verð frá 6,3 millj.
+1990|4|1|M|B|1720298|Setbergsland. Ein 5 herb. og ein 2ja herb. Fagrihvammur, 166 fm.
+1990|4|1|M|B|1720295|Nýjar 2ja og 3ja herb. íbúðir með góðu útsýni, tilbúnar undir tréverk.
+1990|4|4|M|11|1720413|Setbergsland. Ein 5 herb. og ein 2ja herb. Verð frá 6,3 millj.
+1990|4|8|M|B|1720725|Dalhús 6063. Stórglæsilegt parhús á tveimur hæðum, 5 svefnherb.
+1990|4|8|M|B|1720733|Setbergsland. Ein 5 herb. og ein 2ja herb. til afhendingar 1. júní.
+1990|4|18|M|12|1721014|Setbergsland. Ein 5 herb. og ein 2ja herb. til afhendingar 1. júlí.
+1990|4|22|M|B|1721258|Setbergsland. Ein 5 herb. fullbúin „penthouse“-íbúð, 8,8 millj.
+1990|4|22|M|B|1721269|Dalhús 6063. Stórglæsilegt parhús á tveimur hæðum.
+1990|4|25|M|11|1721377|Setbergsland. Ein 5 herb. og ein 2ja herb. Verð frá 6,3 millj.
+1990|4|29|M|B|1721669|Dalhús 6063. Stórglæsilegt parhús á tveimur hæðum.
+1990|4|29|M|B|1721672|Setbergsland. Ein 5 herb. „penthouse“-íbúð, 8,8 millj.
+1990|5|6|M|C|1722038|Setbergsland. Ein 5 herb. „penthouse“-íbúð, 8,8 millj.
+1990|5|6|M|C|1722023|Vagnhöfði 9036. Iðnaðarhúsnæði, um 1000 fm á tveimur hæðum.
+1990|5|9|M|11|1722153|Setbergsland. Ein 5 herb. og ein 2ja herb. Verð frá 6,3 millj.
+1990|5|13|M|B|1722447|Dalhús 6063. Stórglæsilegt parhús á tveimur hæðum.
+1990|5|13|M|B|1722454|Setbergsland. Ein 5 herb. „penthouse“-íbúð, 8,8 millj.
+1990|5|16|M|12|1722566|Setbergsland. Ein 5 herb. og ein 2ja herb. Verð frá 6,3 millj.
+1990|5|20|M|B|1722885|Setbergsland. Ein 5 herb. „penthouse“-íbúð og 2ja herb.
+1990|5|20|M|B|1722873|Dalhús 6063. Stórglæsilegt parhús á tveimur hæðum.
+1990|5|27|M|B|1723379|Atvinnuhúsnæði og fyrirtæki. Vantar 500 fm í Kópavogi.
+1990|5|27|M|B|1723383|Setbergsland. Ein 5 herb. „penthouse“-íbúð og 2ja herb.
+1990|5|30|M|12|1723518|Setbergsland. Ein 5 herb. og ein 2ja herb. til afhendingar 1. júlí.
+1990|6|6|M|11|1723873|Setbergsland. Ein 5 herb. og ein 2ja herb. til afhendingar 1. júlí.
+1990|6|10|M|B|1724172|Setbergsland. Ein 5 herb. „penthouse“-íbúð og 2ja herb.
+1990|6|10|M|B|1724175|Dalhús 6063. Stórglæsilegt parhús á tveimur hæðum.
+1990|6|20|M|12|1724666|Setbergsland. Ein 5 herb. og ein 2ja herb. til afhendingar 1. júlí.
+1990|6|24|M|B|1724913|Atvinnuhúsnæði til sölu ef viðunandi tilboð fæst.
+1990|6|24|M|B|1724916|Setbergsland. Ein 5 herb. „penthouse“-íbúð og 2ja herb.
+1990|6|27|M|12|1725038|Setbergsland. Ein 5 herb. og ein 2ja herb. til afhendingar fljótlega.
+1990|7|1|M|B|1725297|Byggingarlóð fyrir tvíbýli í vesturbæ Reykjavíkur. Teikningar fylgja.
+1990|7|1|M|B|1725309|Setbergsland. 2ja herb. fullbúin íbúð til afhendingar strax, 6,4 millj.
+1990|7|8|M|B|1725673|Byggingarlóð 15018 fyrir tvíbýli í vesturbæ Reykjavíkur.
+1990|7|8|M|B|1725671|Setbergsland. 2ja herb. fullbúin íbúð til afhendingar strax.
+1990|7|11|M|11|1725789|Setbergsland. Ein 5 herb. og ein 2ja herb. til afhendingar fljótlega.
+1990|7|15|M|B|1726037|Byggingarlóð 15019 við Baughús. Samþykktar teikningar fylgja.
+1990|7|15|M|B|1726034|Setbergsland. 2ja herb. íbúð til afhendingar strax, 6,4 millj.
+1990|7|18|M|11|1726145|Setbergsland. Ein 5 herb. og ein 2ja herb. Hagstætt verð.
+1990|7|22|M|B|1726409|Byggingarlóð 15019 við Baughús. Öll gjöld greidd.
+1990|7|22|M|B|1726406|Fagrihvammur. 166 fm 6 herb. „penthouse“-íbúð.
+1990|7|25|M|11|1726509|Fagrihvammur, 6 herb. íbúðir. Hvaleyrarholt, 3ja og 4ra herb.
+1990|7|29|M|B|1726735|Byggingarlóð 15019 við Baughús. Öll gjöld greidd.
+1990|7|29|M|B|1726740|Fagrihvammur. 166 fm 6 herb. „penthouse“-íbúð.
+1990|8|1|M|11|1726845|Fagrihvammur, 6 herb. íbúðir, 8,4 millj. Hvaleyrarholt.
+1990|8|12|M|B|1727322|Fagrihvammur. 166 fm 6 herb. „penthouse“-íbúð.
+1990|8|12|M|B|1727335|Byggingarlóð 15019 við Baughús. Öll gjöld greidd.
+1990|8|19|M|B|1727697|Fagrihvammur. 166 fm 6 herb. íbúð og 180 fm 6 herb. íbúð.
+1990|8|19|M|B|1727679|Byggingarlóð 15019 við Baughús. Öll gjöld greidd.
+1990|8|22|M|12|1727798|Fagrihvammur, 6 herb. „penthouse“-íbúðir, 8,4 millj.
+1990|8|26|M|B|1728041|Byggingarlóð 15019 við Baughús. Öll gjöld greidd.
+1990|9|2|M|B|1728431|Álftanes. Lóð 15017 við Sjávargötu, tilbúin til uppsláttar.
+1990|9|9|M|B|1728857|Byggaðili: Kristjánssynir hf.
+1994|4|29|M|B|1805594|Nónhæð í Garðabæ. Aðeins tvær endaíbúðir eftir.
+1994|5|1|M|35|1805698|Glæsilegt 192 fm endaraðhús með innbyggðum bílskúr.
+1994|5|6|M|B|1806016|Nónhæð í Garðabæ. Aðeins tvær endaíbúðir eftir.
+1994|5|20|M|C|1806880|Byggaðili Kristjánssynir. Sléttahraun, laus íbúð.
+1997|4|22|M|C|1877241|Byggingaraðilar Kristjánssynir. Hraunbrún, endaraðhús.
+1997|9|2|M|C|1886263|Byggingaraðilar Kristjánssynir. Brattakinn, einbýli með bílskúr.
+1997|9|9|M|C|1886765|Byggingaraðilar Kristjánssynir. Brattakinn, einbýli með bílskúr.
+1997|9|16|M|C|1887223|Byggingaraðilar Kristjánssynir. Þrastahraun, einbýli.
+1998|5|14|M|16|1905177|Kristjánssynir ehf. í fararbroddi byggingaraðila um áratuga skeið.
+1998|5|16|M|42|1905315|Byggingaraðilar Kristjánssynir byggingarfélag ehf. Sýning laugardag og sunnudag.
+1998|5|26|M|D|1906182|Byggingaraðili er Kristjánssynir byggingarfélag ehf. Hönnuður Ingimundur Sveinsson.
+1998|7|21|M|C|1910360|Byggingaraðilar Kristjánssynir. Furuhlíð, einbýli, 11,9 millj.
+1998|7|28|M|C|1910807|Byggingaraðilar Kristjánssynir. Furuhlíð í Hafnarfirði, 11,9 millj.
+1998|8|5|M|E|1911218|Byggingaraðilar Kristjánssynir.
+1998|8|11|M|C|1911679|Byggingaraðilar Kristjánssynir. Furuhlíð í Hafnarfirði, 11,9 millj.
+1998|8|18|M|C|1912168|Byggingaraðilar Kristjánssynir. Furuhlíð í Hafnarfirði, 11,9 millj.
+1998|9|1|M|C|1913298|Byggingaraðilar Kristjánssynir. Furuhlíð í Hafnarfirði, 11,9 millj.
+1998|9|15|M|C|1914400|Byggingaraðilar Kristjánssynir. Vallarbyggð í Hafnarfirði.
+1998|9|22|M|C|1914947|Byggingaraðilar Kristjánssynir. Brekkuhjalli í Kópavogi.
+1998|9|29|M|C|1915531|Byggingaraðilar Kristjánssynir. Brekkuhjalli í Kópavogi.
+1998|10|6|M|C|1916118|Byggingaraðilar Kristjánssynir. Vallarbyggð í Hafnarfirði.
+1998|10|13|M|C|1916671|Byggingaraðilar Kristjánssynir. Aðeins tvö hús eftir, 11,9 millj.
+1998|10|20|M|C|1917386|Byggingaraðilar Kristjánssynir. Aðeins tvö hús eftir, 11,9 millj.
+1998|10|27|M|C|1917973|Byggingaraðilar Kristjánssynir. Aðeins tvö hús eftir, 11,9 millj.
+1998|11|3|M|C|1918556|Byggingaraðilar Kristjánssynir. Aðeins tvö hús eftir, 11,9 millj.
+1998|11|10|M|D|1919165|Byggingaraðilar Kristjánssynir. Aðeins tvö hús eftir, 11,9 millj.
+1998|11|17|M|D|1919852|Byggingaraðilar Kristjánssynir. Aðeins tvö hús eftir, 11,9 millj.
+1998|11|24|M|D|1920458|Byggingaraðilar Kristjánssynir. Aðeins tvö hús eftir, 11,9 millj.
+1998|12|1|M|D|1921250|Byggingaraðilar Kristjánssynir. Aðeins tvö hús eftir, 11,9 millj.
+1998|12|15|M|C|1922724|Byggingaraðilar Kristjánssynir. Aðeins tvö hús eftir, 11,9 millj.
+1999|1|31|M|47|1926362|Byggingaraðili Kristjánssynir.
+1999|3|23|M|C|1930771|Byggingaraðilar Kristjánssynir. Útsýni. Afhending í sumar, verð frá 8,350 millj.
+1999|3|30|M|C|1931377|Byggingaraðilar Kristjánssynir. Útsýni. Afhending í sumar, verð frá 8,350 millj.
+2000|1|11|M|B|1956561|Byggingaraðili: Kristjánssynir. Brúarflöt í Garðabæ, einbýli.
+2000|1|18|M|C|1957171|Byggingaraðili: Kristjánssynir. Bæjargil, einbýli. Lyngás, 4ra herb.
+2002|3|24|M|47|3436160|Kristjánssynir ehf. Verð frá 11,150 millj. Kirkjuvegur í Hafnarfirði, einbýli.
+2002|3|26|M|17|3436306|Byggingaraðilar Kristjánssynir ehf. Verð frá 11,150 millj.
+2002|4|2|M|37|3436962|Byggingaraðilar Kristjánssynir ehf.
+2002|4|16|M|11|3439016|Kristjánssynir ehf. Blikaás, parhús til afhendingar.
+2002|4|30|M|21|3440174|Kristjánssynir ehf. Þrastarás 46, fjölbýli. Aðeins tvær íbúðir eftir.
+2007|9|16|M|43|4170608|Kristjánssynir Byggingarfélag ehf. Bæklingar á skrifstofu Hraunhamars.
+2007|9|20|P|11|5811731|Kristjánssynir Byggingarfélag ehf. Nýtt í sölu fyrir 50 ára og eldri.
+2007|9|20|P|13|5811733|Kristjánssynir Byggingarfélag ehf. Nýtt í sölu fyrir 50 ára og eldri.
+2007|9|22|M|27|4171072|Kristjánssynir Byggingarfélag ehf. Fullbúin sýningaríbúð með húsgögnum frá Egg.
+2007|9|22|M|31|4171076|Byggingaraðili: Kristjánssynir Byggingarfélag ehf. Sýningaríbúð í húsi 52B.
+2007|9|23|M|41|4171150|Kristjánssynir Byggingarfélag ehf. Fullbúin sýningaríbúð með húsgögnum frá Egg.
+2007|9|24|M|56|4171325|Nýtt í sölu. 28 stæði í bílageymslu. Byggingaraðili Kristjánssynir.
+2007|10|4|F|37|3976161|Byggingaraðili: Kristjánssynir Byggingarfélag ehf.
+2007|10|4|M|44|4172049|Byggingaraðili: Kristjánssynir Byggingarfélag ehf. Myndir á fastmark.is.
+2007|10|18|P|4|5811782|Nýtt í sölu fyrir 50 ára og eldri. Kristjánssynir Byggingarfélag ehf.
+2009|9|7|F|26|4329947|Byggingaraðili: Kristjánssynir Byggingarfélag.
+2013|8|19|F|39|6138180|Kirkjulundur 12–14, Garðabæ. Glæsilegar 3ja–4ra herb. lúxusíbúðir.
+2013|8|19|M|5|6054484|Byggingaraðili: Kristjánssynir ehf. Söluaðili Fasteignamarkaðurinn.
+2013|8|19|F|23|6138164|Byggingaraðili hússins er Kristjánssynir ehf., starfrækt frá 1971.
+2013|8|26|F|37|6138562|Kirkjulundur 12–14, Garðabæ. Glæsilegar 3ja–4ra herb. lúxusíbúðir.
+2013|9|2|F|21|6138942|Byggingaraðili: Kristjánssynir ehf. Kirkjulundur 12–14, Garðabæ.
+2013|9|9|F|21|6139334|Byggingaraðili: Kristjánssynir ehf. Kirkjulundur 12–14, Garðabæ.
+2013|9|16|F|20|6139765|Kristjánssynir ehf. 2ja herbergja, Bæjargil í Garðabæ.
+2013|9|30|F|21|6140542|Byggingaraðili: Kristjánssynir ehf. Kirkjulundur 12–14, Garðabæ.
+2013|10|7|F|19|6140948|Byggingaraðili: Kristjánssynir ehf. Kirkjulundur 12–14, Garðabæ.
+2013|10|14|F|25|6141378|Byggingaraðili: Kristjánssynir ehf. Kirkjulundur 12–14, Garðabæ.
+2013|10|21|F|21|6141814|Byggingaraðili: Kristjánssynir ehf. Þórsgata.
+2013|10|28|F|23|6142216|Byggingaraðili: Kristjánssynir ehf. Strandvegur í Sjálandi, Garðabæ.
+2013|11|4|F|20|6142661|Byggingaraðili: Kristjánssynir ehf. Bræðratunga í Kópavogi.
+2013|11|18|F|23|6143504|Byggingaraðili: Kristjánssynir ehf.
+2013|11|25|F|19|6143924|Byggingaraðili: Kristjánssynir ehf.
+2014|1|6|F|19|6146572|Byggingaraðili: Kristjánssynir ehf. Kirkjulundur.
+2014|1|13|F|25|6146946|Byggingaraðili: Kristjánssynir ehf. Kirkjulundur, opið hús miðvikudag.
+2014|3|31|F|19|6151243|Kristjánssynir ehf. Skrúðás í Garðabæ.
+2014|4|14|F|19|6152067|Kristjánssynir ehf. Nýhöfn 2–6, Sjálandi, Garðabæ. Nýjar 4ra herb. íbúðir.
+2014|4|28|F|18|6152714|Byggingaraðili: Kristjánssynir ehf.
+2014|8|18|F|20|7201984|Byggingaraðili: Kristjánssynir ehf. Kirkjulundur 12, Garðabæ.
+2014|8|25|F|22|6160996|Kristjánssynir ehf. 143,7 fm parhús á tveimur hæðum, opið hús.
+2014|9|1|F|28|6161394|Byggingaraðili: Kristjánssynir ehf. Verð frá 23,9 til 41,9 millj.
+2014|9|8|F|22|6161788|Byggingaraðili: Kristjánssynir ehf. Skógarsel, 106,7 fm íbúð.
+2014|9|15|F|22|6162236|Kristjánssynir ehf. Bolholt, skrifstofuhúsnæði til leigu.
+2014|9|22|F|22|6162628|Kristjánssynir ehf. Kirkjulundur í Garðabæ, 2ja herb. íbúð, 33,4 millj.
+2014|9|29|F|22|6163036|Byggingaraðili: Kristjánssynir ehf. Lundur 2–6 í Kópavogi, 2ja til 6 herb.
+2014|10|6|F|22|6163468|Byggingaraðili: Kristjánssynir ehf. Skógarsel, 106,7 fm íbúð.
+2014|10|20|F|18|6164296|Kristjánssynir ehf. Verð 33,4 millj.`;
+
+/* ---------- hjálparföll ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hash36 = s => { let h = 5381; for (const ch of s) h = ((h << 5) + h + ch.codePointAt(0)) >>> 0; return h.toString(36); };
+const TYPES = {E:["Einbýli","Einbýlishús"], R:["Rað- og parhús","Rað- eða parhús"], F:["Fjölbýli","Fjölbýlishús"], A:["Atvinnuhúsnæði","Atvinnuhúsnæði"], X:["Annað","Annað"], U:["Íbúðarhús","Íbúðarhús, tegund óstaðfest"]};
+const MONTHS = ["","janúar","febrúar","mars","apríl","maí","júní","júlí","ágúst","september","október","nóvember","desember"];
+const PAPERS = {M:"Morgunblaðið", F:"Fréttablaðið", P:"Fjarðarpósturinn", A:"Arkitektúr og skipulag"};
+
+
+/* ---------- myndir sem fylgja síðunni ---------- */
+const STATIC_PHOTOS = {
+"Suðurvangur 2":["sudurvangur-2"],"Selbrekka 24":["selbrekka-24"],"Furugrund 28":["furugrund-28"],
+"Dalsbyggð 18":["dalsbyggd-18"],"Skeljanes 2":["skeljanes-2"],"Sefgarðar 12":["sefgardar-12"],
+"Ásbúð 84–90":["asbud-84-90"],"Breiðvangur 3":["breidvangur-3"],"Kjarrvegur 1":["kjarrvegur-1"],"Víðihlíð 13":["vidihlid-13"],
+"Miðhús 1":["midhus-1"],"Miðhús 3":["midhus-3"],"Miðhús 5":["midhus-5"],"Bitabær – Ásgarður":["bitabaer-asgardur"],
+"Háihvammur 13":["haihvammur-13"],"Hæðarbyggð 10":["haedarbyggd-10"],"Hæðarbyggð 17":["haedarbyggd-17"],"Sævangur 26":["saevangur-26"],
+"Hrísmóar 11":["hrismoar-11"],"Hlíðarhjalli 54":["hlidarhjalli-54"],"Bæjarhraun 18":["baejarhraun-18"],
+"Endurbætur á tröppum Fríkirkjunnar":["frikirkjan"],"Bæjarhraun 20":["baejarhraun-20"],"Engjahlíð 5":["engjahlid-5"],"Vallarbraut 1":["vallarbraut-1"],"Arnarás 1–3":["arnaras-1-3","arnaras-1-3-b"],"Blikaás 23–25–27":["blikaas-23"],"Erluás 74":["erluas-74"],"Kríuás 19":["kriuas-19"],"Daggarvellir 6a og 6b":["daggarvellir-6"],"Strandgata 43":["strandgata-43"],"Reykjavíkurvegur 52a og 52b":["reykjavikurvegur-52"],"Eskivellir 19":["eskivellir-19"],"Lynghólar 2–10":["lyngholar-2-10"],"Kirkjulundur 12 og 14":["kirkjulundur-12-14"],
+"Norðurvangur 19":["nordurvangur-19"],
+"Þrastarlundur 5":["thrastarlundur-5"],
+"Heiðarlundur 11":["heidarlundur-11"],
+"Holtsbúð 93":["holtsbud-93"],
+"Vesturvangur 7":["vesturvangur-7"],
+"Ásbúð 98":["asbud-98"],
+"Dalsbyggð 11":["dalsbyggd-11"],
+"Meistaravellir 17":["meistaravellir-17"],
+"Bleikjukvísl 24":["bleikjukvisl-24"],
+"Hvammabraut 6":["hvammabraut-6"],
+"Framnesvegur 62":["framnesvegur-62"],
+"Langamýri 22":["langamyri-22"],
+"Langamýri 24":["langamyri-24"],
+"Suðurvangur 15–17":["sudurvangur-15-17"],
+"Nónhæð 2":["nonhaed-2"],
+"Háholt 10":["hahotl-10-b"],
+"Háholt 12":["hahotl-12","hahotl-12-b"],
+"Klukkuberg 1a og 1b":["klukkuberg-1"],
+"Gnitaheiði 8–14":["gnitaheidi-8-14"],
+"Brúnás 17":["brunas-17"],
+"Arnarás 2–4":["arnaras-2-4"]};
+const GEO_INIT = {"Suðurvangur 2": [64.07843, -21.95221], "Selbrekka 24": [64.11218, -21.87585], "Furugrund 28": [64.11426, -21.88077], "Norðurvangur 19": [64.08244, -21.96452], "Skeljanes 2": [64.12843, -21.94749], "Sefgarðar 12": [64.15972, -22.00351], "Heiðarlundur 11": [64.08823, -21.90909], "Þrastarlundur 5": [64.08492, -21.89905], "Ásbúð 84–90": [64.09135, -21.90218], "Ásbúð 98": [64.09028, -21.90268], "Dalsbyggð 11": [64.09102, -21.90586], "Dalsbyggð 18": [64.09151, -21.90855], "Breiðvangur 3": [64.07978, -21.96332], "Breiðvangur 24–26": [64.08123, -21.95885], "Kjarrvegur 1": [64.12017, -21.88973], "Víðihlíð 13": [64.12487, -21.9035], "Meistaravellir 17": [64.14715, -21.96084], "Framnesvegur 62": [64.14987, -21.95997], "Bleikjukvísl 24": [64.12209, -21.82081], "Miðhús 1": [64.13629, -21.7729], "Miðhús 3": [64.13647, -21.77281], "Miðhús 5": [64.13666, -21.7729], "Bitabær – Ásgarður": [64.09003, -21.92816], "Vesturvangur 7": [64.07958, -21.96838], "Sævangur 26": [64.07722, -21.96917], "Langamýri 22": [64.09213, -21.91371], "Langamýri 24": [64.09209, -21.91273], "Háihvammur 13": [64.05765, -21.95775], "Hvammabraut 6": [64.06003, -21.95136], "Hæðarbyggð 10": [64.09063, -21.90711], "Hæðarbyggð 17": [64.09002, -21.90646], "Holtsbúð 93": [64.08892, -21.90378], "Hrísmóar 11": [64.09008, -21.91925], "Suðurvangur 15–17": [64.07682, -21.9537], "Hlíðarhjalli 54": [64.10824, -21.86738], "Traðarberg": [64.06563, -21.92935], "Digranesvegur": [64.10579, -21.88075], "Nónhæð 2": [64.09579, -21.89475], "Bæjarhraun 18": [64.07997, -21.94039], "Endurbætur á tröppum Fríkirkjunnar": [64.06933, -21.95483], "Háholt 12": [64.05692, -21.9822], "Háholt 10": [64.05662, -21.982], "Bæjarhraun 20": [64.08023, -21.94041], "Engjahlíð 5": [64.06113, -21.93446], "Klukkuberg 1a og 1b": [64.06714, -21.92738], "Gnitaheiði 8–14": [64.10888, -21.87921], "Vallarbraut 1": [64.1541, -22.00359], "Brúnás 17": [64.08748, -21.94697], "Arnarás 1–3": [64.09072, -21.94361], "Arnarás 2–4": [64.09115, -21.94455], "Blikaás 23–25–27": [64.05656, -21.95561], "Erluás 74": [64.05741, -21.94955], "Kríuás 19": [64.0536, -21.94341], "Daggarvellir 6a og 6b": [64.04837, -21.98032], "Strandgata 43": [64.06757, -21.95436], "Reykjavíkurvegur 52a og 52b": [64.07625, -21.94997], "Lynghólar 2–10": [64.08585, -21.93613], "Eskivellir 19": [64.04154, -21.9793], "Kirkjulundur 12 og 14": [64.08741, -21.91646]};
+let HOUSES = HOUSE_DATA.split("\n").map(l => { const [name,town,yd,y,t,u,note,mat] = l.split("|"); return {id:"h"+hash36(name), name, town, yd, y:+y, t, u:u?+u:null, note:note||"", mat:mat?+mat:null, pics:(STATIC_PHOTOS[name]||[]).map(f=>"img/"+f+".jpg"), lat:null, lon:null}; });
+for(const h of HOUSES){ const g = GEO_INIT[h.name]; if(g){ h.lat=g[0]; h.lon=g[1]; } }
+const DEFAULT_HOUSES = JSON.parse(JSON.stringify(HOUSES));
+const CLIPS = new Set(["6162628","4329947","4171076","1612111","1592533","1622262","1635023"]);
+let clipList = ["img/ad-x91a26c40.jpg", "img/ad-1592533.jpg", "img/ad-1622262.jpg", "img/ad-1635023.jpg", "img/ad-1612111.jpg", "img/ad-xcc16ad9e.jpg", "img/ad-x961bbc99.jpg", "img/ad-x69c8b86f.jpg", "img/ad-x6d38b3c3.jpg", "img/ad-x58242917.jpg", "img/ad-xeaa3dc47.jpg", "img/ad-x2a466f11.jpg", "img/ad-x64ee03ef.jpg", "img/ad-x27d4abb9.jpg", "img/ad-4171076.jpg", "img/ad-4329947.jpg", "img/ad-x2a4300b8.jpg", "img/ad-x678a93f0.jpg", "img/ad-6162628.jpg"];
+const DEFAULT_CLIPS = clipList.slice();
+const ADS = AD_DATA.split("\n").map(l => { const [y,m,d,p,pg,id,tx] = l.split("|"); return {y:+y, m:+m, d:+d, p, pg, id, tx}; });
+
+/* ---------- teikning í stað myndar ---------- */
+function art(t){
+  const s = 'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
+  const ground = '<path d="M10 112H190" '+s+'/>';
+  const win = (x,y,w=10,h=12) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${s}/>`;
+  let g = "";
+  if (t==="E"||t==="U") g = `<path d="M52 112V62L100 28l48 34v50" ${s}/><path d="M44 66L100 24l56 42" ${s}/>${win(66,70)}${win(118,70)}<rect x="92" y="84" width="16" height="28" ${s}/><path d="M122 36V22h10v22" ${s}/>`;
+  else if (t==="R") g = [20,74,128].map((x,i)=>`<path d="M${x} 112V66l26-22 26 22v46Z" ${s}/>${win(x+9,76,9,11)}<rect x="${x+30}" y="88" width="12" height="24" ${s}/>`).join("");
+  else if (t==="F") g = `<rect x="56" y="22" width="88" height="90" ${s}/>` + [0,1,2,3].map(r=>[0,1,2].map(c=>win(66+c*26,32+r*20,12,12)).join("")).join("") + `<rect x="92" y="96" width="16" height="16" ${s}/>`;
+  else if (t==="A") g = `<path d="M24 112V56h152v56" ${s}/><path d="M24 56L40 40h120l16 16" ${s}/>` + [0,1,2,3,4].map(c=>win(36+c*28,70,18,16)).join("") + `<rect x="86" y="92" width="28" height="20" ${s}/>`;
+  else g = [0,1,2,3,4].map(i=>`<path d="M${40+i*18} ${112-i*14}h${120-i*18}" ${s}/>`).join("") + `<path d="M40 112V98M58 98V84M76 84V70M94 70V56M112 56V42" ${s}/>`;
+  return `<svg viewBox="0 0 200 130" role="img" aria-label="Teikning af ${esc(TYPES[t][1].toLowerCase())}" style="color:var(--art)">${ground}${g}</svg>`;
+}
+
+/* ---------- ástand ---------- */
+let db = null, assets = null, isAdmin = false;
+let photos = [], pending = [], portrait = null;
+let tab = "husin";
+const mapsUrl = h => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(h.name.replace(/[–].*$/,"").replace(/ og .*$/,"").replace(/, .*$/,"") + ", " + h.town + ", Ísland");
+const blobUrl = id => "/_blob/" + encodeURIComponent(id);
+const houseById = id => HOUSES.find(h => h.id === id);
+const photosOf = id => photos.filter(p => p.houseId === id);
+const allPics = id => { const h = houseById(id); const st = ((h && h.pics) || []).map(f => ({src:f, caption:"", by:""})); return st.concat(photosOf(id).map(p => ({src:blobUrl(p.assetId), caption:p.caption, by:p.by}))); };
+
+/* ---------- haus: tölur ---------- */
+const fmtIS = (v,d=1) => { const [a,b] = (Math.round(v*10**d)/10**d).toFixed(d).split("."); return a.replace(/\B(?=(\d{3})+(?!\d))/g,".") + (d?","+b:""); };
+const fmtM = v => fmtIS(v/1000) + " millj. kr.";
+function renderFacts(){
+  const units = HOUSES.reduce((s,h)=>s+(h.u||0),0);
+  const towns = new Set(HOUSES.map(h=>h.town)).size;
+  const totMat = HOUSES.reduce((s,h)=>s+(h.mat||0),0);
+  const items = [[HOUSES.length,"verkefni"],[units,"íbúðir og hús, þar sem fjöldi er þekktur"],[fmtIS(totMat/1e6)+" ma. kr.","fasteignamat húsanna samanlagt (2026)"],[towns,"bæjarfélög"],[HOUSES.length?Math.min(...HOUSES.map(h=>h.y))+"–"+Math.max(...HOUSES.map(h=>h.y)):"","árin sem húsin spanna"]];
+  $("#facts").innerHTML = items.map(([b,s])=>`<div><dd>${esc(b)}</dd><dt>${esc(s)}</dt></div>`).join("");
+  $("#n-husin").textContent = HOUSES.length; $("#n-auglysingar").textContent = clipList.length;
+}
+
+/* ---------- húsin ---------- */
+const filt = {q:"", town:"", type:""};
+let filtersBound = false;
+function setupFilters(refresh){
+  const keepT = $("#f-town").value, keepY = $("#f-type").value;
+  const towns = [...new Set(HOUSES.map(h=>h.town))].sort((a,b)=>a.localeCompare(b,"is"));
+  $("#f-town").innerHTML = `<option value="">Allir bæir</option>` + towns.map(t=>`<option>${esc(t)}</option>`).join("");
+  $("#f-type").innerHTML = `<option value="">Allar tegundir</option>` + Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join("");
+  $("#f-town").value = keepT||""; $("#f-type").value = keepY||"";
+  if(filtersBound) return; filtersBound = true;
+  $("#q").addEventListener("input", e=>{filt.q=e.target.value; renderHouses();});
+  $("#f-town").addEventListener("change", e=>{filt.town=e.target.value; renderHouses();});
+  $("#f-type").addEventListener("change", e=>{filt.type=e.target.value; renderHouses();});
+}
+function renderHouses(){
+  const q = filt.q.trim().toLowerCase();
+  const l = HOUSES.filter(h => (!q || h.name.toLowerCase().includes(q)) && (!filt.town || h.town===filt.town) && (!filt.type || h.t===filt.type)).sort((a,b)=>a.y-b.y || a.name.localeCompare(b.name,"is"));
+  $("#h-count").textContent = l.length + " af " + HOUSES.length + " verkefnum";
+  $("#grid").innerHTML = l.length ? l.map(h => {
+    const ph = allPics(h.id)[0];
+    const pic = ph ? `<img class="pic" src="${esc(ph.src)}" alt="${esc(h.name)}" loading="lazy">` : `<span class="pic">${art(h.t)}</span>`;
+    return `<button class="card" data-id="${h.id}">${pic}<span class="body"><h3>${esc(h.name)}</h3><p class="yr">${esc(h.yd)}</p><p class="ty">${esc(TYPES[h.t][0])}${h.u&&h.u>1?" · "+h.u+(h.t==="F"?" íbúðir":" hús/íbúðir"):""} · ${esc(h.town)}</p></span></button>`;
+  }).join("") : `<div class="empty">Ekkert hús fannst. Prófaðu aðra leit.</div>`;
+  $("#grid").querySelectorAll(".card").forEach(b=>b.addEventListener("click",()=>openHouse(b.dataset.id)));
+}
+let curThumb = 0;
+function openHouse(id, idx=0){
+  const h = houseById(id); if(!h) return;
+  const ps = allPics(id); curThumb = Math.min(idx, Math.max(0,ps.length-1));
+  const big = ps.length ? `<img class="big" src="${esc(ps[curThumb].src)}" alt="${esc(h.name)}">` : `<span class="big">${art(h.t)}</span>`;
+  const thumbs = ps.length>1 ? `<div class="thumbs">${ps.map((p,i)=>`<button data-i="${i}" aria-current="${i===curThumb}" aria-label="Mynd ${i+1}"><img src="${esc(p.src)}" alt=""></button>`).join("")}</div>` : "";
+  const cap = ps.length ? `<p style="color:var(--muted);font-size:16px">${esc(ps[curThumb].caption||"")}${ps[curThumb].by?` <i>Mynd: ${esc(ps[curThumb].by)}</i>`:""}</p>` : "";
+  $("#house-body").innerHTML = `${big}${thumbs}<div class="in"><h2>${esc(h.name)}</h2><p class="yr">${esc(h.yd)}</p>
+    <p><b>${esc(TYPES[h.t][1])}</b>${h.u?`, ${h.u} ${h.t==="F"?"íbúðir":"einingar"}`:""}</p><p>${esc(h.town)}</p>${h.mat?`<p>Fasteignamat 2026: <b>${fmtM(h.mat)}</b></p>`:""}${h.note?`<p style="color:var(--muted)">${esc(h.note)}</p>`:""}${cap}
+    <div class="acts"><a class="btn ghost" href="${mapsUrl(h)}" target="_blank" rel="noopener">Opna á korti</a><button class="btn" id="send-for">Áttu mynd frá framkvæmdunum? Sendu hana inn</button><button class="btn ghost" id="close-house">Loka</button></div><div class="stories" id="stories" data-house="${esc(id)}"></div></div>`;
+  $("#house-body").querySelectorAll(".thumbs button").forEach(b=>b.addEventListener("click",()=>openHouse(id,+b.dataset.i)));
+  $("#send-for").addEventListener("click",()=>{ $("#dlg-house").close(); openSend(id); });
+  $("#close-house").addEventListener("click",()=>$("#dlg-house").close());
+  renderStories();
+  if(!$("#dlg-house").open) $("#dlg-house").showModal();
+}
+
+
+/* ---------- kort ---------- */
+const MAP = {"vb": [115.5, 147.4, 751.7, 811.2], "land": "M135.4 160.3 L133.2 160.9 L128.6 166.4 L125.9 165.2 L125.1 157.2 L128.9 153.4 L134.1 152.8 L135.4 160.3ZM273.8 297.6 L270.8 297.6 L266.2 295.1 L264.1 298.2 L262.2 298.2 L261.9 295.8 L264.9 293.9 L263.8 288.3 L258.4 282.8 L254.6 282.8 L244.6 274.1 L241.1 276.6 L230.3 270.4 L225.7 269.2 L220.0 264.8 L214.9 257.4 L211.1 254.9 L203.2 256.2 L192.7 254.9 L190.8 249.4 L188.4 247.5 L174.6 246.9 L172.4 244.4 L175.1 246.3 L179.7 246.3 L181.4 243.2 L177.0 240.1 L174.9 242.5 L176.5 239.5 L171.1 224.6 L155.4 217.8 L143.8 217.2 L130.3 221.5 L121.4 228.3 L120.0 230.8 L121.4 234.5 L119.5 240.1 L119.5 245.6 L117.0 249.4 L111.9 250.6 L109.2 250.0 L93.5 233.9 L90.8 225.2 L93.5 219.0 L98.6 215.9 L105.1 219.0 L109.7 216.6 L122.2 217.2 L128.6 213.5 L139.7 200.5 L146.2 183.1 L146.8 177.6 L144.3 166.4 L144.9 165.8 L149.7 168.9 L161.6 170.2 L163.5 168.3 L163.8 170.2 L167.8 169.5 L180.3 183.8 L191.9 188.7 L197.8 189.3 L207.6 197.4 L215.4 199.9 L224.1 204.2 L225.7 209.1 L229.7 231.4 L234.3 237.6 L246.2 244.4 L265.1 246.3 L270.5 245.0 L272.7 246.3 L281.1 243.8 L290.3 238.8 L298.4 238.2 L306.8 233.3 L307.3 227.7 L308.6 226.5 L311.1 225.8 L314.1 220.3 L308.6 212.2 L333.5 194.3 L334.3 192.4 L334.1 183.8 L354.1 178.8 L357.8 182.5 L356.8 185.6 L358.4 187.5 L357.0 188.7 L356.2 196.8 L357.3 198.6 L358.9 198.0 L358.4 202.9 L369.5 219.7 L367.0 222.7 L364.9 224.0 L356.8 211.0 L348.1 217.2 L351.6 222.1 L348.4 224.6 L344.3 219.0 L338.1 223.4 L340.3 226.5 L339.2 227.1 L335.9 222.1 L334.1 223.4 L335.9 226.5 L333.8 224.0 L332.4 224.6 L334.1 227.7 L332.2 225.2 L330.8 225.8 L332.4 228.9 L330.3 226.5 L327.3 228.9 L328.6 228.9 L330.3 231.4 L333.0 230.8 L335.7 233.3 L335.9 235.7 L337.6 235.7 L338.4 237.0 L342.7 233.3 L344.3 235.1 L351.4 228.9 L352.4 230.2 L340.8 238.8 L343.8 243.2 L347.6 241.3 L350.5 243.2 L358.1 251.2 L364.6 244.4 L360.3 238.2 L361.4 237.6 L366.5 245.0 L370.0 242.5 L373.8 242.5 L374.1 239.5 L376.5 245.6 L384.1 249.4 L387.8 254.3 L397.8 261.7 L399.7 261.1 L400.3 263.6 L406.5 267.9 L413.8 271.0 L420.0 271.0 L435.1 264.8 L444.1 262.3 L447.0 263.0 L463.0 261.7 L475.7 259.9 L480.8 256.2 L487.3 243.8 L491.4 241.3 L491.1 237.6 L487.6 234.5 L488.9 231.4 L488.6 228.9 L493.2 227.1 L496.8 222.1 L500.3 222.1 L511.1 214.7 L514.3 214.7 L514.3 202.3 L515.9 202.3 L516.5 206.0 L523.2 206.0 L524.3 211.6 L526.2 213.5 L533.5 208.5 L541.4 211.6 L545.4 210.4 L545.7 206.7 L554.3 197.4 L555.4 197.4 L548.1 206.0 L547.8 207.9 L550.8 210.4 L554.3 206.7 L577.3 233.9 L571.6 239.5 L565.1 242.5 L573.5 256.8 L574.9 255.5 L574.3 253.7 L576.2 253.7 L575.9 252.4 L602.2 241.3 L617.8 256.8 L617.6 258.6 L624.9 266.7 L625.1 287.7 L625.9 289.6 L627.6 289.6 L628.6 329.8 L627.6 329.8 L627.8 335.4 L629.2 336.0 L630.3 340.3 L624.3 342.8 L617.0 344.0 L612.7 347.7 L611.6 357.0 L605.9 368.2 L605.9 371.9 L607.6 371.2 L614.3 358.9 L615.9 349.0 L620.3 345.3 L621.9 346.5 L620.5 350.8 L627.0 353.9 L629.2 348.4 L625.1 344.6 L629.7 347.1 L631.6 346.5 L627.0 357.0 L623.0 360.1 L620.5 366.9 L615.4 368.8 L609.2 377.4 L608.9 385.5 L606.2 389.2 L607.0 394.8 L609.5 394.8 L610.5 400.9 L611.6 400.9 L610.8 392.9 L615.7 385.5 L615.9 375.0 L621.9 366.3 L629.2 362.0 L631.6 364.4 L632.2 368.8 L628.4 377.4 L627.6 387.3 L620.0 391.0 L616.2 396.0 L613.8 400.3 L616.5 402.2 L615.1 399.1 L628.4 387.3 L629.2 378.1 L633.5 369.4 L631.1 358.9 L632.7 350.8 L635.7 349.6 L641.4 354.5 L644.3 362.0 L645.9 358.9 L646.2 356.4 L654.6 341.5 L653.5 333.5 L654.9 332.3 L670.3 337.8 L673.5 341.5 L675.9 342.2 L678.1 340.3 L678.1 341.5 L674.1 345.9 L673.8 350.8 L685.7 353.3 L687.0 347.1 L689.2 347.7 L693.0 346.5 L701.6 371.9 L703.5 373.7 L709.7 375.0 L713.8 377.4 L743.0 389.2 L746.8 388.6 L748.1 384.9 L750.5 384.9 L753.8 373.7 L750.8 368.2 L744.3 363.8 L739.5 362.6 L732.4 363.8 L720.8 357.0 L712.4 353.9 L706.5 349.6 L701.4 347.1 L698.6 348.4 L684.6 339.1 L686.5 336.0 L683.8 333.5 L680.0 334.7 L676.2 331.0 L671.9 329.2 L668.9 325.5 L667.0 315.6 L664.3 311.8 L660.0 303.2 L658.1 293.3 L660.0 287.1 L667.6 279.7 L669.5 275.3 L669.5 268.5 L672.4 257.4 L677.0 250.6 L675.1 246.9 L666.2 240.7 L665.7 238.8 L667.3 236.4 L671.1 236.4 L675.1 230.8 L679.5 220.9 L676.2 218.4 L677.8 216.6 L680.0 218.4 L681.4 217.8 L683.8 215.9 L684.9 212.8 L686.8 212.2 L689.5 213.5 L688.6 216.6 L690.3 217.2 L690.0 219.0 L693.2 222.1 L699.5 220.9 L710.5 214.1 L710.8 215.3 L720.5 210.4 L724.3 207.3 L725.9 208.5 L728.9 204.2 L733.0 204.8 L735.4 201.7 L737.8 206.7 L741.9 207.3 L745.7 204.8 L746.8 207.9 L751.1 206.0 L753.8 202.9 L757.0 194.3 L757.6 184.4 L753.0 180.7 L744.1 180.1 L721.9 168.3 L709.2 166.4 L692.7 159.6 L689.7 160.3 L684.6 155.3 L682.2 157.8 L683.5 154.7 L683.0 152.8 L675.9 148.5 L668.9 140.5 L661.4 125.6 L659.7 116.3 L660.0 113.2 L664.1 107.7 L671.9 102.1 L671.6 99.0 L673.8 95.3 L675.4 95.9 L675.7 97.8 L677.3 97.1 L676.8 102.1 L680.0 102.7 L688.1 100.2 L693.8 100.9 L700.3 97.8 L708.9 97.8 L717.3 94.0 L722.2 98.4 L729.2 102.7 L743.8 117.6 L762.4 129.3 L767.6 131.2 L772.4 136.1 L775.7 137.4 L780.8 138.0 L783.8 142.3 L784.1 144.8 L780.0 145.4 L778.6 148.5 L782.7 162.1 L778.6 181.3 L768.6 187.5 L770.8 183.1 L770.0 182.5 L762.7 180.1 L755.7 180.7 L757.8 182.5 L760.0 188.1 L756.2 202.9 L757.0 204.8 L760.8 203.6 L764.6 207.9 L770.0 208.5 L777.3 204.2 L783.2 207.3 L791.4 206.7 L806.8 200.5 L810.0 199.9 L808.9 203.6 L810.5 203.6 L807.6 208.5 L808.9 209.8 L813.8 210.4 L815.4 206.7 L819.2 204.8 L819.7 200.5 L819.2 199.2 L820.5 199.9 L824.6 198.6 L833.5 191.2 L837.3 186.2 L841.4 186.2 L848.6 180.1 L850.3 177.6 L857.6 173.2 L866.2 157.8 L868.6 155.3 L870.5 156.5 L873.8 154.7 L874.3 153.4 L863.0 147.9 L857.3 139.8 L853.0 139.8 L853.0 137.4 L855.4 135.5 L856.2 128.7 L860.5 125.6 L870.5 125.0 L891.9 129.3 L903.2 125.0 L906.5 121.3 L909.5 110.1 L914.1 106.4 L922.4 103.9 L928.6 99.6 L935.7 96.5 L934.9 91.0 L935.7 89.1 L939.2 87.9 L942.2 89.1 L937.3 91.6 L936.8 96.5 L932.2 99.6 L937.8 100.9 L944.1 100.9 L948.1 97.8 L960.3 99.6 L969.7 98.4 L979.5 92.8 L981.6 87.9 L981.6 81.1 L983.5 79.2 L986.5 78.6 L987.3 75.5 L984.6 71.2 L981.4 72.4 L977.6 71.2 L977.0 72.4 L973.2 71.8 L969.5 68.1 L960.5 62.5 L956.8 56.3 L946.5 46.4 L944.3 45.2 L938.9 48.9 L930.3 51.4 L924.9 55.7 L920.8 57.5 L920.5 62.5 L917.3 65.0 L916.2 68.1 L913.2 69.9 L911.1 75.5 L907.6 73.6 L896.2 75.5 L881.4 81.7 L869.2 84.1 L862.4 83.5 L839.7 66.8 L836.5 66.2 L832.2 69.3 L829.2 74.9 L825.7 95.3 L823.5 98.4 L817.8 101.5 L810.5 100.2 L804.3 94.0 L796.8 89.1 L793.8 86.0 L791.1 79.2 L793.5 74.9 L801.9 72.4 L814.6 60.0 L818.9 52.6 L820.0 48.9 L813.5 44.5 L813.2 42.7 L815.1 42.7 L820.8 34.0 L831.6 32.2 L839.7 28.5 L841.4 26.6 L841.6 20.4 L834.3 11.8 L828.1 9.9 L819.5 0.0 L1000.0 0.0 L1000.0 1082.8 L0.0 1082.8 L0.0 878.3 L0.5 877.4 L1.9 878.6 L3.2 878.6 L4.3 877.4 L11.1 875.5 L21.1 882.3 L29.2 885.4 L35.1 884.8 L41.6 887.9 L45.7 887.3 L53.2 887.3 L54.6 887.9 L57.3 901.5 L59.7 905.2 L60.0 907.7 L61.6 907.7 L63.0 910.2 L61.1 911.4 L62.2 913.9 L67.6 918.2 L67.8 920.1 L65.1 921.3 L67.0 923.8 L63.0 923.8 L62.4 925.0 L66.2 925.6 L69.5 923.2 L73.0 926.9 L78.6 924.4 L78.4 921.9 L75.9 920.1 L78.9 918.8 L75.7 915.7 L76.8 914.5 L80.0 917.6 L82.4 912.0 L82.2 910.2 L78.4 905.2 L79.2 902.1 L81.1 901.5 L84.6 902.8 L86.2 900.3 L85.4 896.6 L87.0 891.6 L90.0 889.1 L90.0 887.9 L86.5 886.7 L73.2 887.9 L72.7 886.0 L75.1 884.2 L88.1 883.0 L90.3 881.1 L91.4 876.8 L103.8 874.9 L111.6 877.4 L121.6 877.4 L124.3 876.1 L125.9 873.7 L131.1 874.3 L137.3 870.6 L148.9 867.5 L154.9 863.2 L163.5 849.5 L172.7 842.7 L185.4 827.9 L184.6 825.4 L185.7 825.4 L191.1 819.2 L192.4 813.7 L195.9 808.1 L199.7 792.0 L198.1 788.3 L195.7 786.4 L194.3 780.9 L191.6 775.9 L193.5 770.3 L196.5 769.1 L203.0 770.3 L206.8 774.7 L210.8 776.5 L213.8 775.3 L214.1 777.1 L220.8 777.1 L225.9 780.2 L241.6 782.7 L248.1 785.8 L248.9 790.8 L245.7 790.1 L243.0 787.0 L239.5 784.6 L237.6 787.7 L234.6 784.0 L231.6 784.0 L231.1 788.3 L227.8 792.0 L226.5 795.1 L228.1 798.2 L234.1 801.9 L238.4 801.9 L243.2 800.0 L243.5 797.6 L251.1 792.6 L252.7 784.0 L248.9 779.6 L226.8 769.7 L217.3 768.5 L216.5 756.7 L221.6 753.0 L222.2 745.0 L223.8 744.4 L232.2 744.4 L234.6 741.3 L235.4 742.5 L233.0 745.6 L223.8 746.2 L224.1 753.0 L230.5 750.5 L231.9 751.2 L224.3 753.6 L224.3 754.9 L225.4 753.6 L233.5 753.6 L233.8 754.9 L224.3 755.5 L225.7 757.3 L234.9 756.7 L234.9 758.0 L256.2 759.8 L256.2 761.1 L258.9 761.7 L260.5 753.6 L264.6 754.9 L265.7 752.4 L263.8 759.8 L268.1 761.1 L264.3 761.1 L264.1 764.2 L287.6 767.9 L286.5 775.3 L293.8 776.5 L293.5 777.8 L286.8 777.1 L286.5 779.0 L288.1 779.0 L286.5 780.2 L287.6 780.9 L286.8 780.9 L287.3 785.2 L292.7 785.2 L293.8 783.3 L298.6 784.0 L300.0 782.7 L297.6 779.6 L300.0 780.9 L302.4 780.2 L304.6 775.3 L306.2 767.9 L305.9 762.9 L298.1 751.8 L297.6 749.3 L294.9 748.7 L283.0 748.7 L276.2 746.2 L274.9 748.1 L275.4 745.0 L279.5 738.8 L277.8 732.6 L276.2 732.6 L274.6 730.1 L272.4 730.1 L272.2 727.6 L270.8 727.6 L269.5 725.2 L267.0 724.6 L266.2 720.8 L262.4 719.0 L262.4 715.3 L257.0 707.2 L254.1 707.2 L252.7 709.1 L250.5 703.5 L248.1 702.3 L248.1 704.1 L246.2 704.8 L234.6 691.8 L227.3 689.9 L226.5 690.5 L225.1 688.0 L222.2 688.0 L215.9 680.0 L206.5 676.9 L197.3 670.7 L189.7 668.2 L181.1 644.7 L164.6 623.1 L160.0 619.4 L153.8 615.7 L146.8 613.2 L140.5 612.6 L136.2 616.9 L133.2 618.1 L130.0 617.5 L125.4 613.8 L115.7 613.2 L111.4 615.0 L105.7 612.6 L102.7 609.5 L101.4 605.8 L106.5 598.9 L110.8 596.5 L111.1 597.1 L109.2 600.2 L111.6 602.7 L113.2 602.7 L115.1 605.8 L120.5 605.1 L123.2 610.1 L127.6 610.1 L129.2 614.4 L134.1 613.2 L136.2 614.4 L137.3 613.8 L139.7 610.7 L139.7 608.2 L142.2 611.3 L143.5 611.3 L144.3 608.2 L145.7 610.1 L147.8 610.7 L148.1 609.5 L154.6 611.9 L160.5 611.9 L161.1 613.8 L163.0 610.7 L168.6 606.4 L175.1 606.4 L181.9 609.5 L185.7 608.8 L183.0 598.3 L178.9 595.9 L178.1 594.0 L175.4 594.6 L176.5 592.8 L174.1 586.0 L168.4 581.6 L157.3 577.9 L151.4 574.2 L149.7 575.4 L140.3 577.9 L136.5 577.3 L127.3 578.5 L121.4 577.9 L119.7 579.8 L117.3 577.3 L113.5 577.9 L111.9 576.1 L106.8 576.1 L104.9 579.8 L108.9 584.7 L109.5 588.4 L108.9 589.7 L104.3 590.9 L95.9 586.0 L91.1 586.0 L84.6 587.8 L82.4 590.9 L73.2 590.3 L70.8 589.0 L70.0 586.6 L70.5 583.5 L73.2 581.0 L78.1 581.0 L81.9 579.8 L93.8 580.4 L97.0 578.5 L99.7 575.4 L102.4 569.2 L102.4 558.1 L95.9 553.2 L90.5 545.7 L94.1 542.0 L102.7 527.8 L107.8 525.9 L109.5 522.8 L110.5 517.3 L107.0 503.0 L117.0 490.7 L120.0 484.5 L123.2 482.0 L134.3 482.6 L142.4 479.5 L150.8 472.7 L161.6 457.9 L173.5 452.9 L181.6 452.9 L194.6 446.1 L205.1 435.0 L215.9 435.0 L222.2 439.9 L214.9 454.8 L215.1 462.8 L217.6 470.2 L222.4 473.3 L225.4 473.3 L226.5 470.9 L230.8 467.8 L238.4 468.4 L245.1 470.9 L254.9 468.4 L258.9 466.5 L260.8 461.6 L265.1 458.5 L280.5 461.6 L291.1 472.1 L294.1 484.5 L298.4 488.8 L293.0 504.9 L295.9 506.8 L297.6 510.5 L300.0 509.8 L300.5 513.6 L303.8 517.3 L302.4 524.1 L303.5 527.8 L300.0 530.9 L298.9 534.0 L302.7 537.7 L301.6 538.9 L293.0 535.2 L284.3 525.3 L277.3 523.5 L272.4 514.2 L271.1 507.4 L266.8 503.0 L261.1 499.9 L258.1 501.2 L256.8 499.3 L253.2 503.0 L250.5 509.2 L253.2 516.7 L253.5 523.5 L252.4 526.6 L246.2 525.9 L242.2 529.6 L240.0 535.8 L235.1 535.8 L230.0 531.5 L228.1 525.9 L222.2 525.3 L218.6 527.8 L210.5 537.1 L203.5 532.1 L204.6 530.3 L202.2 525.9 L196.5 524.7 L188.9 527.8 L183.0 532.1 L177.0 534.0 L173.2 536.5 L165.9 543.3 L166.5 547.0 L170.3 547.6 L171.1 558.1 L173.5 563.7 L179.7 566.2 L190.8 574.2 L194.9 578.5 L201.1 579.1 L205.7 583.5 L215.7 588.4 L220.8 589.7 L224.6 586.6 L226.2 589.7 L228.6 590.3 L233.5 589.7 L235.9 592.1 L238.1 590.3 L236.8 588.4 L237.6 587.8 L237.0 585.3 L240.5 583.5 L242.4 584.7 L244.1 582.2 L246.8 584.7 L249.5 580.4 L253.8 582.2 L255.9 579.1 L258.1 579.8 L261.1 575.4 L265.4 573.6 L270.8 574.2 L271.6 572.3 L272.4 573.0 L274.1 571.7 L274.9 573.0 L276.2 571.7 L278.9 572.3 L278.6 571.1 L279.2 572.3 L282.4 573.0 L280.8 575.4 L283.0 577.3 L284.1 576.1 L283.8 571.1 L287.0 572.3 L289.7 569.2 L298.4 569.9 L299.2 568.6 L300.8 569.2 L301.4 564.9 L302.2 566.2 L304.9 564.9 L306.2 563.7 L305.4 561.8 L310.5 562.4 L310.5 559.3 L313.8 559.3 L316.2 561.2 L310.5 564.3 L310.0 567.4 L308.1 569.2 L304.6 571.1 L303.5 570.5 L304.1 574.2 L302.4 575.4 L305.7 577.9 L304.3 578.5 L304.3 579.8 L305.7 581.6 L307.6 581.6 L307.0 583.5 L303.8 585.3 L303.5 586.6 L307.3 588.4 L309.5 587.8 L312.4 592.1 L315.7 594.0 L315.9 597.1 L314.6 599.6 L315.4 600.2 L321.4 599.6 L329.2 596.5 L344.1 594.0 L344.3 592.1 L343.2 591.5 L341.9 593.4 L341.9 591.5 L339.7 589.7 L339.2 586.6 L340.5 584.1 L345.1 582.9 L355.4 584.1 L352.7 584.7 L354.3 587.8 L356.8 587.2 L357.3 587.8 L358.1 597.1 L360.5 597.7 L377.3 592.1 L385.7 587.2 L387.8 583.5 L392.2 583.5 L390.8 579.8 L392.2 575.4 L389.7 566.8 L388.4 564.9 L386.5 564.9 L382.7 558.1 L377.6 554.4 L375.4 550.7 L375.7 544.5 L374.3 541.4 L375.7 540.2 L374.9 538.9 L376.8 538.3 L379.5 534.6 L378.6 533.4 L383.5 530.3 L386.5 529.6 L391.1 531.5 L408.6 542.0 L419.2 540.2 L428.9 543.3 L437.0 538.9 L441.4 540.2 L443.5 538.3 L445.1 534.6 L440.3 524.1 L429.5 521.6 L415.4 515.4 L409.7 516.7 L405.9 514.2 L398.4 514.2 L386.8 511.1 L377.8 511.1 L368.4 508.0 L362.4 503.7 L357.8 498.7 L357.6 495.6 L354.1 493.1 L353.0 490.0 L347.3 490.0 L346.8 482.6 L347.8 489.4 L352.7 488.8 L352.7 483.9 L348.9 479.5 L348.6 475.2 L345.1 472.7 L342.7 472.1 L341.4 479.5 L340.0 477.7 L337.6 478.3 L335.7 475.8 L330.3 454.8 L331.1 449.8 L333.5 448.0 L349.5 448.6 L355.4 447.4 L357.8 449.2 L357.6 455.4 L359.2 459.7 L363.0 459.1 L368.1 460.3 L372.2 457.3 L380.0 455.4 L397.3 454.8 L396.8 456.6 L392.7 457.9 L392.4 462.2 L397.3 462.8 L398.9 461.6 L398.1 457.9 L402.2 459.7 L402.4 461.6 L404.9 459.1 L408.1 459.7 L409.5 461.6 L412.7 461.6 L415.9 459.7 L430.0 456.6 L431.9 459.1 L435.1 457.3 L437.8 457.9 L438.6 456.0 L446.5 451.7 L454.9 449.2 L456.8 446.1 L454.9 439.9 L449.2 434.4 L439.7 431.3 L435.9 432.5 L431.1 430.0 L389.5 425.7 L383.0 425.7 L381.1 426.3 L380.3 428.2 L378.9 428.2 L379.7 425.1 L377.8 424.5 L376.2 426.3 L377.0 428.2 L369.7 428.2 L362.4 431.9 L358.6 431.9 L358.1 433.7 L356.8 433.7 L351.9 425.7 L348.1 415.8 L348.1 410.8 L346.2 407.8 L339.2 403.4 L326.2 404.0 L323.0 397.2 L317.8 391.0 L313.5 388.6 L307.8 388.6 L304.6 386.1 L299.2 375.0 L298.1 363.8 L298.6 359.5 L297.6 354.5 L295.1 349.0 L291.6 347.7 L288.9 343.4 L287.8 326.1 L283.0 314.9 L282.2 305.7 L278.6 301.3 L273.8 297.6ZM565.1 125.6 L560.8 125.6 L555.7 123.7 L551.6 117.6 L547.0 116.9 L543.8 113.2 L538.4 112.6 L536.5 105.8 L530.8 98.4 L533.0 95.3 L533.0 92.2 L535.7 89.7 L548.4 91.6 L557.0 89.1 L571.4 91.0 L583.5 100.9 L585.1 106.4 L584.9 111.4 L582.2 123.1 L580.0 126.8 L579.5 129.3 L586.8 136.1 L588.1 139.8 L596.2 147.3 L600.0 148.5 L611.4 157.2 L613.2 160.9 L625.7 171.4 L625.4 173.2 L632.4 178.2 L645.7 192.4 L645.7 198.0 L640.5 212.2 L635.4 212.8 L619.2 217.2 L612.7 207.3 L607.8 206.7 L606.8 207.9 L604.6 206.7 L602.7 204.2 L600.5 204.8 L598.6 203.6 L597.6 198.0 L595.9 198.0 L593.5 185.0 L588.9 183.1 L585.7 180.7 L582.7 175.7 L578.9 174.5 L576.2 175.7 L575.4 173.2 L573.8 173.2 L573.2 170.8 L568.4 165.8 L564.6 165.2 L563.8 166.4 L560.8 167.7 L560.3 167.1 L561.6 165.2 L561.9 157.8 L564.3 155.3 L565.7 148.5 L568.4 147.3 L569.7 145.4 L568.4 144.2 L569.2 142.9 L574.3 140.5 L575.1 136.1 L574.6 132.4 L572.7 130.6 L570.5 132.4 L567.3 129.9 L565.1 125.6ZM770.5 69.3 L765.4 70.5 L757.8 68.7 L753.2 62.5 L751.4 55.1 L753.8 51.4 L760.5 48.9 L762.4 42.7 L760.8 39.0 L753.8 34.0 L747.0 25.4 L745.9 22.3 L747.6 19.2 L749.7 17.9 L764.6 19.8 L782.7 24.7 L788.4 27.8 L794.6 33.4 L797.8 40.8 L796.2 43.3 L792.4 42.7 L786.2 48.3 L774.3 53.2 L771.1 58.8 L772.7 63.7 L770.5 69.3ZM287.6 108.9 L293.2 110.1 L296.2 107.7 L298.1 108.9 L294.3 117.6 L297.0 129.9 L290.8 120.0 L294.1 113.2 L292.2 111.4 L286.8 109.5 L278.4 108.3 L273.8 103.9 L273.8 100.9 L277.3 95.9 L280.8 97.1 L287.6 105.2 L287.6 108.9ZM439.2 155.9 L431.9 144.2 L430.5 137.4 L421.9 132.4 L416.8 126.8 L415.1 122.5 L409.5 116.9 L396.5 108.9 L391.1 100.2 L391.1 93.4 L393.5 88.5 L396.2 87.9 L403.8 89.1 L408.4 91.0 L416.5 97.8 L429.5 116.3 L433.5 125.6 L433.2 128.1 L435.7 131.2 L440.0 142.3 L438.6 150.4 L440.8 162.1 L438.9 158.4 L439.2 155.9Z", "roads": "M604.9 404.7 L616.2 407.1M765.9 404.0 L781.1 397.9M983.2 156.5 L1004.9 157.8 L1017.6 152.8M383.0 709.7 L381.4 710.3M357.6 758.0 L353.0 723.3M600.3 402.2 L597.0 400.9M841.1 316.2 L835.7 336.6M934.6 193.0 L940.0 188.1M931.9 193.0 L926.8 197.4M897.6 225.8 L882.4 249.4 L856.8 279.1 L848.9 293.3 L842.4 314.3M845.1 306.9 L858.1 279.7 L881.6 252.4 L898.9 226.5M597.0 400.9 L594.9 400.3M597.0 402.2 L600.3 403.4M597.3 396.0 L598.9 407.8M383.0 710.9 L404.6 707.2 L438.1 690.5M798.4 525.9 L798.4 525.9M331.4 811.2 L283.2 829.7M598.6 398.5 L597.3 387.3M561.4 388.6 L571.9 392.3M557.8 386.1 L541.1 379.3M357.0 761.7 L357.0 772.8M203.2 857.6 L154.1 876.8 L78.9 925.0M770.5 411.5 L783.0 454.8 L781.9 483.2M597.6 512.9 L606.8 500.6 L610.3 490.0M595.4 514.8 L597.6 512.9M594.3 514.8 L570.8 522.8M596.5 512.9 L594.3 514.8M585.7 397.9 L597.0 402.2M409.7 333.5 L427.8 339.1M617.3 406.5 L613.2 405.9M758.1 404.7 L747.6 405.3M616.2 407.1 L617.3 407.8M1016.8 151.6 L1004.9 157.2 L984.1 154.7M517.6 550.1 L520.0 547.0M519.5 546.4 L516.5 548.8M516.5 548.8 L492.2 584.1M520.0 547.0 L521.1 546.4M781.1 397.9 L820.3 365.1M351.9 719.6 L357.0 759.2M371.6 710.9 L356.2 717.1M357.6 716.5 L368.9 712.2M492.2 584.1 L489.7 589.0M485.4 598.9 L480.5 616.9 L478.1 647.2M490.8 589.7 L493.2 584.7M493.2 584.7 L517.6 550.1M621.1 408.4 L625.9 409.0M621.4 407.1 L617.3 406.5M683.5 407.1 L673.8 407.8M927.0 597.1 L928.1 597.1M890.8 578.5 L891.9 579.1M928.1 597.1 L952.4 599.6M893.2 580.4 L907.8 590.9 L927.0 597.1M530.0 375.0 L526.2 373.7M528.4 376.2 L535.1 378.1M603.8 430.6 L601.6 420.1M603.0 431.9 L603.5 433.7M533.8 376.8 L530.0 375.0M535.1 378.1 L537.0 379.3M843.2 548.8 L846.2 550.1M840.0 547.6 L843.2 548.8M843.2 548.8 L840.8 547.0M836.8 545.1 L838.6 546.4M839.5 545.7 L810.5 531.5M811.1 532.1 L836.8 545.1M791.6 520.4 L782.4 495.6M791.6 520.4 L794.3 523.5M799.2 525.9 L794.6 522.8M799.5 528.4 L805.1 529.6M525.7 375.0 L528.4 376.2M525.1 374.3 L525.7 375.0M526.2 373.7 L525.4 373.7M525.4 373.7 L522.4 372.5M926.8 197.4 L898.9 224.0M981.6 154.1 L970.3 155.3 L959.7 160.9 L948.4 176.3M357.6 772.8 L358.4 761.7M357.0 772.8 L353.5 796.3M747.8 406.5 L765.9 404.0M738.1 405.9 L736.2 405.9M731.4 405.9 L724.1 405.9M736.8 407.1 L738.9 406.5M595.1 345.3 L595.1 344.6M594.3 344.6 L594.3 345.3M595.1 344.6 L594.9 342.8M594.3 345.3 L594.6 347.1M351.9 719.6 L352.7 719.0M352.7 719.0 L357.6 716.5M356.2 717.1 L352.7 719.0M353.0 723.3 L352.7 719.0M351.9 719.0 L351.9 719.6M352.7 719.0 L352.7 719.0M352.7 719.0 L351.9 719.0M467.3 353.9 L474.3 355.8M474.3 355.8 L478.9 357.6M478.9 357.6 L496.8 363.8M490.0 360.1 L472.7 354.5M522.4 372.5 L508.4 366.9M464.3 351.4 L462.2 350.8M470.0 353.3 L467.0 352.1M684.9 408.4 L696.5 407.8M674.6 409.0 L684.9 408.4M451.1 347.7 L457.3 350.2M537.0 379.3 L541.1 380.5M667.6 409.0 L674.6 409.0M547.3 383.0 L558.4 387.3M571.9 392.3 L575.7 394.1M575.7 394.1 L583.0 396.6M900.0 225.2 L927.3 198.6M416.5 334.7 L405.1 332.3M419.7 335.4 L416.5 334.7M434.6 340.9 L431.4 340.3M405.1 332.3 L395.7 334.1M358.4 761.7 L358.4 761.7M352.2 801.9 L357.6 772.8M353.5 796.3 L346.5 806.2 L331.4 811.2M594.6 350.2 L595.9 382.4M598.9 407.8 L600.8 420.1M594.6 347.1 L594.6 350.2M832.7 346.5 L835.7 339.1M673.8 407.8 L667.3 407.8M667.3 407.8 L628.4 408.4M541.1 379.3 L535.9 377.4M535.9 377.4 L533.8 376.8M572.2 391.7 L568.1 389.8M576.5 393.5 L572.2 391.7M467.0 352.1 L465.1 351.4M613.2 405.9 L600.3 402.2M597.3 387.3 L596.8 381.8M594.9 339.1 L593.8 309.4M594.9 342.8 L594.9 339.1M607.0 441.8 L605.9 438.7M605.4 437.5 L604.3 432.5M611.4 483.2 L613.0 472.1M712.7 407.8 L736.2 407.1M736.2 407.1 L736.8 407.1M609.5 452.3 L611.1 458.5M607.6 446.1 L609.5 452.3M603.5 433.7 L604.6 437.5M611.1 458.5 L611.6 473.3M604.3 432.5 L603.8 430.6M600.8 420.1 L602.4 429.4M613.0 472.1 L612.4 459.1 L607.0 441.8M558.4 387.3 L561.4 388.6M625.9 409.0 L641.9 409.6M628.4 408.4 L621.4 407.1M829.7 349.6 L820.5 363.2M462.4 672.0 L438.9 688.7M474.1 660.8 L479.5 647.2M570.8 522.8 L541.4 529.6M478.1 647.2 L473.8 659.0 L462.4 672.0M438.9 688.7 L405.4 706.0 L383.0 709.7M438.1 690.5 L472.4 663.3M479.5 647.2 L483.8 607.6M570.8 524.1 L585.9 520.4 L595.4 514.8M927.3 198.6 L932.7 194.3M594.9 400.3 L584.1 396.0M600.3 410.8 L598.6 398.5M932.7 194.3 L932.7 194.3M381.4 710.3 L376.5 710.3M698.9 407.8 L701.4 407.8M700.0 407.1 L695.9 407.1M695.9 407.1 L683.5 407.1M696.5 407.8 L698.9 407.8M835.7 336.6 L834.9 338.5M835.7 339.1 L836.5 337.2M834.9 338.5 L829.7 349.6M837.8 333.5 L842.7 316.8M464.9 352.7 L467.3 353.9M464.1 352.7 L464.9 352.7M465.1 351.4 L464.3 351.4M461.9 352.1 L464.1 352.7M825.7 358.9 L832.7 346.5M815.1 368.2 L790.0 390.4M449.2 346.5 L434.6 340.9M617.3 407.8 L621.1 408.4M500.3 363.8 L490.0 360.1M499.7 365.1 L502.7 365.7M503.5 366.3 L525.1 374.3M641.9 409.6 L667.6 409.0M457.3 350.2 L461.9 352.1M472.7 354.5 L470.0 353.3M80.8 925.6 L152.2 878.6 L203.5 858.2M611.6 473.3 L608.1 494.4 L596.5 512.9M593.0 305.0 L594.3 342.2M765.1 402.8 L758.1 404.7M498.4 364.4 L499.7 365.1M503.8 365.1 L503.0 365.1M503.0 365.1 L500.3 363.8M377.3 711.6 L383.0 710.9M376.5 710.3 L371.6 710.9M368.9 712.2 L371.6 711.6M371.6 711.6 L373.5 711.6M281.9 830.4 L273.2 833.5M283.2 829.7 L282.4 829.7M472.4 663.3 L474.1 660.8M483.8 607.6 L486.5 599.6M486.5 599.6 L490.8 589.7M529.5 538.3 L549.7 527.8 L570.8 524.1M940.0 188.1 L945.9 182.5M790.0 390.4 L784.6 394.1M784.6 394.1 L770.0 401.6M770.0 401.6 L765.1 402.8M747.6 405.3 L738.1 405.9M724.1 405.9 L708.9 406.5M708.9 406.5 L700.0 407.1M782.4 495.6 L781.9 483.2M794.3 523.5 L797.8 526.6M794.6 522.8 L791.6 520.4M805.1 529.6 L811.1 532.1M810.5 531.5 L800.3 527.2M980.3 608.2 L975.1 605.8M980.3 608.2 L985.4 610.7M952.4 599.6 L959.7 601.4M967.3 603.9 L980.3 608.2M959.7 601.4 L967.3 603.9M975.1 605.8 L970.5 603.9M967.3 603.3 L952.4 599.6M985.4 610.7 L1007.3 624.9M701.4 407.8 L712.7 407.8M820.3 365.1 L825.7 358.9M836.5 337.2 L837.8 333.5M595.1 347.1 L595.1 345.3M594.3 342.2 L594.3 344.6M593.8 307.5 L593.8 305.0M430.8 340.3 L431.1 340.9M431.1 340.9 L447.3 346.5M431.1 339.7 L419.7 335.4M427.8 339.1 L430.8 340.3M602.4 429.4 L603.0 431.9M489.7 589.0 L485.4 598.9M529.2 537.1 L519.5 546.4M521.1 546.4 L529.5 538.3M273.2 833.5 L205.4 856.3M205.4 856.3 L203.2 857.6M839.2 547.6 L839.2 547.6M431.4 340.3 L431.1 339.7M945.9 182.5 L948.1 178.2M948.1 178.2 L955.9 164.6 L974.9 154.7M974.9 154.7 L981.4 155.9M983.2 156.5 L983.2 156.5M846.2 550.1 L890.8 578.5M508.4 366.9 L503.8 365.1M502.7 365.7 L503.5 366.3M891.9 579.1 L893.2 580.4M970.5 603.9 L967.6 603.3M358.1 759.2 L357.6 758.0M843.8 314.9 L845.1 306.9M900.0 225.8 L900.0 225.8M967.6 603.3 L967.3 603.3M541.4 529.6 L529.2 537.1M283.2 830.4 L344.1 808.7 L352.2 801.9M496.8 363.8 L498.4 364.4M781.9 483.2 L784.3 456.0 L770.8 410.8M203.5 858.2 L205.7 857.6M205.7 857.6 L268.1 835.9M268.1 835.9 L281.9 831.0M281.9 831.0 L283.2 830.4M282.4 829.7 L281.9 830.4M595.9 382.4 L597.3 396.0M596.8 381.8 L595.1 347.1M610.3 490.0 L611.4 483.2M605.9 438.7 L605.4 437.5M604.6 437.5 L607.6 446.1M541.1 380.5 L547.3 383.0M568.1 389.8 L557.8 386.1M373.5 711.6 L377.3 711.6M583.2 396.0 L576.5 393.5M583.0 396.6 L585.7 397.9M738.9 406.5 L739.5 406.5M739.5 406.5 L747.8 406.5M736.2 405.9 L731.4 405.9M945.9 181.3 L933.8 191.8M948.4 176.3 L945.9 181.3M447.3 346.5 L451.1 347.7M462.2 350.8 L449.2 346.5M395.7 334.7 L409.7 333.5M820.5 363.2 L815.1 368.2M600.3 403.4 L604.9 404.7M601.6 420.1 L600.3 410.8M64.6 930.6 L2.7 944.8 L-28.1 968.3M-27.8 969.6 L0.8 947.3 L58.1 934.3 L80.8 925.6M78.9 925.0 L64.6 930.6M593.8 309.4 L593.8 307.5", "W": 1000, "H": 1083, "p": {"minx": -305.76125185739164, "maxy": 1900.0, "S": 0.6187480854422582, "K": 0.43680178836770234}, "coast": "M133.2 160.9 L135.4 160.3M251.1 279.7 L254.6 282.8 L258.4 282.8 L263.8 288.3 L264.9 293.9 L261.9 295.8 L262.2 298.2 L264.1 298.2 L266.2 295.1 L270.8 297.6 L273.8 297.6M360.5 597.7 L358.1 597.1 L357.3 587.8 L356.8 587.2 L354.3 587.8 L352.7 584.7 L355.4 584.1 L345.1 582.9 L340.5 584.1 L339.2 586.6 L339.7 589.7 L341.9 591.5 L341.9 593.4 L343.2 591.5 L344.3 592.1 L344.1 594.0 L329.2 596.5 L321.4 599.6M539.5 210.4 L533.5 208.5 L526.2 213.5 L524.3 211.6 L523.2 206.0 L516.5 206.0 L515.9 202.3 L514.3 202.3 L514.3 214.7 L511.1 214.7 L500.3 222.1 L496.8 222.1 L493.2 227.1 L488.6 228.9 L488.9 231.4 L487.6 234.5 L491.1 237.6 L491.4 241.3M240.3 240.7 L234.3 237.6 L229.7 231.4 L225.7 209.1 L224.1 204.2M584.9 111.4 L585.1 106.4 L583.5 100.9 L571.4 91.0 L557.0 89.1 L548.4 91.6 L535.7 89.7 L533.0 92.2 L533.0 95.3 L530.8 98.4 L536.5 105.8 L538.4 112.6 L543.8 113.2 L547.0 116.9 L551.6 117.6 L555.7 123.7 L560.8 125.6 L565.1 125.6M665.7 238.8 L666.2 240.7 L675.1 246.9 L677.0 250.6 L672.4 257.4 L669.5 268.5 L669.5 275.3 L667.6 279.7 L660.0 287.1M755.7 180.7 L762.7 180.1 L770.0 182.5 L770.8 183.1 L768.6 187.5 L778.6 181.3 L782.7 162.1 L778.6 148.5 L780.0 145.4 L784.1 144.8 L783.8 142.3 L780.8 138.0 L775.7 137.4 L772.4 136.1 L767.6 131.2 L762.4 129.3 L743.8 117.6 L729.2 102.7 L722.2 98.4 L717.3 94.0 L708.9 97.8 L700.3 97.8 L693.8 100.9 L688.1 100.2 L680.0 102.7 L676.8 102.1 L677.3 97.1 L675.7 97.8 L675.4 95.9 L673.8 95.3 L671.6 99.0 L671.9 102.1 L664.1 107.7 L660.0 113.2 L659.7 116.3 L661.4 125.6 L668.9 140.5 L675.9 148.5M757.0 204.8 L756.2 202.9 L760.0 188.1 L757.8 182.5 L755.7 180.7M837.6 168.9 L837.6 168.9M853.0 137.4 L853.0 139.8 L857.3 139.8 L863.0 147.9 L874.3 153.4M797.8 40.8 L794.6 33.4 L788.4 27.8 L782.7 24.7 L764.6 19.8 L749.7 17.9 L747.6 19.2 L745.9 22.3 L747.0 25.4 L753.8 34.0 L760.8 39.0 L762.4 42.7 L760.5 48.9 L753.8 51.4 L751.4 55.1 L753.2 62.5 L757.8 68.7 L765.4 70.5 L770.5 69.3M645.4 19.8 L645.4 19.8M693.0 346.5 L689.2 347.7 L687.0 347.1 L685.7 353.3 L673.8 350.8 L674.1 345.9 L678.1 341.5 L678.1 340.3 L675.9 342.2 L673.5 341.5 L670.3 337.8 L654.9 332.3 L653.5 333.5 L654.6 341.5 L646.2 356.4 L645.9 358.9M165.1 580.4 L168.4 581.6 L174.1 586.0 L176.5 592.8 L175.4 594.6 L178.1 594.0 L178.9 595.9M138.6 613.8 L140.5 612.6 L146.8 613.2 L153.8 615.7 L160.0 619.4 L164.6 623.1 L174.6 636.7M137.8 613.2 L137.3 613.8M228.6 690.5 L234.6 691.8M441.4 540.2 L437.0 538.9 L432.2 542.0 L428.9 543.3 L419.2 540.2 L408.6 542.0 L391.1 531.5 L386.5 529.6 L383.5 530.3M699.2 363.8 L697.8 359.5M454.9 449.2 L446.5 451.7 L438.6 456.0 L437.8 457.9 L435.1 457.3 L431.9 459.1 L430.0 456.6 L415.9 459.7 L412.7 461.6M874.3 153.4 L873.8 154.7 L870.5 156.5M624.3 342.8 L630.3 340.3 L629.2 336.0 L627.8 335.4M545.4 210.4 L541.4 211.6M541.4 211.6 L539.5 210.4M606.2 389.2 L608.9 385.5 L609.2 377.4 L615.4 368.8 L620.5 366.9 L623.0 360.1 L627.0 357.0 L627.8 354.5M753.0 371.9 L753.8 373.7 L751.1 381.8M747.8 386.7 L746.8 388.6 L743.0 389.2 L737.8 387.3M693.5 345.3 L694.1 345.9M664.3 311.8 L667.0 315.6 L668.9 325.5 L671.9 329.2 L676.2 331.0 L680.0 334.7 L683.8 333.5 L686.5 336.0M366.5 245.0 L361.4 237.6 L360.3 238.2 L364.6 244.4 L358.1 251.2 L350.5 243.2 L347.6 241.3 L343.8 243.2M642.4 358.3 L641.4 354.5 L635.7 349.6 L632.7 350.8M323.5 399.1 L326.2 404.0 L339.2 403.4 L346.2 407.8 L348.1 410.8 L348.1 415.8 L351.9 425.7 L356.8 433.7M446.8 433.7 L449.2 434.4 L454.9 439.9 L456.8 446.1 L454.9 449.2M420.0 271.0 L413.8 271.0 L406.5 267.9 L400.3 263.6 L399.7 261.1 L397.8 261.7 L387.8 254.3M475.7 259.9 L463.0 261.7 L447.0 263.0 L444.1 262.3 L435.1 264.8 L420.0 271.0M387.8 254.3 L384.1 249.4 L376.5 245.6 L374.1 239.5M313.2 222.1 L311.1 225.8M783.2 207.3 L777.3 204.2 L770.0 208.5 L764.6 207.9 L760.8 203.6M391.1 426.3 L431.1 430.0 L435.9 432.5 L439.7 431.3 L446.8 433.7M298.4 238.2 L290.3 238.8 L281.1 243.8 L272.7 246.3 L270.5 245.0 L265.1 246.3 L246.2 244.4 L240.3 240.7M485.9 246.3 L480.8 256.2 L475.7 259.9M358.4 202.9 L358.9 198.0 L357.3 198.6 L356.2 196.8 L357.0 188.7 L358.4 187.5 L356.8 185.6 L357.8 182.5 L354.1 178.8 L334.1 183.8 L334.3 192.4 L333.5 194.3 L308.6 212.2M297.6 354.5 L298.6 359.5 L298.1 363.8M343.8 243.2 L340.8 238.8 L352.4 230.2 L351.4 228.9 L344.3 235.1 L342.7 233.3 L338.4 237.0 L337.6 235.7 L335.9 235.7 L335.7 233.3 L333.0 230.8 L330.3 231.4 L328.6 228.9M273.8 297.6 L278.6 301.3 L282.2 305.7 L283.0 314.9 L287.8 326.1 L288.9 343.4 L291.6 347.7 L295.1 349.0 L297.6 354.5M491.4 241.3 L487.3 243.8 L485.9 246.3M373.5 241.3 L373.8 242.5 L370.0 242.5 L366.5 245.0M870.5 156.5 L868.9 155.9M946.5 46.4 L953.8 53.8M367.0 222.7 L372.7 230.2M222.2 687.4 L222.2 688.0 L225.1 688.0M227.3 689.9 L228.6 690.5M225.1 688.0 L225.9 689.3M225.9 689.3 L226.5 690.5 L227.3 689.9M314.6 599.6 L314.6 598.9M983.5 79.2 L981.6 81.1 L981.6 87.9M953.8 53.8 L956.8 56.3 L960.5 62.5 L969.5 68.1 L973.2 71.8 L977.0 72.4 L977.6 71.2 L981.4 72.4 L984.6 71.2 L985.4 72.4M751.1 381.8 L750.5 384.9 L748.1 384.9 L747.8 386.7M580.0 126.8 L582.2 123.1 L584.9 111.4M602.2 241.3 L575.9 252.4 L576.2 253.7 L574.3 253.7 L574.9 255.5 L573.5 256.8 L565.1 242.5 L571.6 239.5 L577.3 233.9 L554.3 206.7 L550.8 210.4 L547.8 207.9M820.0 48.9 L818.9 52.6 L814.6 60.0M791.1 79.2 L793.8 86.0 L796.8 89.1 L804.3 94.0 L808.6 99.0 L810.5 100.2 L817.8 101.5M770.5 69.3 L772.7 63.7 L771.1 58.8 L774.3 53.2 L786.2 48.3 L792.4 42.7 L796.2 43.3 L797.8 40.8M825.7 95.3 L829.2 74.9 L832.2 69.3 L836.5 66.2 L839.7 66.8 L862.4 83.5M677.8 216.6 L676.2 218.4 L679.5 220.9 L675.1 230.8 L671.1 236.4 L667.3 236.4 L665.7 238.8M730.3 173.2 L744.1 180.1 L753.0 180.7M819.2 199.2 L819.7 200.5M753.0 180.7 L757.6 184.4 L757.0 194.3 L753.8 202.9 L751.1 206.0 L746.8 207.9M746.8 207.9 L745.7 204.8 L741.9 207.3 L737.8 206.7 L735.4 201.7 L733.0 204.8 L728.9 204.2 L725.9 208.5 L724.3 207.3 L720.5 210.4 L710.8 215.3 L710.5 214.1 L699.5 220.9 L693.2 222.1 L690.0 219.0 L690.3 217.2 L688.6 216.6 L689.5 213.5 L686.8 212.2 L684.9 212.8 L683.8 215.9 L681.4 217.8 L680.0 218.4 L677.8 216.6M545.4 209.1 L545.4 210.4M547.8 207.9 L548.1 206.0 L555.4 197.4M621.6 343.4 L624.3 342.8M375.4 550.7 L377.6 554.4 L382.7 558.1 L386.5 564.9 L388.4 564.9 L389.7 566.8 L392.2 575.4 L390.8 579.8 L392.2 583.5M377.8 511.1 L386.8 511.1 L398.4 514.2 L405.9 514.2 L409.7 516.7 L415.4 515.4 L429.5 521.6 L440.3 524.1 L445.1 534.6 L443.5 538.3 L441.4 540.2M383.5 530.3 L378.6 533.4 L379.5 534.6 L376.8 538.3 L374.9 538.9 L375.7 540.2 L374.3 541.4 L375.7 544.5 L375.4 550.7M356.8 433.7 L358.1 433.7 L358.6 431.9 L362.4 431.9 L369.7 428.2 L377.0 428.2 L376.2 426.3 L377.8 424.5 L379.7 425.1 L378.9 428.2 L380.3 428.2M333.0 463.4 L335.7 475.8 L337.6 478.3 L340.0 477.7 L341.4 479.5 L342.7 472.1 L345.1 472.7M111.9 250.6 L117.0 249.4M123.2 482.0 L120.0 484.5 L117.0 490.7 L107.0 503.0 L110.5 517.3 L109.5 522.8 L107.8 525.9 L102.7 527.8 L94.1 542.0 L90.5 545.7M117.0 249.4 L119.5 245.6 L119.5 240.1 L121.4 234.5 L120.0 230.8 L121.4 228.3 L130.3 221.5 L143.8 217.2 L155.4 217.8 L171.1 224.6 L176.5 239.5 L174.9 242.5 L177.0 240.1 L181.4 243.2 L179.7 246.3 L175.1 246.3 L172.4 244.4 L174.6 246.9M174.6 246.9 L188.4 247.5 L190.8 249.4 L192.7 254.9 L203.2 256.2 L211.1 254.9 L214.9 257.4 L220.0 264.8 L225.7 269.2 L230.3 270.4 L241.1 276.6 L244.6 274.1 L251.1 279.7M196.5 769.1 L193.5 770.3 L191.6 775.9 L194.3 780.9 L195.7 786.4 L198.1 788.3 L199.7 792.0 L195.9 808.1 L192.4 813.7 L191.1 819.2 L185.7 825.4 L184.6 825.4 L185.4 827.9 L172.7 842.7 L163.5 849.5 L154.9 863.2 L148.9 867.5 L137.3 870.6 L131.1 874.3 L125.9 873.7 L124.3 876.1 L121.6 877.4 L111.6 877.4 L103.8 874.9 L91.4 876.8 L90.3 881.1 L88.1 883.0 L75.1 884.2 L72.7 886.0M189.7 668.2 L197.3 670.7 L206.5 676.9 L215.9 680.0 L222.2 687.4M217.3 768.5 L226.8 769.7 L248.9 779.6 L252.7 784.0 L251.1 792.6M213.8 775.3 L210.8 776.5 L206.8 774.7 L203.0 770.3 L196.5 769.1M251.1 792.6 L243.5 797.6 L243.2 800.0 L238.4 801.9 L234.1 801.9 L228.1 798.2 L226.5 795.1 L227.8 792.0 L231.1 788.3 L231.6 784.0 L234.6 784.0 L237.6 787.7 L239.5 784.6 L243.0 787.0 L245.7 790.1 L248.9 790.8M248.9 790.8 L248.1 785.8 L241.6 782.7 L225.9 780.2 L220.8 777.1 L214.1 777.1 L213.8 775.3M104.3 590.9 L108.9 589.7 L109.5 588.4 L108.9 584.7 L104.9 579.8 L106.8 576.1M106.5 598.9 L101.4 605.8 L102.7 609.5 L105.7 612.6 L111.4 615.0 L115.7 613.2 L125.4 613.8 L130.0 617.5 L133.2 618.1 L136.2 616.9 L138.6 613.8M73.2 581.0 L70.5 583.5 L70.0 586.6 L70.8 589.0 L73.2 590.3 L82.4 590.9 L84.6 587.8 L91.1 586.0M90.5 545.7 L95.9 553.2 L102.4 558.1M845.4 -39.6 L820.5 -36.5 L814.3 -33.4 L811.4 -29.1 L809.5 -23.5 L810.5 -16.1 L818.4 -1.2 L828.1 9.9M555.4 197.4 L554.3 197.4 L545.7 206.7 L545.4 209.1M595.1 191.2 L595.9 198.0 L597.6 198.0 L598.6 203.6 L600.5 204.8 L602.7 204.2M643.0 204.2 L645.7 198.0 L645.7 192.4 L632.4 178.2 L625.4 173.2 L625.7 171.4 L622.4 168.3 L620.5 167.7 L613.2 160.9 L611.4 157.2 L600.0 148.5 L596.2 147.3 L588.1 139.8 L586.8 136.1 L584.9 134.9M224.1 204.2 L215.4 199.9 L207.6 197.4 L202.4 193.7M311.1 225.8 L308.6 226.5 L307.3 227.7 L306.8 233.3 L298.4 238.2M328.6 228.9 L327.3 228.9 L327.6 228.3 L330.3 226.5 L332.4 228.9 L330.8 225.8 L332.2 225.2 L334.1 227.7 L332.4 224.6 L333.8 224.0 L335.9 226.5 L334.1 223.4 L335.9 222.1 L339.2 227.1 L340.3 226.5 L338.1 223.4 L344.3 219.0 L348.4 224.6 L351.6 222.1 L348.1 217.2 L356.8 211.0 L364.9 224.0 L367.0 222.7M308.6 212.2 L314.1 220.3 L313.2 222.1M372.7 230.2 L367.0 222.7M374.1 239.5 L373.5 241.3M367.0 222.7 L369.5 219.7 L358.4 202.9M135.9 205.4 L128.6 213.5 L122.2 217.2 L109.7 216.6 L105.1 219.0 L98.6 215.9 L93.5 219.0 L90.8 225.2 L93.5 233.9 L109.2 250.0 L111.9 250.6M720.8 357.0 L732.4 363.8 L739.5 362.6 L744.3 363.8 L750.8 368.2 L753.0 371.9M694.1 345.9 L698.6 348.4M706.5 349.6 L712.4 353.9 L720.8 357.0M660.0 287.1 L658.1 293.3 L660.0 303.2 L664.3 311.8M686.5 336.0 L684.6 339.1 L691.4 344.0M808.6 66.2 L801.9 72.4 L793.5 74.9 L791.1 79.2M814.6 60.0 L808.6 66.2M881.4 81.7 L896.2 75.5 L907.6 73.6 L911.1 75.5 L913.2 69.9 L916.2 68.1 L917.3 65.0 L920.5 62.5 L920.8 57.5 L924.9 55.7 L930.3 51.4 L938.9 48.9 L944.3 45.2M240.5 698.6 L246.2 704.8 L248.1 704.1 L248.1 702.3 L250.5 703.5 L252.7 709.1 L254.1 707.2 L257.0 707.2 L262.4 715.3 L262.4 719.0 L266.2 720.8 L267.0 724.6 L269.5 725.2 L270.8 727.6 L272.2 727.6 L272.4 730.1 L274.6 730.1 L276.2 732.6 L277.8 732.6 L279.5 738.8 L275.4 745.0 L274.9 748.1 L276.2 746.2 L283.0 748.7 L294.9 748.7 L297.6 749.3 L298.1 751.8 L305.9 762.9 L306.2 767.9 L304.6 775.3 L302.4 780.2 L300.0 780.9 L297.6 779.6 L300.0 782.7 L298.6 784.0 L293.8 783.3 L292.7 785.2 L287.3 785.2 L286.8 780.9 L287.6 780.9 L286.5 780.2 L288.1 779.0 L286.5 779.0 L286.8 777.1 L293.5 777.8 L293.8 776.5 L286.5 775.3 L287.6 767.9 L264.1 764.2 L264.3 761.1 L268.1 761.1 L263.8 759.8 L265.7 752.4 L264.6 754.9 L260.5 753.6 L258.9 761.7 L256.2 761.1 L256.2 759.8 L234.9 758.0 L234.9 756.7 L225.7 757.3 L224.3 755.5 L233.8 754.9 L233.5 753.6 L225.4 753.6 L224.3 754.9 L224.3 753.6 L231.9 751.2 L230.5 750.5 L224.1 753.0 L223.8 746.2 L233.0 745.6 L235.4 742.5 L234.6 741.3 L232.2 744.4 L223.8 744.4 L222.2 745.0 L221.6 753.0 L216.5 756.7 L217.3 768.5M234.6 691.8 L240.5 698.6M760.8 203.6 L757.0 204.8M804.9 201.7 L791.4 206.7 L783.2 207.3M841.4 186.2 L837.3 186.2 L833.5 191.2 L824.6 198.6M815.4 206.7 L813.8 210.4 L809.5 209.8M819.7 200.5 L819.2 204.8 L815.4 206.7M820.5 199.9 L819.2 199.2M824.6 198.6 L820.5 199.9M847.3 181.3 L841.4 186.2M827.3 193.7 L827.3 193.7M864.6 161.5 L857.6 173.2 L850.3 177.6 L848.6 180.1M868.9 155.9 L868.6 155.3 L866.2 157.8 L864.6 161.5M810.0 199.9 L806.8 200.5 L804.9 201.7M808.9 209.8 L807.6 208.5 L810.5 203.6 L808.9 203.6 L810.0 199.9M809.5 209.8 L808.9 209.8M848.6 180.1 L847.3 181.3M697.8 359.5 L697.0 357.0M694.3 349.6 L693.0 346.5M701.6 371.9 L699.2 363.8M713.8 377.4 L709.7 375.0 L703.5 373.7 L701.6 371.9M737.8 387.3 L713.8 377.4M305.4 184.4 L305.4 184.4M286.8 109.5 L292.2 111.4 L294.1 113.2 L290.8 120.0 L297.0 129.9 L294.3 117.6 L298.1 108.9 L296.2 107.7 L293.2 110.1 L287.6 108.9M287.6 108.9 L287.6 105.2 L280.8 97.1 L277.3 95.9 L273.8 100.9 L273.8 103.9 L278.4 108.3 L286.8 109.5M429.5 116.3 L416.5 97.8 L408.4 91.0 L403.8 89.1 L396.2 87.9 L393.5 88.5 L391.1 93.4 L391.1 100.2 L396.5 108.9 L409.5 116.9 L415.1 122.5 L416.8 126.8 L421.9 132.4 L430.5 137.4 L431.9 144.2 L439.2 155.9M438.9 158.4 L440.8 162.1 L440.3 156.5M222.2 439.9 L215.9 435.0 L205.1 435.0 L194.6 446.1 L181.6 452.9 L173.5 452.9 L161.6 457.9M220.5 443.0 L222.2 439.9M225.4 473.3 L222.4 473.3 L217.6 470.2 L215.1 462.8 L214.9 454.8 L220.5 443.0M265.1 458.5 L260.8 461.6 L258.9 466.5 L254.9 468.4 L245.1 470.9 L238.4 468.4 L230.8 467.8 L226.5 470.9 L225.4 473.3M161.6 457.9 L160.8 458.5M160.8 458.5 L150.8 472.7 L142.4 479.5 L134.3 482.6 L123.2 482.0M293.0 504.9 L298.4 488.8 L294.1 484.5 L291.1 472.1 L280.5 461.6 L265.1 458.5M300.0 530.9 L303.5 527.8 L302.4 524.1 L303.8 517.3 L300.5 513.6 L300.0 509.8 L297.6 510.5 L295.9 506.8 L293.0 504.9M298.9 534.0 L300.0 530.9M301.6 538.9 L302.7 537.7 L298.9 534.0M309.2 558.1 L309.2 558.1M286.5 527.8 L293.0 535.2 L301.6 538.9M242.2 529.6 L246.2 525.9 L252.4 526.6M253.2 503.0 L256.8 499.3 L258.1 501.2 L261.1 499.9 L266.8 503.0 L271.1 507.4 L272.4 514.2 L277.3 523.5 L284.3 525.3 L286.5 527.8M252.4 526.6 L253.5 523.5 L253.2 516.7 L250.5 509.2 L253.2 503.0M168.6 547.6 L166.5 547.0 L165.9 543.3 L173.2 536.5 L177.0 534.0 L183.0 532.1 L188.9 527.8 L196.5 524.7 L202.2 525.9 L204.6 530.3 L203.5 532.1 L210.5 537.1 L218.6 527.8 L222.2 525.3 L228.1 525.9 L230.0 531.5 L235.1 535.8 L240.0 535.8 L242.2 529.6M238.1 590.3 L235.9 592.1 L233.5 589.7 L228.6 590.3 L226.2 589.7 L224.6 586.6 L220.8 589.7 L215.7 588.4 L205.7 583.5 L201.1 579.1 L194.9 578.5 L190.8 574.2 L179.7 566.2 L173.5 563.7 L171.1 558.1 L170.3 547.6 L168.6 547.6M308.1 561.8 L305.4 561.8 L306.2 563.7 L304.9 564.9 L302.2 566.2 L301.4 564.9 L300.8 569.2M316.2 561.2 L313.8 559.3 L310.5 559.3 L310.5 562.4 L308.1 561.8M303.2 571.7 L303.5 570.5 L304.6 571.1 L308.1 569.2 L310.0 567.4 L310.5 564.3 L316.2 561.2M300.8 569.2 L299.2 568.6 L298.4 569.9 L289.7 569.2 L287.0 572.3 L283.8 571.1 L284.1 576.1 L283.0 577.3 L280.8 575.4 L282.4 573.0 L279.2 572.3 L278.6 571.1 L278.9 572.3 L276.2 571.7 L274.9 573.0 L274.1 571.7 L272.4 573.0 L271.6 572.3 L270.8 574.2 L266.5 574.2 L265.4 573.6 L261.1 575.4 L258.1 579.8 L255.9 579.1 L253.8 582.2 L249.5 580.4 L246.8 584.7 L244.1 582.2 L242.4 584.7 L240.5 583.5 L237.8 584.7 L237.0 585.3 L237.6 587.8 L236.8 588.4 L238.1 590.3M314.6 598.9 L315.9 597.1 L315.7 594.0 L312.4 592.1 L309.5 587.8 L307.3 588.4 L303.5 586.6 L303.8 585.3 L307.0 583.5 L307.6 581.6 L305.7 581.6 L304.3 579.8M304.3 579.8 L304.3 578.5 L305.7 577.9 L302.4 575.4 L304.1 574.2 L303.2 571.7M178.9 595.9 L183.0 598.3M183.0 598.3 L183.0 598.9M108.4 576.1 L111.9 576.1 L113.5 577.9 L117.3 577.3 L119.7 579.8 L121.4 577.9 L127.3 578.5 L136.5 577.3 L140.3 577.9 L145.7 576.1 L149.7 575.4 L151.4 574.2 L157.3 577.9 L165.1 580.4M183.0 598.9 L185.7 607.0M175.1 606.4 L171.9 606.4M166.2 608.8 L163.0 610.7 L161.1 613.8 L160.5 611.9 L154.6 611.9 L148.1 609.5 L147.8 610.7M167.3 607.6 L166.2 608.8M171.9 606.4 L168.6 606.4 L167.3 607.6M185.7 607.0 L185.7 608.8 L181.9 609.5 L175.1 606.4M147.8 610.7 L145.7 610.1M145.7 610.1 L144.3 608.2 L143.5 611.3 L142.2 611.3 L139.7 608.2 L139.7 610.7M109.2 600.2 L111.1 597.1 L110.8 596.5 L106.5 598.9M174.6 636.7 L181.1 644.7 L189.7 668.2M139.7 610.7 L137.8 613.2M137.3 613.8 L136.2 614.4M130.8 614.4 L129.2 614.4M136.2 614.4 L134.1 613.2 L130.8 614.4M129.2 614.4 L127.6 610.1 L123.2 610.1 L120.5 605.1 L115.1 605.8 L113.2 602.7 L111.6 602.7 L109.2 600.2M91.1 586.0 L95.9 586.0 L104.3 590.9M97.0 578.5 L93.8 580.4 L81.9 579.8 L78.1 581.0 L73.2 581.0M685.9 206.7 L685.9 206.7M687.6 206.0 L687.6 206.0M688.1 208.5 L688.1 208.5M685.4 211.0 L685.4 211.0M685.7 211.0 L685.7 211.0M944.3 45.2 L946.5 46.4M202.4 193.7 L197.8 189.3 L191.9 188.7 L180.3 183.8 L167.8 169.5 L163.8 170.2 L163.5 168.3 L161.6 170.2 L149.7 168.9 L144.9 165.8M135.4 160.3 L134.1 152.8 L128.9 153.4 L125.1 157.2 L125.9 165.2 L128.6 166.4 L133.2 160.9M102.4 558.1 L102.4 569.2 L99.7 575.4 L97.0 578.5M106.8 576.1 L108.4 576.1M227.3 394.8 L227.3 394.8M221.9 393.5 L221.9 393.5M234.1 393.5 L234.1 393.5M412.7 461.6 L409.5 461.6 L408.1 459.7 L404.9 459.1 L403.2 461.0M398.9 461.6 L397.3 462.8 L392.4 462.2 L392.7 457.9 L396.8 456.6M70.3 923.8 L69.5 923.2 L66.2 925.6 L62.4 925.0 L63.0 923.8 L67.0 923.8 L65.1 921.3 L67.8 920.1 L67.6 918.2 L62.2 913.9 L61.1 911.4 L63.0 910.2 L61.6 907.7 L60.0 907.7 L59.7 905.2 L57.3 901.5 L54.6 887.9M72.7 886.0 L73.2 887.9 L86.5 886.7 L90.0 887.9 L90.0 889.1 L87.0 891.6 L85.4 896.6 L86.2 900.3 L84.6 902.8 L81.1 901.5 L79.2 902.1 L78.4 905.2 L79.7 907.7M45.7 887.3 L41.6 887.9 L35.1 884.8 L29.2 885.4 L21.1 882.3M19.2 880.5 L11.1 875.5 L4.3 877.4 L3.2 878.6 L1.9 878.6 L0.5 877.4 L-3.8 884.8 L-7.8 885.4 L-11.1 889.1 L-14.3 890.4 L-20.8 889.8 L-28.1 891.0 L-29.2 892.2 L-33.0 892.2 L-38.9 887.9 L-42.2 889.8 L-54.3 891.6 L-55.9 889.1 L-62.7 889.1 L-67.0 894.1 L-69.7 893.5 L-71.1 897.2 L-76.2 905.2 L-80.5 905.8 L-81.4 905.2 L-79.5 904.6 L-80.0 902.8 L-81.4 903.4 L-83.2 908.9 L-87.0 910.8 L-88.6 910.2 L-90.0 913.3 L-93.0 913.9 L-95.4 918.2 L-98.6 918.2 L-103.2 920.1 L-105.4 919.5 L-111.6 921.3 L-114.9 923.2 L-118.1 923.2 L-119.2 922.6 L-121.4 924.4 L-123.5 922.6 L-132.2 921.3 L-134.3 919.5 L-140.5 920.7 L-148.1 923.2 L-150.0 924.4M79.7 907.7 L82.2 910.2 L82.4 912.0 L80.0 917.6 L76.8 914.5 L75.7 915.7 L78.9 918.8 L75.9 920.1 L78.4 921.9 L78.6 924.4M645.9 358.9 L644.3 362.0 L642.4 358.3M345.1 472.7 L348.6 475.2 L348.9 479.5 L352.7 483.9M359.2 459.7 L357.6 455.4 L357.8 449.2 L355.4 447.4M368.1 460.3 L363.0 459.1 L359.2 459.7M396.8 456.6 L397.3 454.8 L380.0 455.4 L372.2 457.3 L368.1 460.3M398.1 457.9 L398.9 461.6M691.4 344.0 L693.5 345.3M610.5 400.9 L610.3 400.3M298.1 363.8 L299.2 375.0 L304.6 386.1 L307.8 388.6 L313.5 388.6 L317.8 391.0M317.8 391.0 L323.0 397.2 L323.5 399.1M986.5 78.6 L985.4 79.2M922.4 103.9 L914.1 106.4 L909.5 110.1 L906.5 121.3 L903.2 125.0 L891.9 129.3 L870.5 125.0 L860.5 125.6 L856.2 128.7 L855.4 135.5 L853.0 137.4M354.1 493.1 L357.6 495.6 L357.8 498.7 L362.4 503.7 L368.4 508.0 L377.8 511.1M630.3 349.6 L631.6 346.5 L629.7 347.1 L625.1 344.6M632.7 350.8 L631.1 358.9 L633.5 369.4 L629.2 378.1 L628.4 387.3 L615.7 398.5 L615.1 399.1 L616.5 402.2 L613.8 400.3 L616.2 396.0M625.1 344.6 L625.1 345.3 L629.2 348.4 L627.0 353.9 L620.5 350.8 L621.9 346.5 L620.3 345.3 L615.9 349.0 L614.9 352.7M627.8 354.5 L630.3 349.6M610.3 400.3 L609.5 394.8 L607.0 394.8 L606.2 389.2M614.9 352.7 L614.3 358.9 L607.6 371.2 L605.9 371.9 L605.9 368.2 L611.6 357.0 L612.7 347.7 L617.0 344.0 L621.6 343.4M631.6 365.1 L631.6 364.4M610.8 392.9 L611.6 400.9 L610.5 400.9M621.6 366.9 L615.9 375.0 L615.7 385.5 L610.8 392.9M616.2 396.0 L620.0 391.0 L627.6 387.3 L628.4 377.4 L632.2 368.8 L631.6 365.1M631.6 364.4 L629.2 362.0 L621.9 366.3M621.9 366.3 L621.6 366.9M985.4 79.2 L983.5 79.2M985.4 72.4 L987.3 75.5 L986.5 78.6M698.6 348.4 L701.4 347.1 L706.5 349.6M697.0 357.0 L694.9 353.3 L694.3 349.6M627.8 335.4 L627.6 329.8 L628.6 329.8 L627.6 289.6 L625.9 289.6 L625.1 287.7 L624.9 266.7 L617.6 258.6 L617.8 256.8 L602.2 241.3M352.7 483.9 L352.7 488.8 L347.8 489.4 L346.8 482.6 L347.3 490.0 L353.0 490.0 L354.1 493.1M392.2 583.5 L387.8 583.5 L385.7 587.2 L377.3 592.1 L360.5 597.7M321.4 599.6 L315.4 600.2 L314.6 599.6M981.6 87.9 L979.5 92.8 L969.7 98.4 L960.3 99.6 L948.1 97.8 L944.1 100.9 L937.8 100.9 L932.2 99.6M932.2 99.6 L936.8 96.5 L937.3 91.6 L942.2 89.1 L939.2 87.9 L935.7 89.1 L934.9 91.0 L935.7 96.5 L931.9 98.4M931.9 98.4 L928.6 99.6 L922.4 103.9M403.2 461.0 L402.4 461.6 L402.2 459.7 L398.1 457.9M144.3 166.4 L146.8 177.6 L146.2 183.1 L139.7 200.5 L135.9 205.4M144.9 165.8 L144.3 166.4M53.2 887.3 L45.7 887.3M21.1 882.3 L19.2 880.5M54.6 887.9 L53.2 887.3M78.6 924.4 L73.0 926.9M71.6 925.6 L70.8 925.0M70.8 925.0 L70.3 923.8M73.0 926.9 L71.6 925.6M439.2 155.9 L438.9 158.4M440.3 156.5 L438.6 150.4 L440.0 142.3 L435.7 131.2 L433.2 128.1 L433.5 125.6 L429.5 116.3M827.3 32.8 L820.8 34.0 L815.1 42.7 L813.2 42.7 L813.5 44.5M813.5 44.5 L820.0 48.9M675.9 148.5 L683.0 152.8 L683.5 154.7 L682.2 157.8 L684.6 155.3 L689.7 160.3 L692.7 159.6 L709.2 166.4M709.2 166.4 L721.9 168.3 L730.3 173.2M619.2 217.2 L620.0 217.2M620.0 217.2 L635.4 212.8 L640.5 212.2 L643.0 204.2M607.8 206.7 L612.7 207.3 L619.2 217.2M604.6 206.7 L606.8 207.9 L607.8 206.7M602.7 204.2 L604.6 206.7M576.2 175.7 L578.9 174.5 L582.7 175.7M593.5 185.0 L593.5 185.0M588.9 183.1 L593.5 185.0M593.5 185.0 L595.1 191.2M585.7 180.7 L588.9 183.1M582.7 175.7 L585.7 180.7M575.4 173.2 L576.2 175.1M576.2 175.1 L576.2 175.7M569.2 166.4 L571.4 169.5 L573.2 170.8M563.8 166.4 L564.6 165.2 L568.4 165.8M568.4 165.8 L569.2 166.4M573.2 170.8 L573.8 173.2 L575.4 173.2M561.6 165.2 L560.3 167.1 L560.8 167.7 L563.8 166.4M561.6 160.3 L561.6 165.2M567.3 147.3 L565.7 148.5 L564.3 155.3 L561.9 157.8 L561.6 160.3M569.2 142.9 L568.4 144.2 L569.7 145.4 L568.4 147.3M570.5 142.3 L569.2 142.9M572.7 130.6 L574.6 132.4 L575.1 136.1 L574.3 140.5 L570.5 142.3M584.9 134.9 L584.1 134.3M584.1 134.3 L579.5 129.3 L580.0 126.8M570.5 132.4 L572.7 130.6M568.4 147.3 L567.3 147.3M567.3 129.9 L570.5 132.4M565.1 125.6 L567.3 129.9M380.3 428.2 L381.1 426.3 L383.0 425.7 L389.5 425.7 L391.1 426.3M862.4 83.5 L869.2 84.1 L881.4 81.7M817.8 101.5 L823.5 98.4 L825.7 95.3M831.6 32.2 L827.3 32.8M828.1 9.9 L834.3 11.8 L841.6 20.4 L841.4 26.6 L839.7 28.5 L831.6 32.2M355.4 447.4 L349.5 448.6 L342.4 448.0M342.4 448.0 L333.5 448.0 L331.1 449.8 L330.3 454.8 L333.0 463.4"};
+const GEO = {"Suðurvangur 2": [64.07843, -21.95221], "Selbrekka 24": [64.11218, -21.87585], "Furugrund 28": [64.11426, -21.88077], "Norðurvangur 19": [64.08244, -21.96452], "Skeljanes 2": [64.12843, -21.94749], "Sefgarðar 12": [64.15972, -22.00351], "Heiðarlundur 11": [64.08823, -21.90909], "Þrastarlundur 5": [64.08492, -21.89905], "Ásbúð 84–90": [64.09135, -21.90218], "Ásbúð 98": [64.09028, -21.90268], "Dalsbyggð 11": [64.09102, -21.90586], "Dalsbyggð 18": [64.09151, -21.90855], "Breiðvangur 3": [64.07978, -21.96332], "Breiðvangur 24–26": [64.08123, -21.95885], "Kjarrvegur 1": [64.12017, -21.88973], "Víðihlíð 13": [64.12487, -21.9035], "Meistaravellir 17": [64.14715, -21.96084], "Framnesvegur 62": [64.14987, -21.95997], "Bleikjukvísl 24": [64.12209, -21.82081], "Miðhús 1": [64.13629, -21.7729], "Miðhús 3": [64.13647, -21.77281], "Miðhús 5": [64.13666, -21.7729], "Bitabær – Ásgarður": [64.09003, -21.92816], "Vesturvangur 7": [64.07958, -21.96838], "Sævangur 26": [64.07722, -21.96917], "Langamýri 22": [64.09213, -21.91371], "Langamýri 24": [64.09209, -21.91273], "Háihvammur 13": [64.05765, -21.95775], "Hvammabraut 6": [64.06003, -21.95136], "Hæðarbyggð 10": [64.09063, -21.90711], "Hæðarbyggð 17": [64.09002, -21.90646], "Holtsbúð 93": [64.08892, -21.90378], "Hrísmóar 11": [64.09008, -21.91925], "Suðurvangur 15–17": [64.07682, -21.9537], "Hlíðarhjalli 54": [64.10824, -21.86738], "Traðarberg": [64.06563, -21.92935], "Digranesvegur": [64.10579, -21.88075], "Nónhæð 2": [64.09579, -21.89475], "Bæjarhraun 18": [64.07997, -21.94039], "Endurbætur á tröppum Fríkirkjunnar": [64.06933, -21.95483], "Háholt 12": [64.05692, -21.9822], "Háholt 10": [64.05662, -21.982], "Bæjarhraun 20": [64.08023, -21.94041], "Engjahlíð 5": [64.06113, -21.93446], "Klukkuberg 1a og 1b": [64.06714, -21.92738], "Gnitaheiði 8–14": [64.10888, -21.87921], "Vallarbraut 1": [64.1541, -22.00359], "Brúnás 17": [64.08748, -21.94697], "Arnarás 1–3": [64.09072, -21.94361], "Arnarás 2–4": [64.09115, -21.94455], "Blikaás 23–25–27": [64.05656, -21.95561], "Erluás 74": [64.05741, -21.94955], "Kríuás 19": [64.0536, -21.94341], "Daggarvellir 6a og 6b": [64.04837, -21.98032], "Strandgata 43": [64.06757, -21.95436], "Reykjavíkurvegur 52a og 52b": [64.07625, -21.94997], "Lynghólar 2–10": [64.08585, -21.93613], "Eskivellir 19": [64.04154, -21.9793], "Kirkjulundur 12 og 14": [64.08741, -21.91646]};
+const PIN = {E:"#9b3b28",R:"#c98a1b",F:"#22364d",A:"#3d7a57",X:"#7a8796",U:"#5f6f86"};
+const projM = (lat,lon) => [((lon+22)*1e4*MAP.p.K - MAP.p.minx)*MAP.p.S, (MAP.p.maxy - (lat-64)*1e4)*MAP.p.S];
+let mvb = null, mapBound = false, mapMode = "sat", SAT = null, satLoading = false;
+const t2lon = (x,z) => x/2**z*360-180, t2lat = (y,z) => { const n=Math.PI*(1-2*y/2**z); return 180/Math.PI*Math.atan(Math.sinh(n)); };
+async function loadSat(){ if(SAT||satLoading) return; satLoading = true; try{ const r = await fetch("sat/index.json"); if(r.ok){ SAT = (await r.json()).map(c=>{ const [xa,ya]=projM(t2lat(c.y,c.z), t2lon(c.x,c.z)), [xb,yb]=projM(t2lat(c.y+c.ny,c.z), t2lon(c.x+c.nx,c.z)); return {...c, X:xa, Y:ya, Wd:xb-xa, Ht:yb-ya, src:`sat/${c.z}-${c.x}-${c.y}.jpg`}; }); } }catch(e){} satLoading = false; if(tab==="kort") renderMap(); }
+const MB = () => [MAP.vb[0]-60, MAP.vb[1]-60, MAP.vb[2]+120, MAP.vb[3]+120];
+function clampVB(v){
+  const box = $("#mapbox"), B = MB(); const ratio = (box.clientHeight||600)/(box.clientWidth||900);
+  let [x,y,w] = v; const maxW = Math.max(B[2], B[3]/ratio), minW = B[2]/90;
+  w = Math.max(minW, Math.min(maxW, w)); const h = w*ratio;
+  const cx = x + v[2]/2, cy = y + v[3]/2; x = cx - w/2; y = cy - h/2;
+  x = w >= B[2] ? B[0]+(B[2]-w)/2 : Math.max(B[0], Math.min(B[0]+B[2]-w, x));
+  y = h >= B[3] ? B[1]+(B[3]-h)/2 : Math.max(B[1], Math.min(B[1]+B[3]-h, y));
+  return [x,y,w,h];
+}
+const TOWNS = [["Reykjavík",64.141,-21.915],["Seltjarnarnes",64.1515,-22.012],["Kópavogur",64.106,-21.902],["Garðabær",64.0955,-21.935],["Hafnarfjörður",64.0705,-21.985],["Grafarvogur",64.143,-21.79],["Árbær",64.115,-21.80]];
+function renderMap(){
+  const svg = $("#mapsvg"); mvb = clampVB(mvb || (B=>[B[0]+B[2]/2-5e5, B[1]+B[3]/2-5e5, 1e6, 1e6])(MB()));
+  const z = mvb[2]/Math.max(300, $("#mapbox").clientWidth||900);
+  const pins = HOUSES.filter(h=>h.lat&&h.lon).map(h=>{ const [x,y]=projM(h.lat,h.lon); return `<g class="pin${tour.on&&tour.list[tour.i]&&tour.list[tour.i].id===h.id?" hot":""}" data-id="${esc(h.id)}" tabindex="0" role="button" aria-label="${esc(h.name)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${(7*z*(tour.on&&tour.list[tour.i]&&tour.list[tour.i].id===h.id?1.7:1)).toFixed(2)}" fill="${PIN[h.t]||PIN.U}" stroke-width="${(2*z).toFixed(2)}"/></g>`; }).join("");
+  const towns = TOWNS.map(([n,la,lo])=>{ const [x,y]=projM(la,lo); return `<text class="town" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" style="font-size:${(15*z).toFixed(2)}px">${esc(n)}</text>`; }).join("");
+  svg.setAttribute("viewBox", mvb.join(" "));
+  const sat = mapMode==="sat" && SAT;
+  $("#mapbox").classList.toggle("sat", !!sat); $("#mapattr").hidden = !sat;
+  if(mapMode==="sat" && !SAT) loadSat();
+  let imgs = "";
+  if(sat){ const detail = mvb[2] < MB()[2]*0.45; const [vx,vy,vw,vh]=mvb;
+    imgs = SAT.filter(c => c.z===14 || (detail && c.X < vx+vw && c.X+c.Wd > vx && c.Y < vy+vh && c.Y+c.Ht > vy)).map(c=>`<image href="${c.src}" x="${c.X.toFixed(2)}" y="${c.Y.toFixed(2)}" width="${(c.Wd+0.3).toFixed(2)}" height="${(c.Ht+0.3).toFixed(2)}" preserveAspectRatio="none"/>`).join(""); }
+  svg.innerHTML = sat ? `${imgs}${towns}${pins}` : `<rect class="land" style="stroke:none" x="${MAP.W}" y="-3000" width="4000" height="8000"/><rect class="land" style="stroke:none" x="-3000" y="${MAP.H}" width="8000" height="4000"/><path class="land" fill-rule="evenodd" d="${MAP.land}" style="stroke:none"/><path class="coast" d="${MAP.coast}" style="stroke-width:${z}"/><path class="road" d="${MAP.roads}" style="stroke-width:${(3*z).toFixed(2)}"/>${towns}${pins}`;
+  $("#legend").innerHTML = Object.entries(TYPES).filter(([k])=>HOUSES.some(h=>h.t===k&&h.lat)).map(([k,v])=>`<span><i style="background:${PIN[k]}"></i>${esc(v[0])}</span>`).join("") + `<span>Dragðu til að færa kortið. Þysjaðu með músarhjólinu, tveimur fingrum, tvísmelli eða + og −.</span>`;
+  if(!mapBound) bindMap();
+}
+
+/* ---------- ferðalag um kortið ---------- */
+const tour = {on:false, paused:false, i:0, shown:-1, timer:null, raf:null, list:[]};
+function setScale(){
+  const svg=$("#mapsvg"); if(!mvb) return; const z = mvb[2]/Math.max(300, $("#mapbox").clientWidth||900);
+  svg.setAttribute("viewBox", mvb.join(" "));
+  svg.querySelectorAll(".pin circle").forEach(c=>{ c.setAttribute("r",(7*z*(c.parentNode.classList.contains("hot")?1.7:1)).toFixed(3)); c.setAttribute("stroke-width",(2*z).toFixed(3)); });
+  svg.querySelectorAll(".town").forEach(t=>t.style.fontSize=(15*z).toFixed(3)+"px");
+  const c=svg.querySelector(".coast"); if(c) c.style.strokeWidth=z; const r=svg.querySelector(".road"); if(r) r.style.strokeWidth=(3*z).toFixed(3);
+}
+function flyTo(target, ms){
+  return new Promise(res=>{
+    cancelAnimationFrame(tour.raf);
+    const a=mvb.slice(), b=clampVB(target);
+    const ca=[a[0]+a[2]/2,a[1]+a[3]/2], cb=[b[0]+b[2]/2,b[1]+b[3]/2];
+    const dist=Math.hypot(cb[0]-ca[0],cb[1]-ca[1]);
+    const peak=Math.max(a[2],b[2],Math.min(MB()[2]*1.2, dist*1.5));
+    const t0=performance.now();
+    const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    const step=now=>{
+      const t=Math.min(1,(now-t0)/ms), e=ease(t);
+      const lw=Math.log(a[2])*(1-e)+Math.log(b[2])*e; const bump=Math.sin(Math.PI*t)*(Math.log(peak)-Math.max(Math.log(a[2]),Math.log(b[2])))*0.9;
+      const w=Math.exp(lw+Math.max(0,bump)), cx=ca[0]+(cb[0]-ca[0])*e, cy=ca[1]+(cb[1]-ca[1])*e;
+      const h=w*b[3]/b[2]; mvb=clampVB([cx-w/2,cy-h/2,w,h]); setScale();
+      if(t<1) tour.raf=requestAnimationFrame(step); else { renderMap(); res(); }
+    };
+    tour.raf=requestAnimationFrame(step);
+  });
+}
+function tourPanel(h, i, n){
+  const p=allPics(h.id)[0], side=$("#tourside");
+  side.innerHTML = `${p?`<img src="${esc(p.src)}" alt="">`:`<div class="ph0">${art(h.t)}</div>`}<p class="yr">${esc(h.yd)}</p><h3>${esc(h.name)}</h3><p>${esc(TYPES[h.t][0])}${h.u?`, ${h.u} ${h.u===1?"íbúð":"íbúðir"}`:""}</p><p>${esc(h.town)}</p>${h.mat?`<p class="mat">Fasteignamat 2026: ${fmtM(h.mat)}</p>`:""}${h.note?`<p class="note">${esc(h.note)}</p>`:""}<button class="open" type="button" data-open="${esc(h.id)}">Opna húsið →</button>`;
+  side.querySelector("[data-open]").onclick=()=>{ pauseTour(true); openHouse(h.id); };
+  $("#tour-pos").textContent = (i+1)+" / "+n;
+}
+function hotPin(id){ $("#mapsvg").querySelectorAll(".pin").forEach(g=>g.classList.toggle("hot", g.dataset.id===id)); setScale(); }
+async function tourGo(i){
+  clearTimeout(tour.timer);
+  const L=tour.list; if(!L.length) return; tour.i=(i+L.length)%L.length; const h=L[tour.i];
+  const side=$("#tourside"); side.classList.remove("on");
+  const box=$("#mapbox"), wide=box.clientWidth>700;
+  const [x,y]=projM(h.lat,h.lon); const w=MB()[2]/38, ratio=box.clientHeight/box.clientWidth, hh=w*ratio;
+  const cx = wide ? x - w*Math.min(.44,440/box.clientWidth)/2 : x, cy = wide ? y : y + hh*0.3;
+  const ca=[mvb[0]+mvb[2]/2, mvb[1]+mvb[3]/2], far=Math.min(1, Math.hypot(cx-ca[0], cy-ca[1])/(MB()[2]*0.4));
+  const my=tour.i; tour.shown=-1; await flyTo([cx-w/2, cy-hh/2, w, hh], 2400 + 1300*far);
+  if(!tour.on || my!==tour.i) return;
+  tour.shown=tour.i; hotPin(h.id); tourPanel(h, tour.i, L.length); requestAnimationFrame(()=>side.classList.add("on"));
+  if(!tour.paused) tour.timer=setTimeout(()=>tourGo(tour.i+1), 6500);
+}
+function startTour(){
+  tour.list = HOUSES.filter(h=>h.lat&&h.lon).sort((a,b)=>a.y-b.y||a.name.localeCompare(b.name,"is"));
+  tour.on=true; tour.paused=false; $("#tour-play").hidden=true; $("#tourbar").hidden=false; $("#tour-pause").textContent="⏸"; $("#tour-pause").setAttribute("aria-label","Hlé");
+  tourGo(0);
+}
+function pauseTour(force){
+  if(!tour.on) return; tour.paused = force===true ? true : !tour.paused;
+  $("#tour-pause").textContent = tour.paused ? "▶" : "⏸"; $("#tour-pause").setAttribute("aria-label", tour.paused?"Halda áfram":"Hlé");
+  clearTimeout(tour.timer); if(!tour.paused) tour.timer = tour.shown===tour.i ? setTimeout(()=>tourGo(tour.i+1), 2500) : setTimeout(()=>tourGo(tour.i), 300);
+}
+function stopTour(){
+  if(!tour.on) return; tour.on=false; clearTimeout(tour.timer); cancelAnimationFrame(tour.raf);
+  $("#tourside").classList.remove("on"); $("#tour-play").hidden=false; $("#tourbar").hidden=true; hotPin(null);
+  mvb=null; renderMap();
+}
+
+function bindMap(){
+  mapBound = true;
+  $("#tour-play").onclick=startTour; $("#tour-stop").onclick=stopTour; $("#tour-pause").onclick=()=>pauseTour();
+  $("#tour-next").onclick=()=>{ tour.paused=true; pauseTour(true); tourGo(tour.i+1); }; $("#tour-prev").onclick=()=>{ pauseTour(true); tourGo(tour.i-1); };
+  const box = $("#mapbox"), svg = $("#mapsvg"), tip = $("#maptip");
+  const zoom = (f, cx, cy) => { const [x,y,w,h] = mvb; const t = clampVB([0,0,w*f,h*f]); const nw = t[2], nh = t[3]; const px = cx==null?.5:cx, py = cy==null?.5:cy; mvb = clampVB([x+(w-nw)*px, y+(h-nh)*py, nw, nh]); tip.hidden = true; renderMap(); };
+  box.querySelectorAll(".mapmode button").forEach(b=>b.onclick=()=>{ mapMode=b.dataset.mode; box.querySelectorAll(".mapmode button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); renderMap(); });
+  $("#mz-in").onclick = () => zoom(1/1.6); $("#mz-out").onclick = () => zoom(1.6); $("#mz-reset").onclick = () => { mvb = null; renderMap(); };
+  const toVB = (cx, cy) => { const r = svg.getBoundingClientRect(); return [(cx-r.left)/r.width, (cy-r.top)/r.height]; };
+  box.addEventListener("wheel", e=>{ e.preventDefault(); if(tour.on){ pauseTour(true); cancelAnimationFrame(tour.raf); } const [px,py]=toVB(e.clientX,e.clientY); const d = e.deltaMode===1 ? e.deltaY*16 : e.deltaY; zoom(Math.exp(Math.max(-1,Math.min(1,d/300))), px, py); }, {passive:false});
+  box.addEventListener("dblclick", e=>{ if(e.target.closest(".mapmode")||e.target.closest(".mapctl")||e.target.closest(".pin")) return; const [px,py]=toVB(e.clientX,e.clientY); zoom(e.shiftKey?2:0.5, px, py); });
+  const pts = new Map(); let drag = null, pinch = null;
+  box.addEventListener("pointerdown", e=>{ if(tour.on && !e.target.closest(".tourbar,.tourside,.mapctl,.mapmode")){ pauseTour(true); cancelAnimationFrame(tour.raf); } if(e.target.closest(".tourbar")||e.target.closest(".tourside")||e.target.closest(".playbtn")) return; if(e.target.closest(".mapctl")||e.target.closest(".mapmode")||e.target.closest(".pin")) return; pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); box.setPointerCapture(e.pointerId); box.classList.add("drag");
+    if(pts.size===2){ const [a,b]=[...pts.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y), vb:mvb.slice(), c:toVB((a.x+b.x)/2,(a.y+b.y)/2)}; drag=null; }
+    else if(pts.size===1) drag={x:e.clientX,y:e.clientY,vb:mvb.slice()}; });
+  box.addEventListener("pointermove", e=>{ if(!pts.has(e.pointerId)) return; pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); tip.hidden=true;
+    if(pinch && pts.size===2){ const [a,b]=[...pts.values()]; const f=pinch.d/Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)); const [x,y,w,h]=pinch.vb; const t=clampVB([0,0,w*f,h*f]); const nw=t[2], nh=t[3]; mvb=clampVB([x+(w-nw)*pinch.c[0], y+(h-nh)*pinch.c[1], nw, nh]); renderMap(); return; }
+    if(!drag) return; const r=svg.getBoundingClientRect(); const sc=Math.max(drag.vb[2]/r.width, drag.vb[3]/r.height); mvb=clampVB([drag.vb[0]-(e.clientX-drag.x)*sc, drag.vb[1]-(e.clientY-drag.y)*sc, drag.vb[2], drag.vb[3]]); svg.setAttribute("viewBox", mvb.join(" ")); });
+  const end = e=>{ if(drag && mapMode==="sat") renderMap(); pts.delete(e.pointerId); if(pts.size<2) pinch=null; if(pts.size===1){ const [p]=[...pts.values()]; drag={x:p.x,y:p.y,vb:mvb.slice()}; } else { drag=null; box.classList.remove("drag"); } };
+  addEventListener("resize", ()=>{ if(tab==="kort") renderMap(); });
+  box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
+  svg.addEventListener("click", e=>{ const p=e.target.closest(".pin"); if(p) openHouse(p.dataset.id); });
+  svg.addEventListener("keydown", e=>{ const p=e.target.closest(".pin"); if(p&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); openHouse(p.dataset.id); } });
+  const show = p => { const h=houseById(p.dataset.id); if(!h) return; const ph=allPics(h.id)[0]; tip.innerHTML = `${ph?`<img src="${esc(ph.src)}" alt="">`:""}<div><b>${esc(h.name)}</b>${esc(h.yd)} · ${esc(TYPES[h.t][0])}</div>`; tip.hidden=false; const br=box.getBoundingClientRect(), pr=p.getBoundingClientRect(); let lx=pr.left-br.left+pr.width/2-105, ly=pr.top-br.top-tip.offsetHeight-10; if(ly<6) ly=pr.bottom-br.top+10; tip.style.left=Math.max(6,Math.min(br.width-216,lx))+"px"; tip.style.top=ly+"px"; };
+  svg.addEventListener("pointerover", e=>{ const p=e.target.closest(".pin"); if(p) show(p); });
+  svg.addEventListener("pointerout", e=>{ if(e.target.closest(".pin")) tip.hidden=true; });
+  svg.addEventListener("focusin", e=>{ const p=e.target.closest(".pin"); if(p) show(p); });
+}
+
+/* ---------- auglýsingar ---------- */
+const adf = {q:"", year:""};
+function setupAds(){}
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-clip]"); if(b){ $("#clip-img").src=b.dataset.clip; $("#dlg-clip").showModal(); } else if(e.target.id==="dlg-clip"||e.target.id==="clip-img"){ $("#dlg-clip").close(); } });
+function renderAds(){
+  $("#ads").innerHTML = clipList.length ? `<div class="clipgrid">${clipList.map(src=>`<button type="button" class="clipc" data-clip="${esc(src)}" aria-label="Stækka auglýsingu"><img src="${esc(src)}" alt="Auglýsing" loading="lazy"></button>`).join("")}</div>` : `<div class="empty">Engar auglýsingar enn.</div>`;
+}
+
+/* ---------- myndir ---------- */
+function renderGallery(){
+  $("#n-myndir").textContent = photos.length || "";
+  $("#m-count").textContent = photos.length ? photos.length + (photos.length===1?" mynd":" myndir") : "";
+  $("#gallery").innerHTML = photos.length ? [...photos].sort((a,b)=>(b.approvedAt||0)-(a.approvedAt||0)).map(p=>{
+    const h = houseById(p.houseId);
+    return `<figure class="ph"><img src="${blobUrl(p.assetId)}" alt="${esc(h?h.name:"Mynd")}" loading="lazy"><figcaption><b>${esc(h?h.name:"Almenn mynd")}</b>${p.caption?`<span>${esc(p.caption)}</span>`:""}${p.by?`<span>Mynd: ${esc(p.by)}</span>`:""}</figcaption></figure>`;
+  }).join("") : `<div class="empty" style="grid-column:1/-1">Engar myndir hafa verið samþykktar enn. Fyrsta myndin gæti verið þín.</div>`;
+}
+function renderQueue(){
+  const box = $("#queue");
+  if(!isAdmin){ box.innerHTML = ""; return; }
+  if(!pending.length){ box.innerHTML = `<div class="queue"><h3>Myndir sem bíða samþykkis</h3><p style="margin:0;color:var(--muted)">Engar myndir bíða.</p></div>`; return; }
+  box.innerHTML = `<div class="queue"><h3>Myndir sem bíða samþykkis (${pending.length})</h3>${pending.map(p=>{
+    const h = houseById(p.houseId);
+    return `<div class="qi" data-id="${esc(p.id)}"><img src="${esc(p.data)}" alt=""><div><b>${esc(h?h.name:"Almenn mynd")}</b><br><span style="color:var(--muted)">${esc(p.caption||"Engin lýsing")} · frá ${esc(p.by||"óþekktum")}</span><div class="acts"><button class="btn small" data-a="ok">Samþykkja</button><button class="btn small danger" data-a="no">Hafna</button></div><p class="msg"></p></div></div>`;}).join("")}</div>`;
+  box.querySelectorAll(".qi").forEach(el => {
+    const id = el.dataset.id, p = pending.find(x=>x.id===id), msg = $(".msg",el);
+    el.querySelector('[data-a="ok"]').addEventListener("click", async ()=>{
+      if(!assets){ msg.textContent = "Aðeins ritstjórar geta vistað myndir. Opnaðu síðuna sem eigandi."; return; }
+      msg.textContent = "Vista…";
+      try{
+        const [head, b64] = String(p.data).split(",");
+        const mime = (head.match(/data:([^;]+)/)||[])[1] || "image/jpeg";
+        const bin = atob(b64), arr = new Uint8Array(bin.length);
+        for(let i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+        const a = await assets.upload(new Blob([arr], {type:mime}));
+        await db.doc("photos/"+id).set({houseId:p.houseId||"", assetId:a.id, caption:p.caption||"", by:p.by||"", at:p.at||Date.now(), approvedAt:Date.now()});
+        await db.doc("pending/"+id).delete();
+      }catch(e){ console.error(e); msg.textContent = "Tókst ekki að samþykkja myndina: " + ((e && (e.message||e.code)) || "óþekkt villa"); }
+    });
+    el.querySelector('[data-a="no"]').addEventListener("click", async ()=>{
+      try{ await db.doc("pending/"+id).delete(); }catch(e){ msg.textContent = "Tókst ekki að hafna myndinni."; }
+    });
+  });
+}
+
+/* ---------- senda inn mynd ---------- */
+function openSend(houseId){
+  $("#s-house").innerHTML = `<option value="">Almenn mynd, ekki tengd húsi</option>` + [...HOUSES].sort((a,b)=>a.name.localeCompare(b.name,"is")).map(h=>`<option value="${h.id}">${esc(h.name)}, ${esc(h.town)}</option>`).join("");
+  $("#s-house").value = houseId || "";
+  $("#s-msg").textContent = ""; $("#send-form").reset(); $("#s-house").value = houseId || "";
+  if(!db){ $("#s-msg").textContent = "Innsending virkar ekki í þessum glugga. Opnaðu síðuna í Claude."; }
+  $("#dlg-send").showModal();
+}
+async function shrink(file, max=1100){
+  const bmp = await createImageBitmap(file);
+  const s = Math.min(1, max/Math.max(bmp.width,bmp.height));
+  const c = document.createElement("canvas"); c.width = Math.round(bmp.width*s); c.height = Math.round(bmp.height*s);
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+  let q = .8, u = c.toDataURL("image/jpeg", q);
+  while(max<=1100 && u.length > 420000 && q > .4){ q -= .1; u = c.toDataURL("image/jpeg", q); }
+  return u;
+}
+async function submitPhoto(e){
+  e.preventDefault();
+  const msg = $("#s-msg"), file = $("#s-file").files[0];
+  if(!db){ msg.textContent = "Innsending virkar ekki í þessum glugga."; return; }
+  if(!file) return;
+  $("#s-go").disabled = true; msg.textContent = "Undirbý myndina…";
+  try{
+    const data = await shrink(file);
+    const id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random().toString(36).slice(2)).replace(/[^a-zA-Z0-9-]/g,"");
+    await db.doc("pending/"+id).set({houseId:$("#s-house").value, data, caption:$("#s-cap").value.trim().slice(0,400), by:$("#s-by").value.trim().slice(0,80), at:Date.now()});
+    msg.textContent = "Takk fyrir. Myndin bíður nú samþykkis umsjónarmanns.";
+    setTimeout(()=>{ $("#dlg-send").close(); }, 1800);
+  }catch(err){
+    msg.textContent = /bitmap|decode|image/i.test(String(err&&err.message)) ? "Ekki tókst að lesa myndina. Prófaðu JPEG eða PNG." : "Ekki tókst að senda myndina. Þú þarft að vera boðin(n) sem þátttakandi á síðuna. Biddu umsjónarmann um aðgang.";
+  }finally{ $("#s-go").disabled = false; }
+}
+
+/* ---------- andlitsmynd ---------- */
+function renderPortrait(){
+  const box = $("#portrait");
+  if(portrait){ box.innerHTML = `<img src="${blobUrl(portrait)}" alt="Þórir Sturla Kristjánsson">`; renderAdmin(); return; }
+  { box.innerHTML = `<img src="img/thorir.jpg" alt="Þórir Sturla Kristjánsson">`; renderAdmin(); return; }
+  if(isAdmin && assets){ box.innerHTML = `<button id="set-portrait">Setja inn mynd af Þóri</button><input id="portrait-file" type="file" accept="image/*" hidden>`;
+    $("#set-portrait").addEventListener("click",()=>$("#portrait-file").click());
+    $("#portrait-file").addEventListener("change", async e=>{ const f=e.target.files[0]; if(!f) return; try{ const u=await shrink(f); const [hd,bb]=u.split(","); const bn=atob(bb), ar=new Uint8Array(bn.length); for(let i=0;i<bn.length;i++) ar[i]=bn.charCodeAt(i); const blob=new Blob([ar],{type:"image/jpeg"}); const a=await assets.upload(blob); await db.doc("site/portrait").set({assetId:a.id}); }catch(err){ box.querySelector("button").textContent="Tókst ekki. Reyndu aftur."; } });
+  } else box.innerHTML = `<span>Mynd af Þóri</span>`;
+}
+
+
+/* ---------- textar sem hægt er að breyta ---------- */
+let content = {};
+const TEXT_FIELDS = [["title","Fyrirsögn efst"],["sub","Undirfyrirsögn"],["bioTitle","Fyrirsögn æviágrips"],["bio","Æviágrip",1],["aboutTitle","Fyrirsögn um félagið"],["about","Um félagið",1],["adsTitle","Fyrirsögn á auglýsingaflipa"],["adsSub","Undirfyrirsögn á auglýsingaflipa"],["sendText","Texti um innsendingu mynda",1]];
+const DEFAULT_TEXT = {};
+function readDefaults(){
+  for(const [k,,multi] of TEXT_FIELDS){ const el = document.querySelector(`[data-k="${k}"]`); if(!el) continue;
+    DEFAULT_TEXT[k] = multi && el.querySelectorAll("p").length ? [...el.querySelectorAll("p")].map(p=>p.textContent.trim()).join("\n\n") : el.textContent.trim(); }
+}
+const textOf = k => (content[k] != null && content[k] !== "") ? content[k] : DEFAULT_TEXT[k];
+function applyContent(){
+  document.title = textOf("title") || document.title;
+  for(const [k,,multi] of TEXT_FIELDS) for(const el of document.querySelectorAll(`[data-k="${k}"]`)){ const v = textOf(k)||"";
+    if(multi && el.hasAttribute("data-multi")){ el.replaceChildren(...v.split(/\n\s*\n/).map(t=>t.trim()).filter(Boolean).map(t=>{ const p=document.createElement("p"); p.textContent=t; return p; })); }
+    else el.textContent = v; }
+}
+
+/* ---------- stjórnborð ---------- */
+function dataUrlBlob(u){ const [hd,b64]=String(u).split(","); const mime=(hd.match(/data:([^;]+)/)||[])[1]||"image/jpeg"; const bin=atob(b64), arr=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i); return new Blob([arr],{type:mime}); }
+async function uploadImage(file, max){ if(!assets) throw new Error("Engin heimild til að hlaða upp myndum"); const u = await shrink(file, max); const a = await assets.upload(dataUrlBlob(u)); return blobUrl(a.id); }
+function pickFiles(multiple=true){ return new Promise(res=>{ const inp=$("#up-any"); inp.value=""; inp.multiple=multiple; inp.onchange=()=>res([...inp.files]); inp.click(); }); }
+const cleanHouse = h => ({id:h.id, name:h.name, town:h.town, yd:h.yd, y:+h.y||0, t:h.t, u:h.u?+h.u:null, note:h.note||"", mat:h.mat?+h.mat:null, pics:h.pics||[], lat:h.lat?+h.lat:null, lon:h.lon?+h.lon:null});
+async function saveHouses(){ await db.doc("site/houses").set({list:HOUSES.map(cleanHouse), at:Date.now()}); }
+async function saveAds(){ await db.doc("site/ads").set({list:clipList, at:Date.now()}); }
+let admSec = "texti", adminReady = false;
+function setupAdmin(){
+  adminReady = true;
+  document.querySelectorAll(".adm nav [data-s]").forEach(b=>b.addEventListener("click",()=>{ admSec=b.dataset.s;
+    document.querySelectorAll(".adm nav [data-s]").forEach(x=>x.setAttribute("aria-current",String(x===b)));
+    document.querySelectorAll(".asec").forEach(x=>x.hidden = x.dataset.sec!==admSec); }));
+  $("#add-house").addEventListener("click",()=>editHouse(null));
+  $("#adm-back").addEventListener("click",()=>showTab("husin"));
+  $("#hq").addEventListener("input",()=>renderAdmin("hus"));
+  renderAdmin();
+}
+function renderAdmin(which){
+  if(!adminReady) return;
+  const all = !which;
+  if(all || which==="texti"){
+    const f = $("#txt-form");
+    if(!f.contains(document.activeElement)){
+      f.innerHTML = TEXT_FIELDS.map(([k,label,multi])=>`<label class="fld">${esc(label)}${multi?`<textarea name="${k}">${esc(textOf(k)||"")}</textarea>`:`<input name="${k}" value="${esc(textOf(k)||"")}">`}</label>`).join("") + `<div class="abar"><button class="btn" type="submit">Vista texta</button><button class="btn ghost" type="button" id="txt-reset">Setja upprunalegan texta</button><span class="saved" id="txt-msg"></span></div>`;
+      f.onsubmit = async e=>{ e.preventDefault(); const o={}; for(const [k] of TEXT_FIELDS) o[k]=f.elements[k].value; $("#txt-msg").textContent="Vista…"; try{ await db.doc("site/content").set(o); $("#txt-msg").textContent="Vistað."; }catch(err){ $("#txt-msg").textContent="Tókst ekki að vista: "+(err.message||err); } };
+      $("#txt-reset").onclick = async ()=>{ if(!confirm("Setja allan texta aftur eins og hann var upphaflega?")) return; try{ await db.doc("site/content").delete(); }catch(e){} };
+    }
+  }
+  if(all || which==="hus"){
+    const q = ($("#hq").value||"").trim().toLowerCase();
+    const l = [...HOUSES].filter(h=>!q||h.name.toLowerCase().includes(q)).sort((a,b)=>a.y-b.y||a.name.localeCompare(b.name,"is"));
+    $("#hlist").innerHTML = l.map(h=>{ const p=allPics(h.id)[0]; return `<div class="hrow">${p?`<img src="${esc(p.src)}" alt="">`:`<span class="ph0">${art(h.t)}</span>`}<div><b>${esc(h.name)}</b><span>${esc(h.yd)} · ${esc(h.town)} · ${(h.pics||[]).length} ${(h.pics||[]).length===1?"mynd":"myndir"}</span></div><button class="btn small ghost" data-e="${esc(h.id)}">Breyta</button></div>`; }).join("");
+    $("#hlist").querySelectorAll("[data-e]").forEach(b=>b.addEventListener("click",()=>editHouse(b.dataset.e)));
+  }
+  if(all || which==="augl"){
+    const m = $("#ad-mgr");
+    m.innerHTML = clipList.map((src,i)=>`<div class="pm wide"><img src="${esc(src)}" alt=""><div class="ctl"><button data-mv="${i}" data-d="-1" aria-label="Færa framar">◀</button><button data-mv="${i}" data-d="1" aria-label="Færa aftar">▶</button><button class="x" data-rm="${i}" aria-label="Fjarlægja">✕</button></div></div>`).join("") + `<button class="addtile" id="ad-add">+ Bæta við<br>úrklippu</button>`;
+    m.querySelectorAll("[data-mv]").forEach(b=>b.onclick=async()=>{ const i=+b.dataset.mv, j=i+(+b.dataset.d); if(j<0||j>=clipList.length) return; [clipList[i],clipList[j]]=[clipList[j],clipList[i]]; renderAds(); renderAdmin("augl"); await saveAds().catch(e=>$("#ad-msg").textContent="Tókst ekki að vista: "+(e.message||e)); });
+    m.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{ if(!confirm("Fjarlægja þessa úrklippu?")) return; clipList.splice(+b.dataset.rm,1); renderAds(); renderAdmin("augl"); await saveAds().catch(e=>$("#ad-msg").textContent="Tókst ekki að vista: "+(e.message||e)); });
+    $("#ad-add").onclick=async()=>{ const fs=await pickFiles(true); if(!fs.length) return; $("#ad-msg").textContent="Hleð upp…"; try{ for(const f of fs) clipList.push(await uploadImage(f,1800)); await saveAds(); $("#ad-msg").textContent="Vistað."; }catch(e){ $("#ad-msg").textContent="Tókst ekki: "+(e.message||e); } };
+  }
+  if(all || which==="thorir"){
+    const cur = portrait ? blobUrl(portrait) : "img/thorir.jpg";
+    $("#por-mgr").innerHTML = `<img src="${esc(cur)}" alt="" style="max-width:380px;width:100%;border-radius:6px;display:block;margin-bottom:12px"><div class="abar"><button class="btn" id="por-new">Skipta um mynd</button>${portrait?`<button class="btn ghost" id="por-reset">Nota upprunalegu myndina</button>`:""}</div>`;
+    $("#por-new").onclick=async()=>{ const [f]=await pickFiles(false); if(!f) return; $("#por-msg").textContent="Hleð upp…"; try{ const u=await uploadImage(f,1400); await db.doc("site/portrait").set({assetId:decodeURIComponent(u.slice(7))}); $("#por-msg").textContent="Vistað."; }catch(e){ $("#por-msg").textContent="Tókst ekki: "+(e.message||e); } };
+    const r=$("#por-reset"); if(r) r.onclick=async()=>{ try{ await db.doc("site/portrait").delete(); }catch(e){} };
+  }
+  if(all || which==="bida"){
+    renderQueue();
+    $("#ok-mgr").innerHTML = photos.length ? photos.map(p=>{ const h=houseById(p.houseId); return `<div class="pm"><img src="${blobUrl(p.assetId)}" alt=""><div style="font-size:14px;margin-top:4px"><b>${esc(h?h.name:"Almenn mynd")}</b>${p.by?`<br><span style="color:var(--muted)">frá ${esc(p.by)}</span>`:""}</div><div class="ctl"><button class="x" data-del="${esc(p.id)}">Fjarlægja</button></div></div>`; }).join("") : `<p style="color:var(--muted);margin:0">Engar enn.</p>`;
+    $("#ok-mgr").querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{ if(!confirm("Fjarlægja þessa mynd af síðunni?")) return; try{ await db.doc("photos/"+b.dataset.del).delete(); }catch(e){ alert("Tókst ekki: "+(e.message||e)); } });
+  }
+}
+function editHouse(id){
+  const orig = id ? houseById(id) : null;
+  const h = orig ? JSON.parse(JSON.stringify(orig)) : {id:"h"+Date.now().toString(36), name:"", town:"Hafnarfjörður", yd:"", y:"", t:"E", u:null, note:"", mat:null, pics:[]};
+  const f = $("#edit-form");
+  const draw = () => {
+    f.innerHTML = `<h2 style="margin-bottom:14px">${orig?"Breyta húsi":"Nýtt hús"}</h2>
+      <div class="g2"><label class="fld">Heimilisfang / heiti<input name="name" required value="${esc(h.name)}"></label>
+      <label class="fld">Bær<input name="town" required value="${esc(h.town)}" list="towns-dl"></label>
+      <label class="fld">Byggingarár eins og það birtist<input name="yd" value="${esc(h.yd)}" placeholder="t.d. 1991–92"></label>
+      <label class="fld">Ár til röðunar<input name="y" type="number" min="1900" max="2100" required value="${esc(h.y)}"></label>
+      <label class="fld">Tegund<select name="t">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===h.t?"selected":""}>${esc(v[0])}</option>`).join("")}</select></label>
+      <label class="fld">Fjöldi íbúða<input name="u" type="number" min="0" value="${esc(h.u??"")}"></label>
+      <label class="fld">Breiddargráða (kort)<input name="lat" type="number" step="any" value="${esc(h.lat??"")}" placeholder="t.d. 64.0784"></label>
+      <label class="fld">Lengdargráða (kort)<input name="lon" type="number" step="any" value="${esc(h.lon??"")}" placeholder="t.d. -21.9522"><small>Hægt að afrita úr Google Maps (hægrismella á staðinn).</small></label>
+      <label class="fld">Fasteignamat (þús. kr.)<input name="mat" type="number" min="0" value="${esc(h.mat??"")}"><small>t.d. 599900 = 599,9 millj.</small></label></div>
+      <label class="fld">Athugasemd<textarea name="note" style="min-height:70px">${esc(h.note)}</textarea></label>
+      <datalist id="towns-dl">${[...new Set(HOUSES.map(x=>x.town))].map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
+      <p style="font-weight:600;margin:6px 0 8px">Myndir <span style="font-weight:400;color:var(--muted);font-size:15px">Fyrsta myndin birtist á spjaldinu.</span></p>
+      <div class="pmgr">${h.pics.map((src,i)=>`<div class="pm"><img src="${esc(src)}" alt="">${i===0?`<span class="cv">Forsíða</span>`:""}<div class="ctl"><button type="button" data-mv="${i}" data-d="-1">◀</button><button type="button" data-mv="${i}" data-d="1">▶</button><button type="button" class="x" data-rm="${i}">✕</button></div></div>`).join("")}<button type="button" class="addtile" id="hp-add">+ Bæta við<br>mynd</button></div>
+      <p class="saved" id="ed-msg"></p>
+      <div class="abar" style="justify-content:space-between"><div class="abar" style="margin:0"><button class="btn" type="submit">Vista</button><button class="btn ghost" type="button" id="ed-cancel">Hætta við</button></div>${orig?`<button class="btn danger" type="button" id="ed-del">Eyða húsi</button>`:""}</div>`;
+    const grab = () => { for(const k of ["name","town","yd","y","t","u","mat","note","lat","lon"]) h[k] = f.elements[k].value; };
+    f.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{ grab(); const i=+b.dataset.mv, j=i+(+b.dataset.d); if(j<0||j>=h.pics.length) return; [h.pics[i],h.pics[j]]=[h.pics[j],h.pics[i]]; draw(); });
+    f.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{ grab(); h.pics.splice(+b.dataset.rm,1); draw(); });
+    $("#hp-add").onclick=async()=>{ grab(); const fs=await pickFiles(true); if(!fs.length) return; $("#ed-msg").textContent="Hleð upp…"; try{ for(const fl of fs) h.pics.push(await uploadImage(fl,1400)); draw(); }catch(e){ $("#ed-msg").textContent="Tókst ekki: "+(e.message||e); } };
+    $("#ed-cancel").onclick=()=>$("#dlg-edit").close();
+    const d=$("#ed-del"); if(d) d.onclick=async()=>{ if(!confirm("Eyða „"+orig.name+"“ af síðunni?")) return; HOUSES = HOUSES.filter(x=>x.id!==orig.id); try{ await saveHouses(); $("#dlg-edit").close(); }catch(e){ $("#ed-msg").textContent="Tókst ekki: "+(e.message||e); } };
+    f.onsubmit = async e=>{ e.preventDefault(); grab(); if(!h.yd) h.yd=String(h.y); const c=cleanHouse(h);
+      HOUSES = orig ? HOUSES.map(x=>x.id===orig.id?c:x) : HOUSES.concat([c]);
+      $("#ed-msg").textContent="Vista…"; try{ await saveHouses(); $("#dlg-edit").close(); }catch(err){ $("#ed-msg").textContent="Tókst ekki að vista: "+(err.message||err); } };
+  };
+  draw(); $("#dlg-edit").showModal();
+}
+
+
+/* ---------- sögur ---------- */
+let commentDocs = {}, userApi = null, myId = null;
+const allStories = () => Object.entries(commentDocs).flatMap(([uid,d]) => (d.items||[]).map(it => ({...it, uid, name: it.name || d.name || ""}))).sort((a,b)=>(a.at||0)-(b.at||0));
+const fmtDate = t => { try{ return new Date(t).toLocaleDateString("is-IS",{day:"numeric",month:"long",year:"numeric"}); }catch(e){ return ""; } };
+let storyDraft = {};
+function renderStories(){
+  const box = $("#stories"); if(!box) return;
+  const hid = box.dataset.house, l = allStories().filter(s=>s.houseId===hid);
+  const ta = box.querySelector("textarea"); if(ta) storyDraft[hid] = ta.value;
+  const nm = (()=>{ try{ return localStorage.getItem("sogu-nafn")||""; }catch(e){ return ""; } })();
+  box.innerHTML = `<h3>Sögur og minningar</h3>` + (l.length ? l.map(s=>`<div class="story">${(isAdmin||s.uid===myId)?`<button class="del" data-uid="${esc(s.uid)}" data-sid="${esc(s.id)}">Eyða</button>`:""}<p>${esc(s.text)}</p><small>${esc(s.name||"Óþekktur")} · ${esc(fmtDate(s.at))}</small></div>`).join("") : `<p style="color:var(--muted);margin:0 0 10px">Engar sögur enn. Manstu eftir einhverju tengdu þessu húsi?</p>`)
+    + (db && myId ? `<form class="sform" id="story-form"><label class="fld">Nafnið þitt<input name="n" maxlength="80" value="${esc(nm)}" required></label><label class="fld">Sagan<textarea name="t" maxlength="3000" required placeholder="T.d. hver bjó þarna, hvernig var að byggja húsið…">${esc(storyDraft[hid]||"")}</textarea></label><div class="abar"><button class="btn" type="submit">Senda sögu</button><span class="saved" id="story-msg"></span></div></form>` : `<p style="color:var(--muted);font-size:15px;margin:0">Til að skrifa sögu þarftu að vera skráð(ur) inn og hafa fengið aðgang að síðunni.</p>`);
+  box.querySelectorAll(".del").forEach(b=>b.onclick=()=>deleteStory(b.dataset.uid,b.dataset.sid));
+  const f = $("#story-form"); if(f) f.onsubmit = async e=>{ e.preventDefault(); const name=f.elements.n.value.trim().slice(0,80), text=f.elements.t.value.trim().slice(0,3000); if(!text) return;
+    try{ localStorage.setItem("sogu-nafn", name); }catch(err){}
+    $("#story-msg").textContent="Sendi…";
+    try{ const cur = commentDocs[myId] || {items:[]}; const items = (cur.items||[]).concat([{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), houseId:hid, text, name, at:Date.now()}]);
+      await db.doc("comments/"+myId).set({name, items}); storyDraft[hid]=""; f.elements.t.value=""; $("#story-msg").textContent="Takk fyrir söguna."; }
+    catch(err){ $("#story-msg").textContent="Tókst ekki að senda: "+(err.message||err); } };
+}
+async function deleteStory(uid, sid){
+  if(!confirm("Eyða þessari sögu?")) return;
+  const d = commentDocs[uid]; if(!d) return;
+  try{ await db.doc("comments/"+uid).set({...d, items:(d.items||[]).filter(i=>i.id!==sid)}); }catch(e){ alert("Tókst ekki að eyða: "+(e.message||e)); }
+}
+function renderStoryAdmin(){
+  const box = $("#sogur-mgr"); if(!box) return;
+  const l = allStories().reverse();
+  $("#n-sogur").textContent = l.length ? " ("+l.length+")" : "";
+  box.innerHTML = l.length ? l.map(s=>{ const h=houseById(s.houseId); return `<div class="story"><button class="del" data-uid="${esc(s.uid)}" data-sid="${esc(s.id)}">Eyða</button><b>${esc(h?h.name:"Hús sem hefur verið fjarlægt")}</b><p>${esc(s.text)}</p><small>${esc(s.name||"Óþekktur")} · ${esc(fmtDate(s.at))}</small></div>`; }).join("") : `<p style="color:var(--muted);margin:0">Engar sögur enn.</p>`;
+  box.querySelectorAll(".del").forEach(b=>b.onclick=()=>deleteStory(b.dataset.uid,b.dataset.sid));
+}
+
+/* ---------- flipar ---------- */
+const wantsAdmin = () => /^#?stjorn(bord)?$/i.test(location.hash) || /\/stjornbord\/?$/i.test(location.pathname);
+function showTab(name, push=true){
+  if(/^stjorn(bord)?$/i.test(name||"")) name = "stjorn";
+  const TABS = ["husin","kort","auglysingar"].concat(isAdmin?["stjorn"]:[]);
+  if(!TABS.includes(name)) name = "husin";
+  tab = name;
+  for(const t of ["husin","kort","auglysingar","myndir","stjorn"]){
+    $("#p-"+t).hidden = t!==name; $("#t-"+t).setAttribute("aria-selected", String(t===name));
+  }
+  document.querySelectorAll("[data-hero]").forEach(el=>el.hidden = name!=="husin");
+  if(push) window.scrollTo({top:0});
+  const hn = name==="stjorn" ? "stjornbord" : name;
+  if(push && location.hash !== "#"+hn) history.replaceState(null,"","#"+hn);
+  if(name==="kort") renderMap(); else if(typeof tour!=="undefined" && tour.on) stopTour();
+}
+
+/* ---------- ræsing ---------- */
+const STATIC_SITE = true, SAVED_CONTENT = {"about": "Þórir Sturla stofnaði byggingafélagið Kristjánssyni ásamt bróður sínum, Kristjáni Benóný Kristjánssyni. Það var stofnað um 1970. Fyrstu árin hét það Kristjánssynir hf., síðar Kristjánssynir ehf. Félagið reisti einbýlishús, raðhús og fjölbýlishús í Hafnarfirði, Garðabæ, Reykjavík, Kópavogi og á Seltjarnarnesi.\n\nSíðasta stóra verkefnið þeirra var Kirkjulundur 12 og 14 í nýjum miðbæ Garðabæjar, þar sem bræðurnir byggðu 32 nýjar íbúðir.", "aboutTitle": "Um Kristjánssyni", "adsSub": "Úrklippur úr dagblöðum", "adsTitle": "Kristjánssynir í blöðunum", "bio": "Þórir Sturla, sem flestir kölluðu Stulla, fæddist 1. október 1945 og lést 21. desember 2012. Hann var húsasmíðameistari í Hafnarfirði og kvæntur Guðmundu Ingu Veturliðadóttur. Þau bjuggu snemma á Suðurvangi í Hafnarfirði og stóðu fyrir stórri fjölskyldu.\n\nVinir lýsa honum sem orðvörum manni sem lét verkin tala. Hann var þekktur fyrir vinnusemi, metnað og vandvirkni. ", "bioTitle": "Þórir Sturla Kristjánsson", "sendText": "Áttu mynd af húsi sem Kristjánssynir byggðu, til dæmis frá byggingartímanum? Sendu hana inn. Umsjónarmaður síðunnar skoðar hverja mynd áður en hún birtist.", "sub": "Kristjánssynir byggingafélag", "title": "Húsin hans Þóris"};
+if(STATIC_SITE) document.documentElement.classList.add("static");
+async function initData(){
+  if(STATIC_SITE){ if(SAVED_CONTENT){ content = SAVED_CONTENT; applyContent(); } return; }
+  try{ db = await claude.use("db"); }catch(e){ db = null; }
+  try{ assets = await claude.use("assets"); }catch(e){ assets = null; }
+  try{ userApi = await claude.use("user"); isAdmin = !!(userApi && (await userApi.canEdit())); }catch(e){ isAdmin = false; }
+  try{ myId = userApi ? await userApi.id() : null; }catch(e){ myId = null; }
+  if(isAdmin){ setupAdmin(); if(wantsAdmin()) showTab("stjorn",false); }
+  renderPortrait(); renderQueue();
+  if(!db) return;
+  db.collection("comments").onSnapshot(s => { commentDocs = {}; s.docs.forEach(d=>{ commentDocs[d.id] = d.data(); }); renderStories(); renderStoryAdmin(); }, ()=>{});
+  db.doc("site/content").onSnapshot(s => { content = s.exists ? (s.data()||{}) : {}; applyContent(); renderAdmin("texti"); });
+  db.doc("site/houses").onSnapshot(s => { const l = s.exists && Array.isArray((s.data()||{}).list) ? s.data().list : null; HOUSES = l ? l.map(h=>({...h, y:+h.y||0, u:h.u?+h.u:null, mat:h.mat?+h.mat:null, pics:h.pics||[], lat:h.lat!=null?+h.lat:((GEO_INIT[h.name]||[])[0]??null), lon:h.lon!=null?+h.lon:((GEO_INIT[h.name]||[])[1]??null)})) : JSON.parse(JSON.stringify(DEFAULT_HOUSES)); renderFacts(); setupFilters(true); renderHouses(); renderGallery(); renderAdmin("hus"); if(tab==="kort") renderMap(); });
+  db.doc("site/ads").onSnapshot(s => { const l = s.exists && Array.isArray((s.data()||{}).list) ? s.data().list : null; clipList = l || DEFAULT_CLIPS.slice(); renderAds(); renderFacts(); renderAdmin("augl"); });
+  try{
+    db.collection("photos").onSnapshot(s => { photos = s.docs.map(d=>({id:d.id, ...d.data()})); renderGallery(); renderHouses(); renderAdmin("bida"); });
+    db.doc("site/portrait").onSnapshot(s => { portrait = s.exists ? (s.data().assetId||null) : null; renderPortrait(); });
+    if(isAdmin){
+      db.collection("pending").onSnapshot(s => { pending = s.docs.map(d=>({id:d.id, ...d.data()})).sort((a,b)=>(a.at||0)-(b.at||0)); renderQueue(); const n=pending.length; $("#n-stjorn").textContent = n||""; $("#n-bida").textContent = n?" ("+n+")":""; });
+    }
+  }catch(e){ /* síðan virkar áfram án gagnagrunns */ }
+}
+function boot(){
+  readDefaults();
+  renderFacts(); setupFilters(); renderHouses(); setupAds(); renderAds(); renderGallery(); renderQueue(); renderPortrait();
+  let brandClicks = [];
+  $(".brand").addEventListener("click", e=>{ const now=Date.now(); brandClicks = brandClicks.filter(t=>now-t<1200).concat(now); if(brandClicks.length>=3 && isAdmin){ e.preventDefault(); brandClicks=[]; showTab("stjorn"); } });
+  for(const t of ["husin","kort","auglysingar","myndir","stjorn"]) $("#t-"+t).addEventListener("click",()=>showTab(t));
+  addEventListener("hashchange",()=>showTab(location.hash.slice(1), false));
+  showTab(location.hash.slice(1) || "husin", false);
+  $("#open-send").addEventListener("click",()=>openSend(""));
+  $("#send-form").addEventListener("submit", submitPhoto);
+  $("#s-cancel").addEventListener("click",()=>$("#dlg-send").close());
+  initData();
+}
+boot();
+</script>
+</body>
+</html>
