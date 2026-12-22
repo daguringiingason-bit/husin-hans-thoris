@@ -403,6 +403,7 @@ dialog::backdrop{background:rgba(10,16,24,.6)}
 
 <dialog id="dlg-edit"><form class="dh" id="edit-form" style="padding:22px" method="dialog"></form></dialog>
 <input type="file" id="up-any" accept="image/*" multiple hidden>
+<dialog id="dlg-mail"><div class="dh" id="mail-box" style="padding:24px;max-width:520px"></div></dialog>
 <dialog id="dlg-login"><form class="dh" id="login-form" style="padding:24px;max-width:380px"><h2>Stjórnborð</h2><p style="color:var(--muted)">Sláðu inn lykilorðið til að breyta síðunni.</p><label class="fld" for="login-pw">Lykilorð<input id="login-pw" type="password" autocomplete="current-password" required></label><div class="abar"><button class="btn" type="submit">Skrá inn</button><button class="btn ghost" type="button" onclick="this.closest('dialog').close();history.replaceState(null,'',location.pathname)">Hætta við</button></div><p class="saved" id="login-msg" role="status"></p></form></dialog>
 <dialog id="dlg-send">
 <form id="send-form" class="dh" style="padding:22px">
@@ -1023,7 +1024,7 @@ async function submitPhoto(e){
   try{
     const data = await shrink(file);
     const id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random().toString(36).slice(2)).replace(/[^a-zA-Z0-9-]/g,"");
-    await db.doc("pending/"+id).set({houseId:$("#s-house").value, data, caption:$("#s-cap").value.trim().slice(0,400), by:$("#s-by").value.trim().slice(0,80), at:Date.now()});
+    await db.doc("pending/"+id).set({houseId:$("#s-house").value, houseName:(houseById($("#s-house").value)||{}).name||"", data, caption:$("#s-cap").value.trim().slice(0,400), by:$("#s-by").value.trim().slice(0,80), at:Date.now()});
     msg.textContent = "Takk fyrir. Myndin bíður nú samþykkis umsjónarmanns.";
     setTimeout(()=>{ $("#dlg-send").close(); }, 1800);
   }catch(err){
@@ -1236,6 +1237,26 @@ async function doLogin(e){
   $("#dlg-login").close(); location.hash = "#stjornbord"; location.reload();
 }
 
+
+/* ---------- samþykki úr tölvupósti ---------- */
+async function mailDecision(){
+  if(!SUPA) return;
+  const q = new URLSearchParams(location.search); const id=q.get("mynd"), act=q.get("adgerd"), sg=q.get("s");
+  if(!id || !sg) return;
+  const fn = SUPA.url + "/functions/v1/husin-myndir";
+  const call = b => fetch(fn,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(r=>r.json());
+  const d=$("#dlg-mail"), box=$("#mail-box"); box.innerHTML="<p>Sæki myndina…</p>"; d.showModal();
+  const clean = () => history.replaceState(null,"",location.pathname);
+  try{
+    const p = await call({type:"preview", id, s:sg});
+    if(!p.ok){ box.innerHTML=`<h2>Ekkert að gera</h2><p>${esc(p.reason||"")}</p><div class="abar"><button class="btn" id="mail-close">Loka</button></div>`; $("#mail-close").onclick=()=>{d.close();clean();}; return; }
+    const appr = act!=="hafna";
+    box.innerHTML = `<h2>${appr?"Samþykkja mynd?":"Hafna mynd?"}</h2>${p.img?`<img src="${esc(p.img)}" alt="" style="width:100%;border-radius:8px;margin:6px 0 10px">`:""}<p><b>${esc(p.house||"Almenn mynd")}</b>${p.by?` · frá ${esc(p.by)}`:""}</p>${p.caption?`<p>${esc(p.caption)}</p>`:""}<div class="abar"><button class="btn" id="mail-yes">${appr?"Já, birta myndina":"Já, hafna henni"}</button><button class="btn ghost" id="mail-other">${appr?"Hafna frekar":"Samþykkja frekar"}</button><button class="btn ghost" id="mail-close">Hætta við</button></div><p class="saved" id="mail-msg"></p>`;
+    const go = async a => { $("#mail-msg").textContent="Augnablik…"; const r = await call({type:"decide", id, action:a, s:sg}); if(r.ok){ box.innerHTML=`<h2>${r.done==="samthykkt"?"Myndin hefur verið birt":"Myndinni var hafnað"}</h2><div class="abar"><button class="btn" id="mail-close">Loka</button></div>`; $("#mail-close").onclick=()=>{d.close();clean();location.reload();}; } else $("#mail-msg").textContent=r.reason||"Tókst ekki."; };
+    $("#mail-yes").onclick=()=>go(appr?"samthykkja":"hafna"); $("#mail-other").onclick=()=>go(appr?"hafna":"samthykkja"); $("#mail-close").onclick=()=>{d.close();clean();};
+  }catch(e){ box.innerHTML="<h2>Villa</h2><p>Ekki náðist samband. Reyndu aftur.</p>"; }
+}
+
 /* ---------- ræsing ---------- */
 const STATIC_SITE = false, SAVED_CONTENT = null;
 if(STATIC_SITE) document.documentElement.classList.add("static");
@@ -1248,6 +1269,7 @@ async function initData(){
     $("#login-form").addEventListener("submit", doLogin);
     if(isAdmin){ const lo=$("#adm-logout"); lo.hidden=false; lo.onclick=async()=>{ await supa.sb.auth.signOut(); location.hash=""; location.reload(); }; }
     else if(wantsAdmin()) showLogin();
+    mailDecision();
     addEventListener("hashchange", ()=>{ if(wantsAdmin() && !isAdmin) showLogin(); });
   } else {
   try{ db = await claude.use("db"); }catch(e){ db = null; }
