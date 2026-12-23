@@ -426,7 +426,7 @@ dialog::backdrop{background:rgba(10,16,24,.6)}
 <form id="send-form" class="dh" style="padding:22px">
   <h2>Senda inn mynd frá framkvæmdunum</h2>
   <p style="color:var(--muted)">Gamlar myndir frá byggingartímanum eru sérstaklega vel þegnar, en allar myndir af húsunum eru velkomnar. Myndin birtist þegar hún hefur verið samþykkt.</p>
-  <label class="fld" for="s-house">Hvaða hús?<select id="s-house"></select></label>
+  <label class="fld" for="s-house">Hvaða hús er á myndinni?<select id="s-house" required></select></label>
   <label class="fld" for="s-file">Mynd<input id="s-file" type="file" accept="image/*" required></label>
   <label class="fld" for="s-cap">Hvað sýnir myndin?<small>Til dæmis ártal og hverjir eru á myndinni.</small><textarea id="s-cap" rows="3" maxlength="400" placeholder="T.d. „Uppsteypa sumarið 1974, Þórir og Kristján við mótin“"></textarea></label>
   <label class="fld" for="s-by">Þitt nafn<input id="s-by" type="text" maxlength="80" required></label>
@@ -1052,7 +1052,7 @@ function renderQueue(){
 
 /* ---------- senda inn mynd ---------- */
 function openSend(houseId){
-  $("#s-house").innerHTML = `<option value="">Almenn mynd, ekki tengd húsi</option>` + [...HOUSES].sort((a,b)=>a.name.localeCompare(b.name,"is")).map(h=>`<option value="${h.id}">${esc(h.name)}, ${esc(h.town)}</option>`).join("");
+  $("#s-house").innerHTML = `<option value="" disabled>Veldu hús…</option>` + [...HOUSES].sort((a,b)=>a.y-b.y||a.name.localeCompare(b.name,"is")).map(h=>`<option value="${h.id}">${esc(h.name)}, ${esc(h.town)} (${esc(h.yd)})</option>`).join("");
   $("#s-house").value = houseId || "";
   $("#s-msg").textContent = ""; $("#send-form").reset(); $("#s-house").value = houseId || "";
   if(!db){ $("#s-msg").textContent = "Innsending virkar ekki í þessum glugga. Opnaðu síðuna í Claude."; }
@@ -1071,6 +1071,7 @@ async function submitPhoto(e){
   e.preventDefault();
   const msg = $("#s-msg"), file = $("#s-file").files[0];
   if(!db){ msg.textContent = "Innsending virkar ekki í þessum glugga."; return; }
+  if(!$("#s-house").value){ msg.textContent = "Veldu hvaða hús er á myndinni."; $("#s-house").focus(); return; }
   if(!file) return;
   $("#s-go").disabled = true; msg.textContent = "Undirbý myndina…";
   try{
