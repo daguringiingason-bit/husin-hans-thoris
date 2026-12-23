@@ -192,6 +192,19 @@ html{background:var(--bg)}
 .mapmode button[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
 .playbtn{position:absolute;left:12px;bottom:14px;z-index:4;display:flex;gap:8px;align-items:center;border:0;border-radius:999px;padding:11px 18px 11px 14px;background:#f0c38a;color:#1d2a38;font:600 16px var(--sans);cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.3)}
 .playbtn[hidden]{display:none}
+.tlbtn{position:absolute;left:190px;bottom:14px;z-index:4;display:flex;gap:8px;align-items:center;border:0;border-radius:999px;padding:11px 18px 11px 14px;background:var(--paper);color:var(--ink);font:600 16px var(--sans);cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.3)}
+.tlbtn[hidden]{display:none}
+.tlbar{position:absolute;left:12px;right:12px;bottom:14px;z-index:5;display:flex;gap:12px;align-items:center;background:rgba(20,32,46,.9);color:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 3px 14px rgba(0,0,0,.35);max-width:760px;margin:0 auto}
+.tlbar[hidden]{display:none}
+.tlbar button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer}
+.tlbar button:hover{background:rgba(255,255,255,.22)}
+.tlmid{flex:1;min-width:0}
+.tlhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tlhead b{font:700 34px/1 var(--serif);color:#f0c38a;font-variant-numeric:tabular-nums}
+.tlhead span{font-size:15px;color:#dbe3ec}
+.tlbar input[type=range]{width:100%;accent-color:#f0c38a;margin:6px 0 0}
+.mapbox .pin.pop circle{transform-box:fill-box;transform-origin:center;animation:pinpop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pinpop{0%{transform:scale(0)}100%{transform:scale(1)}}
 .tourbar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;display:flex;gap:4px;align-items:center;background:rgba(20,32,46,.88);color:#fff;border-radius:999px;padding:5px 8px;box-shadow:0 3px 12px rgba(0,0,0,.3)}
 .tourbar[hidden]{display:none}
 .tourbar button{width:40px;height:40px;border:0;border-radius:50%;background:none;color:#fff;font-size:17px;cursor:pointer}
@@ -223,6 +236,8 @@ html{background:var(--bg)}
 :root[data-theme="dark"] .mapbox{background:#14202c}:root[data-theme="dark"] .mapbox .land{fill:#24313f;stroke:#3a4b5c}:root[data-theme="dark"] .mapbox .road{stroke:#46586a}
 </style>
   <div class="mapbox" id="mapbox"><div class="mapctl"><button type="button" id="mz-in" aria-label="Þysja inn">+</button><button type="button" id="mz-out" aria-label="Þysja út">−</button><button type="button" id="mz-reset" aria-label="Sýna allt" style="font-size:15px">⤢</button></div><div class="mapmode" role="group" aria-label="Kortagerð"><button type="button" data-mode="sat" aria-pressed="true">Loftmynd</button><button type="button" data-mode="draw" aria-pressed="false">Teikning</button></div><button type="button" class="playbtn" id="tour-play"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg><span>Spila ferðalag</span></button>
+<button type="button" class="tlbtn" id="tl-open"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 15h16M5 15V9M10 15V5M15 15V11" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>Tímalína</span></button>
+<div class="tlbar" id="tlbar" hidden><button type="button" id="tl-play" aria-label="Spila tímalínu">▶</button><div class="tlmid"><div class="tlhead"><b id="tl-year"></b><span id="tl-stat"></span></div><input type="range" id="tl-range" aria-label="Ár"></div><button type="button" id="tl-close" aria-label="Loka tímalínu">✕</button></div>
 <div class="tourbar" id="tourbar" hidden><button type="button" id="tour-prev" aria-label="Fyrra hús">⏮</button><button type="button" id="tour-pause" aria-label="Hlé">⏸</button><button type="button" id="tour-next" aria-label="Næsta hús">⏭</button><span id="tour-pos"></span><button type="button" id="tour-stop" aria-label="Stöðva">✕</button></div>
 <aside class="tourside" id="tourside" aria-live="polite"></aside>
 <div class="mapattr" id="mapattr">Myndir: Esri, Maxar, Earthstar Geographics</div><svg id="mapsvg" aria-label="Kort af höfuðborgarsvæðinu með húsunum"></svg><div class="maptip" id="maptip" hidden></div></div>
@@ -453,6 +468,11 @@ dialog::backdrop{background:rgba(10,16,24,.6)}
   .mapctl{right:8px;top:8px}
   .mapctl button{width:36px;height:36px}
   .playbtn{left:8px;bottom:10px;padding:9px 14px 9px 11px;font-size:15px}
+  .tlbtn{left:auto;right:8px;bottom:10px;padding:9px 14px 9px 11px;font-size:15px}
+  .tlbar{left:8px;right:8px;bottom:8px;padding:8px 10px;gap:8px}
+  .tlhead b{font-size:26px}
+  .tlhead span{font-size:13px}
+  .tlbar button{width:38px;height:38px}
   .tourbar{bottom:10px;padding:3px 6px}
   .tourbar button{width:36px;height:36px}
   .tourside{height:auto!important;max-height:58%;padding:28px 16px 64px!important;gap:6px!important;display:grid!important;grid-template-columns:96px 1fr;column-gap:14px;align-content:end}
@@ -846,7 +866,7 @@ const TOWNS = [["Reykjavík",64.141,-21.915],["Seltjarnarnes",64.1515,-22.012],[
 function renderMap(){
   const svg = $("#mapsvg"); mvb = clampVB(mvb || (B=>[B[0]+B[2]/2-5e5, B[1]+B[3]/2-5e5, 1e6, 1e6])(MB()));
   const z = mvb[2]/Math.max(300, $("#mapbox").clientWidth||900);
-  const pins = HOUSES.filter(h=>h.lat&&h.lon).map(h=>{ const [x,y]=projM(h.lat,h.lon); return `<g class="pin${tour.on&&tour.list[tour.i]&&tour.list[tour.i].id===h.id?" hot":""}" data-id="${esc(h.id)}" tabindex="0" role="button" aria-label="${esc(h.name)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${(7*z*(tour.on&&tour.list[tour.i]&&tour.list[tour.i].id===h.id?1.7:1)).toFixed(2)}" fill="${PIN[h.t]||PIN.U}" stroke-width="${(2*z).toFixed(2)}"/></g>`; }).join("");
+  const pins = HOUSES.filter(h=>h.lat&&h.lon && (!tl.on || h.y<=tl.year)).map(h=>{ const [x,y]=projM(h.lat,h.lon); return `<g class="pin${tour.on&&tour.list[tour.i]&&tour.list[tour.i].id===h.id?" hot":""}${tl.on&&tl.pop&&h.y===tl.year?" pop":""}" data-id="${esc(h.id)}" tabindex="0" role="button" aria-label="${esc(h.name)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${(7*z*(tour.on&&tour.list[tour.i]&&tour.list[tour.i].id===h.id?1.7:1)).toFixed(2)}" fill="${PIN[h.t]||PIN.U}" stroke-width="${(2*z).toFixed(2)}"/></g>`; }).join("");
   const towns = TOWNS.map(([n,la,lo])=>{ const [x,y]=projM(la,lo); return `<text class="town" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" style="font-size:${(15*z).toFixed(2)}px">${esc(n)}</text>`; }).join("");
   svg.setAttribute("viewBox", mvb.join(" "));
   const sat = mapMode==="sat" && SAT;
@@ -859,6 +879,33 @@ function renderMap(){
   $("#legend").innerHTML = Object.entries(TYPES).filter(([k])=>HOUSES.some(h=>h.t===k&&h.lat)).map(([k,v])=>`<span><i style="background:${PIN[k]}"></i>${esc(v[0])}</span>`).join("") + `<span>Dragðu til að færa kortið. Þysjaðu með músarhjólinu, tveimur fingrum, tvísmelli eða + og −.</span>`;
   if(!mapBound) bindMap();
 }
+
+
+/* ---------- tímalína á kortinu ---------- */
+const tl = {on:false, year:0, timer:null, pop:false};
+function tlRange(){ const ys=HOUSES.filter(h=>h.lat&&h.lon).map(h=>h.y); return [Math.min(...ys), Math.max(...ys)]; }
+function tlSet(y, pop){
+  tl.year=y; tl.pop=!!pop; const l=HOUSES.filter(h=>h.lat&&h.lon&&h.y<=y);
+  const units=l.reduce((s,h)=>s+(h.u||0),0), now=HOUSES.filter(h=>h.y===y).map(h=>h.name);
+  $("#tl-year").textContent = l.length ? y : "1969"; $("#tl-range").value=y;
+  $("#tl-stat").textContent = `${l.length} ${l.length===1?"verkefni":"verkefni"} · ${units} íbúðir` + (now.length?` · Nýtt: ${now.slice(0,3).join(", ")}${now.length>3?" og fleiri":""}`:"");
+  renderMap();
+}
+function tlStop(){ clearInterval(tl.timer); tl.timer=null; $("#tl-play").textContent="▶"; $("#tl-play").setAttribute("aria-label","Spila tímalínu"); }
+function tlPlay(){
+  const [a,b]=tlRange(); if(tl.timer){ tlStop(); return; }
+  if(tl.year>=b) tlSet(a-1);
+  $("#tl-play").textContent="⏸"; $("#tl-play").setAttribute("aria-label","Stöðva tímalínu");
+  tl.timer=setInterval(()=>{ if(tl.year>=b){ tlStop(); return; } tlSet(tl.year+1, true); }, 700);
+}
+function tlOpen(){
+  if(tour.on) stopTour();
+  const [a,b]=tlRange(); tl.on=true; mvb=null;
+  const r=$("#tl-range"); r.min=a-1; r.max=b; r.step=1;
+  $("#tlbar").hidden=false; $("#tl-open").hidden=true; $("#tour-play").hidden=true;
+  tlSet(a-1); setTimeout(tlPlay, 400);
+}
+function tlClose(){ tlStop(); tl.on=false; $("#tlbar").hidden=true; $("#tl-open").hidden=false; $("#tour-play").hidden=false; renderMap(); }
 
 /* ---------- ferðalag um kortið ---------- */
 const tour = {on:false, paused:false, i:0, shown:-1, timer:null, raf:null, list:[]};
@@ -909,6 +956,7 @@ async function tourGo(i){
   if(!tour.paused) tour.timer=setTimeout(()=>tourGo(tour.i+1), 6500);
 }
 function startTour(){
+  if(tl.on) tlClose();
   tour.list = HOUSES.filter(h=>h.lat&&h.lon).sort((a,b)=>a.y-b.y||a.name.localeCompare(b.name,"is"));
   tour.on=true; tour.paused=false; $("#tour-play").hidden=true; $("#tourbar").hidden=false; $("#tour-pause").textContent="⏸"; $("#tour-pause").setAttribute("aria-label","Hlé");
   tourGo(0);
@@ -926,6 +974,8 @@ function stopTour(){
 
 function bindMap(){
   mapBound = true;
+  $("#tl-open").onclick=tlOpen; $("#tl-close").onclick=tlClose; $("#tl-play").onclick=tlPlay;
+  $("#tl-range").addEventListener("input", e=>{ tlStop(); tlSet(+e.target.value, false); });
   $("#tour-play").onclick=startTour; $("#tour-stop").onclick=stopTour; $("#tour-pause").onclick=()=>pauseTour();
   $("#tour-next").onclick=()=>{ tour.paused=true; pauseTour(true); tourGo(tour.i+1); }; $("#tour-prev").onclick=()=>{ pauseTour(true); tourGo(tour.i-1); };
   const box = $("#mapbox"), svg = $("#mapsvg"), tip = $("#maptip");
@@ -936,7 +986,7 @@ function bindMap(){
   box.addEventListener("wheel", e=>{ e.preventDefault(); if(tour.on){ pauseTour(true); cancelAnimationFrame(tour.raf); } const [px,py]=toVB(e.clientX,e.clientY); const d = e.deltaMode===1 ? e.deltaY*16 : e.deltaY; zoom(Math.exp(Math.max(-1,Math.min(1,d/300))), px, py); }, {passive:false});
   box.addEventListener("dblclick", e=>{ if(e.target.closest(".mapmode")||e.target.closest(".mapctl")||e.target.closest(".pin")) return; const [px,py]=toVB(e.clientX,e.clientY); zoom(e.shiftKey?2:0.5, px, py); });
   const pts = new Map(); let drag = null, pinch = null;
-  box.addEventListener("pointerdown", e=>{ if(tour.on && !e.target.closest(".tourbar,.tourside,.mapctl,.mapmode")){ pauseTour(true); cancelAnimationFrame(tour.raf); } if(e.target.closest(".tourbar")||e.target.closest(".tourside")||e.target.closest(".playbtn")) return; if(e.target.closest(".mapctl")||e.target.closest(".mapmode")||e.target.closest(".pin")) return; pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); box.setPointerCapture(e.pointerId); box.classList.add("drag");
+  box.addEventListener("pointerdown", e=>{ if(tour.on && !e.target.closest(".tourbar,.tourside,.mapctl,.mapmode")){ pauseTour(true); cancelAnimationFrame(tour.raf); } if(e.target.closest(".tourbar")||e.target.closest(".tourside")||e.target.closest(".playbtn")||e.target.closest(".tlbar")||e.target.closest(".tlbtn")) return; if(e.target.closest(".mapctl")||e.target.closest(".mapmode")||e.target.closest(".pin")) return; pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); box.setPointerCapture(e.pointerId); box.classList.add("drag");
     if(pts.size===2){ const [a,b]=[...pts.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y), vb:mvb.slice(), c:toVB((a.x+b.x)/2,(a.y+b.y)/2)}; drag=null; }
     else if(pts.size===1) drag={x:e.clientX,y:e.clientY,vb:mvb.slice()}; });
   box.addEventListener("pointermove", e=>{ if(!pts.has(e.pointerId)) return; pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); tip.hidden=true;
